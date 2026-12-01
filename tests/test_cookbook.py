@@ -10,39 +10,59 @@ Exhaustively tests all modules and formulation recipes in conicfolio.cookbook:
 ===============================================================================
 """
 
+import importlib.util
+import os
+import sys
+
 import numpy as np
 import pytest
-from conicfolio.cookbook import (
-    SecondOrderCone,
-    PowerConeRecipes,
-    ExponentialConeRecipes,
-    SemidefiniteConeRecipes,
-    GeometricAndHarmonicMeanRecipes,
-    MeanVarianceSOCP,
-    PowerConeMarketImpact,
-    DownsideRiskSuite,
-    EqualRiskContributionERC,
-    DistributionallyRobustPortfolio,
-    TaxAwareTurnoverMILP,
-    FactorModelPortfolioSOCP,
-    MultiPeriodDynamicPortfolio,
-    PowerSystemsUnitCommitment,
-    GeometricProgrammingToolbox,
-    WirelessSINROptimization,
-    StructuralTrussTopology,
-    SpringMassMechanicalEquilibrium,
-    GeometricFacilityLocation,
-    LownerJohnEnclosingEllipsoid,
-    InfeasibilityDiagnosticsIIS,
-    SurfaceHomologyShortestCycle,
-    MultiNormRegression,
-    SparseRankOneRegression,
-    NonparametricConvexDensity,
-    PiecewiseLinearConvexFitting,
-    ConicClustering,
-    BinaryQuadraticSDP,
-    OptimalTransportWasserstein,
-)
+
+try:
+    import conicfolio.cookbook as _cb
+except ModuleNotFoundError:
+    _sdk_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    _cb_dir = os.path.join(_sdk_root, "conicfolio", "cookbook")
+    _spec = importlib.util.spec_from_file_location(
+        "public_conicfolio_cookbook",
+        os.path.join(_cb_dir, "__init__.py"),
+        submodule_search_locations=[_cb_dir],
+    )
+    _cb = importlib.util.module_from_spec(_spec)
+    sys.modules["public_conicfolio_cookbook"] = _cb
+    assert _spec is not None and _spec.loader is not None
+    _spec.loader.exec_module(_cb)
+
+SecondOrderCone = _cb.SecondOrderCone
+PowerConeRecipes = _cb.PowerConeRecipes
+ExponentialConeRecipes = _cb.ExponentialConeRecipes
+SemidefiniteConeRecipes = _cb.SemidefiniteConeRecipes
+GeometricAndHarmonicMeanRecipes = _cb.GeometricAndHarmonicMeanRecipes
+MeanVarianceSOCP = _cb.MeanVarianceSOCP
+PowerConeMarketImpact = _cb.PowerConeMarketImpact
+DownsideRiskSuite = _cb.DownsideRiskSuite
+EqualRiskContributionERC = _cb.EqualRiskContributionERC
+DistributionallyRobustPortfolio = _cb.DistributionallyRobustPortfolio
+TaxAwareTurnoverMILP = _cb.TaxAwareTurnoverMILP
+FactorModelPortfolioSOCP = _cb.FactorModelPortfolioSOCP
+MultiPeriodDynamicPortfolio = _cb.MultiPeriodDynamicPortfolio
+PowerSystemsUnitCommitment = _cb.PowerSystemsUnitCommitment
+GeometricProgrammingToolbox = _cb.GeometricProgrammingToolbox
+WirelessSINROptimization = _cb.WirelessSINROptimization
+StructuralTrussTopology = _cb.StructuralTrussTopology
+SpringMassMechanicalEquilibrium = _cb.SpringMassMechanicalEquilibrium
+GeometricFacilityLocation = _cb.GeometricFacilityLocation
+LownerJohnEnclosingEllipsoid = _cb.LownerJohnEnclosingEllipsoid
+InfeasibilityDiagnosticsIIS = _cb.InfeasibilityDiagnosticsIIS
+SurfaceHomologyShortestCycle = _cb.SurfaceHomologyShortestCycle
+MultiNormRegression = _cb.MultiNormRegression
+SparseRankOneRegression = _cb.SparseRankOneRegression
+NonparametricConvexDensity = _cb.NonparametricConvexDensity
+PiecewiseLinearConvexFitting = _cb.PiecewiseLinearConvexFitting
+ConicClustering = _cb.ConicClustering
+BinaryQuadraticSDP = _cb.BinaryQuadraticSDP
+OptimalTransportWasserstein = _cb.OptimalTransportWasserstein
+get_ecosystem_comparison = _cb.get_ecosystem_comparison
+get_cookbook_catalog = _cb.get_cookbook_catalog
 
 
 # =============================================================================
@@ -336,8 +356,6 @@ def test_optimal_transport_wasserstein():
 
 
 def test_ecosystem_matrix_and_cookbook_catalog():
-    from conicfolio.cookbook import get_ecosystem_comparison, get_cookbook_catalog
-
     matrix = get_ecosystem_comparison()
     libs = {row["library"] for row in matrix}
     assert {"ConicFolio Enterprise", "Clarabel", "SciPy / HiGHS", "OSQP", "SCS", "Pyomo", "Convex.jl"}.issubset(libs)
