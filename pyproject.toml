@@ -29,9 +29,17 @@ dependencies = [
 include = ["conicfolio*"]
 
 [project.optional-dependencies]
+cookbook = [
+    "scipy>=1.11.0",
+    "cvxpy>=1.4.0",
+    "clarabel>=0.7.0",
+]
 dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
+    "scipy>=1.11.0",
+    "cvxpy>=1.4.0",
+    "clarabel>=0.7.0",
 ]
 
 [project.urls]

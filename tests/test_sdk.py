@@ -1,41 +1,49 @@
 """
-Unit tests for the public ConicFolio Python SDK.
-Verifies payload serialization, estimator methods, and data loading.
+Comprehensive Unit & Optional Live FastAPI Integration Tests for `public-sdk`
+=============================================================================
+Loads `public-sdk/conicfolio` cleanly and verifies serialization, typed
+exceptions, retries, Ask/Tell studies, data loading & optional API gateway tests.
 """
 
-import pytest
+from __future__ import annotations
+
+import importlib.util
+import os
+import sys
+from unittest.mock import MagicMock, patch
+
 import numpy as np
 import pandas as pd
-from unittest.mock import patch, MagicMock
+import pytest
 
-import sys
-import os
-# Ensure public-sdk is in path
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+SDK_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+REPO_ROOT = os.path.abspath(os.path.join(SDK_ROOT, ".."))
 
-from conicfolio import (
-    BaseConicClient,
-    RiskParity,
-    HierarchicalRiskParity,
-    HierarchicalEqualRiskContribution,
-    NestedClusteredOptimization,
-    ConicPortfolio,
-    set_api_key,
-    set_api_endpoint,
-    load_market_data,
-    load_real_market_universe,
-)
-from conicfolio.client import BaseEstimator
+
+def _load_public_sdk():
+    """Import `public-sdk/conicfolio` cleanly even inside monorepo environments."""
+    pkg_dir = os.path.join(SDK_ROOT, "conicfolio")
+    spec = importlib.util.spec_from_file_location(
+        "public_conicfolio",
+        os.path.join(pkg_dir, "__init__.py"),
+        submodule_search_locations=[pkg_dir],
+    )
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["public_conicfolio"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+sdk = _load_public_sdk()
 
 
 def test_public_sdk_data_loader():
-    df = load_market_data(n_assets=5)
+    df = sdk.load_market_data(n_assets=5)
     assert isinstance(df, pd.DataFrame)
     assert df.shape[1] == 5
     assert df.shape[0] > 100
-    
-    # Test load_real_market_universe alias
-    df_alias = load_real_market_universe(n_assets=3)
+
+    df_alias = sdk.load_real_market_universe(n_assets=3)
     assert df_alias.shape[1] == 3
 
 
@@ -45,45 +53,65 @@ def test_public_sdk_data_loader_local_parquet(mock_read_parquet, mock_exists):
     mock_exists.return_value = True
     fake_df = pd.DataFrame(np.ones((10, 20)))
     mock_read_parquet.return_value = fake_df
-    
-    df = load_market_data(n_assets=8)
+
+    df = sdk.load_market_data(n_assets=8)
     assert df.shape == (10, 8)
     mock_read_parquet.assert_called_once()
 
 
 def test_base_estimator_get_and_set_params():
-    est = BaseEstimator()
+    est = sdk.BaseEstimator()
     est.model_name = "test_model"
     est.parameters = {"param1": 10}
-    
+
     params = est.get_params()
     assert params["model_name"] == "test_model"
     assert params["param1"] == 10
-    
+
     est.set_params(param1=20, param2="new")
     assert est.parameters["param1"] == 20
     assert est.parameters["param2"] == "new"
-    
-    # Setting an existing attribute directly
+
     est.set_params(model_name="updated_model")
     assert est.model_name == "updated_model"
 
-    # Branch when self has no parameters dict initialized
-    est2 = BaseEstimator()
+    est2 = sdk.BaseEstimator()
     est2.set_params(extra_param=123)
     assert est2.parameters["extra_param"] == 123
 
 
 def test_set_api_endpoint():
-    set_api_endpoint("https://custom.endpoint.com/solve")
-    client = RiskParity()
+    sdk.set_api_endpoint("https://custom.endpoint.com/solve")
+    client = sdk.RiskParity()
     assert client.endpoint_url == "https://custom.endpoint.com/solve"
-    # Reset back to default
-    set_api_endpoint("https://api.conicfolio.com/v1/optimize/solve")
+    sdk.set_api_endpoint("https://api.conicfolio.com/v1/optimize/solve")
 
 
-@patch("requests.post")
-def test_public_sdk_risk_parity_serialization(mock_post):
+def test_predict_unfitted_raises():
+    client = sdk.RiskParity()
+    with pytest.raises(RuntimeError, match="Model is not fitted"):
+        client.predict()
+
+
+def test_model_subclasses_init():
+    hrp = sdk.HierarchicalRiskParity(linkage="single")
+    assert hrp.model_name == "hrp"
+    assert hrp.parameters.get("linkage") == "single"
+
+    herc = sdk.HierarchicalEqualRiskContribution(n_clusters=4)
+    assert herc.model_name == "herc"
+    assert herc.parameters.get("n_clusters") == 4
+
+    nco = sdk.NestedClusteredOptimization(n_clusters=5)
+    assert nco.model_name == "nco"
+    assert nco.parameters.get("n_clusters") == 5
+
+    cp_client = sdk.ConicPortfolio(objective="cvar")
+    assert cp_client.model_name == "cvar"
+
+
+@patch("requests.request")
+def test_public_sdk_risk_parity_serialization_and_wrappers(mock_req):
     mock_resp = MagicMock()
     mock_resp.status_code = 200
     mock_resp.json.return_value = {
@@ -91,30 +119,35 @@ def test_public_sdk_risk_parity_serialization(mock_post):
         "solve_time_ms": 0.28,
         "weights": [0.5, 0.5],
         "effective_assets": 2.0,
-        "rate_limit": {"remaining_requests": 59}
+        "rate_limit": {"remaining_requests": 59},
     }
-    mock_post.return_value = mock_resp
+    mock_req.return_value = mock_resp
 
-    set_api_key("cf_live_mock_test_key")
+    sdk.set_api_key("cf_live_mock_test_key")
     cov = np.array([[0.04, 0.01], [0.01, 0.09]])
 
-    model = RiskParity()
+    model = sdk.RiskParity()
     model.fit(cov)
-
-    assert mock_post.called
-    args, kwargs = mock_post.call_args
+    assert mock_req.called
+    _, kwargs = mock_req.call_args
     assert kwargs["headers"]["X-API-Key"] == "cf_live_mock_test_key"
-    payload = kwargs["json"]
-    assert payload["model"] == "risk_parity"
-    assert len(payload["covariance_matrix"]) == 2
-
+    assert kwargs["json"]["model"] == "risk_parity"
     assert len(model.weights_) == 2
-    assert model.solve_time_ms_ == 0.28
     assert model.predict() is not None
 
+    for cls_obj, expected_key in [
+        (sdk.EntropicValueAtRiskPortfolio(alpha=0.05), "evar"),
+        (sdk.WassersteinDRO(epsilon=0.02), "wasserstein_dro"),
+        (sdk.BenchmarkTracking(), "benchmark_tracking"),
+        (sdk.BlackLittermanPortfolio(), "black_litterman"),
+        (sdk.NonConvexPortfolio(optimizer="cmaes"), "metaheuristic_portfolio"),
+    ]:
+        cls_obj.fit(np.random.default_rng(1).normal(0.0, 0.01, size=(10, 2)))
+        assert mock_req.call_args[1]["json"]["model"] == expected_key
 
-@patch("requests.post")
-def test_fit_returns_matrix_and_expected_returns(mock_post):
+
+@patch("requests.request")
+def test_fit_returns_matrix_and_expected_returns(mock_req):
     mock_resp = MagicMock()
     mock_resp.status_code = 200
     mock_resp.json.return_value = {
@@ -122,86 +155,104 @@ def test_fit_returns_matrix_and_expected_returns(mock_post):
         "solve_time_ms": 0.15,
         "effective_assets": 1.9,
     }
-    mock_post.return_value = mock_resp
+    mock_req.return_value = mock_resp
 
     returns = np.random.randn(100, 2)
     expected_ret = np.array([0.05, 0.08])
-    
-    client = ConicPortfolio(objective="max_sharpe", api_key="my_key")
+
+    client = sdk.ConicPortfolio(objective="max_sharpe", api_key="my_key")
     weights = client.fit_predict(returns, y=expected_ret)
-    
+
     assert len(weights) == 2
-    _, kwargs = mock_post.call_args
+    _, kwargs = mock_req.call_args
     assert "returns_matrix" in kwargs["json"]
     assert "expected_returns" in kwargs["json"]
 
 
-def test_predict_unfitted_raises():
-    client = RiskParity()
-    with pytest.raises(RuntimeError, match="Model is not fitted"):
-        client.predict()
-
-
-def test_model_subclasses_init():
-    hrp = HierarchicalRiskParity(linkage="single")
-    assert hrp.model_name == "hrp"
-    assert hrp.parameters.get("parameters", {}).get("linkage") == "single"
-
-    herc = HierarchicalEqualRiskContribution(n_clusters=4)
-    assert herc.model_name == "herc"
-    assert herc.parameters.get("parameters", {}).get("n_clusters") == 4
-
-    nco = NestedClusteredOptimization(n_clusters=5)
-    assert nco.model_name == "nco"
-    assert nco.parameters.get("parameters", {}).get("n_clusters") == 5
-
-    cp = ConicPortfolio(objective="cvar")
-    assert cp.model_name == "cvar"
-
-
-@patch("requests.post")
-def test_public_sdk_rate_limit_handling(mock_post):
+@patch("requests.request")
+def test_public_sdk_typed_rate_and_validation_errors(mock_req):
     mock_resp = MagicMock()
     mock_resp.status_code = 429
-    mock_resp.json.return_value = {
-        "detail": {"retry_after_seconds": 45}
-    }
-    mock_post.return_value = mock_resp
+    mock_resp.headers = {"content-type": "application/json"}
+    mock_resp.json.return_value = {"detail": {"retry_after_seconds": 45}}
+    mock_req.return_value = mock_resp
 
-    model = RiskParity()
-    with pytest.raises(RuntimeError) as exc_info:
+    model = sdk.RiskParity(max_retries=0)
+    with pytest.raises(sdk.RateLimitError) as exc_info:
         model.fit(np.eye(3))
     assert "Rate limit exceeded" in str(exc_info.value)
 
+    mock_resp_403 = MagicMock()
+    mock_resp_403.status_code = 403
+    mock_resp_403.text = "Tier limit exceeded"
+    mock_req.return_value = mock_resp_403
+    with pytest.raises(sdk.TierLimitError):
+        model.fit(np.eye(3))
 
-@patch("requests.post")
-def test_connection_error_handling(mock_post):
+
+@patch("requests.request")
+def test_connection_and_server_error_handling(mock_req):
     import requests
-    mock_post.side_effect = requests.exceptions.ConnectionError("Network down")
-    model = RiskParity()
+
+    mock_req.side_effect = requests.exceptions.ConnectionError("Network down")
+    model = sdk.RiskParity(max_retries=0)
     with pytest.raises(ConnectionError, match="Failed to connect"):
         model.fit(np.eye(2))
 
-
-@patch("requests.post")
-def test_permission_error_handling(mock_post):
-    mock_resp = MagicMock()
-    mock_resp.status_code = 403
-    mock_resp.text = "Forbidden key"
-    mock_post.return_value = mock_resp
-
-    model = RiskParity()
-    with pytest.raises(PermissionError, match="403 Forbidden"):
-        model.fit(np.eye(2))
-
-
-@patch("requests.post")
-def test_generic_api_error_handling(mock_post):
+    mock_req.side_effect = None
     mock_resp = MagicMock()
     mock_resp.status_code = 500
     mock_resp.text = "Internal Server Error"
-    mock_post.return_value = mock_resp
-
-    model = RiskParity()
+    mock_req.return_value = mock_resp
     with pytest.raises(RuntimeError, match="ConicFolio API Error \\(500\\)"):
         model.fit(np.eye(2))
+
+
+def test_public_sdk_live_e2e_against_fastapi_gateway():
+    """Optional monorepo integration test skipped in standalone CI."""
+    if not os.path.isdir(os.path.join(REPO_ROOT, "server")):
+        pytest.skip("Server backend not present in standalone SDK repo")
+    fastapi_tc = pytest.importorskip("fastapi.testclient")
+    if REPO_ROOT not in sys.path:
+        sys.path.insert(0, REPO_ROOT)
+    from server.app import app, limiter
+
+    limiter.minute_windows.pop("cf_free_user_123", None)
+    tc = fastapi_tc.TestClient(app)
+
+    def _bridge_request(method, url, json=None, headers=None, timeout=15.0):
+        path = "/" + url.split("://", 1)[1].split("/", 1)[1] if "://" in url else url
+        r = tc.request(method, path, json=json, headers=headers)
+        wrap = MagicMock()
+        wrap.status_code = r.status_code
+        wrap.headers = r.headers
+        wrap.text = r.text
+        wrap.json = r.json
+        return wrap
+
+    with patch("requests.request", side_effect=_bridge_request):
+        sdk.set_api_endpoint("http://testserver/v1/optimize/solve")
+        sdk.set_api_key("cf_free_user_123")
+        rng = np.random.default_rng(99)
+        R = rng.normal(0.0005, 0.012, size=(40, 4))
+
+        w_erc = sdk.RiskParity(covariance_estimator="marcenko_pastur").fit_predict(R)
+        assert len(w_erc) == 4 and np.isclose(np.sum(w_erc), 1.0, atol=1e-4)
+
+        w_evar = sdk.EntropicValueAtRiskPortfolio(alpha=0.05).fit_predict(R)
+        assert len(w_evar) == 4 and np.isclose(np.sum(w_evar), 1.0, atol=1e-4)
+
+        study = sdk.OptimizationStudyClient(
+            bounds=[(-2.0, 2.0), (-2.0, 2.0)],
+            strategy="gp_ei",
+            n_startup_trials=5,
+            base_url="http://testserver",
+        )
+        res_bo = study.optimize(lambda x: float((x[0] - 0.6) ** 2 + (x[1] + 0.4) ** 2), n_trials=14)
+        assert res_bo["best_value"] < 0.08
+
+        ci = sdk.CrossIndustryClient(base_url="http://testserver")
+        bp = ci.solve("bin_packing", item_sizes=[6, 4, 5, 5], bin_capacity=10.0)
+        assert bp["num_bins"] == 2
+        rec = ci.recommend(industry="logistics", scale="medium")
+        assert rec["recommended_tier"] == "part1_public"

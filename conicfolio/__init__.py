@@ -1,34 +1,84 @@
 """
 ===============================================================================
-CONICFOLIO PUBLIC PYTHON SDK
+CONICFOLIO PUBLIC PYTHON SDK (v2.9.0)
 ===============================================================================
-Official client for ConicFolio Hosted Optimization API.
-Free tier: 60 requests / minute, up to 100 assets.
-===============================================================================
+Official zero-IP REST & Async thin client for ConicFolio Optimization API.
 """
 
-from conicfolio.client import (
+from .client import (
+    ConicFolioAPIError,
+    RateLimitError,
+    ValidationError,
+    TierLimitError,
+    BaseEstimator,
+    BaseAPIClient,
     BaseConicClient,
+    AsyncConicClient,
+    ConicFolioClient,
     RiskParity,
     HierarchicalRiskParity,
     HierarchicalEqualRiskContribution,
     NestedClusteredOptimization,
     ConicPortfolio,
+    EntropicValueAtRiskPortfolio,
+    RelativisticValueAtRiskPortfolio,
+    EntropicDrawdownAtRiskPortfolio,
+    WassersteinDRO,
+    EntropyPoolingPortfolio,
+    KellyPortfolio,
+    CriticalLineAlgorithm,
+    MaximumDiversification,
+    MaximumDecorrelation,
+    OnlinePortfolioSelection,
+    BenchmarkTracking,
+    BlackLittermanPortfolio,
+    NonConvexPortfolio,
+    CrossIndustryClient,
+    OptimizationStudyClient,
     set_api_key,
     set_api_endpoint,
 )
-from conicfolio.data import load_market_data
+from .data import load_market_data
+
+try:
+    from . import cookbook
+except ImportError:  # Optional cookbook extra dependencies (cvxpy/clarabel)
+    cookbook = None
 
 load_real_market_universe = load_market_data
 
 __version__ = "2.9.0"
 __all__ = [
+    "cookbook",
+    "ConicFolioAPIError",
+    "RateLimitError",
+    "ValidationError",
+    "TierLimitError",
+    "BaseEstimator",
+    "BaseAPIClient",
     "BaseConicClient",
+    "AsyncConicClient",
+    "ConicFolioClient",
     "RiskParity",
     "HierarchicalRiskParity",
     "HierarchicalEqualRiskContribution",
     "NestedClusteredOptimization",
     "ConicPortfolio",
+    "EntropicValueAtRiskPortfolio",
+    "RelativisticValueAtRiskPortfolio",
+    "EntropicDrawdownAtRiskPortfolio",
+    "WassersteinDRO",
+    "EntropyPoolingPortfolio",
+    "KellyPortfolio",
+    "CriticalLineAlgorithm",
+    "MaximumDiversification",
+    "MaximumDecorrelation",
+    "OnlinePortfolioSelection",
+    "BenchmarkTracking",
+    "BlackLittermanPortfolio",
+    "NonConvexPortfolio",
+    "CrossIndustryClient",
+    "OptimizationStudyClient",
     "set_api_key",
     "set_api_endpoint",
     "load_market_data",

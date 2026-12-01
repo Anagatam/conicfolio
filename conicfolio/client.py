@@ -1,26 +1,57 @@
 """
 ===============================================================================
-CONICFOLIO PUBLIC THIN-CLIENT CORE
+CONICFOLIO PUBLIC THIN-CLIENT SDK (CORE)
 ===============================================================================
-Official client for ConicFolio Hosted Optimization API.
-===============================================================================
+Official zero-IP REST & Async client for ConicFolio Optimization API (v2.9.0).
+Features clean Stripe-style resource namespaces on ``ConicFolioClient``:
+  - ``client.portfolio``  (.solve, .optimize, .fit_predict)
+  - ``client.industries`` (.solve, .submit_job, .get_job, .wait_for_job)
+  - ``client.studies``    (.create, .ask, .tell, .get)
+  - ``client.catalog``    (.models, .algorithms, .recommend)
+  - ``client.telemetry``  (.health, .usage, .metrics)
+  - ``client.admin``      (.reload, .revoke_key)
+plus uniform standalone estimators sharing ``BaseAPIClient`` (``.connect()``,
+``.validate()``, ``.fit()``, ``.predict()``, ``.fit_predict()``, ``.solve()``,
+``.reset()``, ``.health()``, ``.close()``).
 """
 
-from typing import Optional, Dict, Any, Union, List
+from __future__ import annotations
+
 import os
+import time
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 import numpy as np
 import requests
 
 
+class ConicFolioAPIError(RuntimeError):
+    """Base exception for ConicFolio hosted API errors."""
+
+
+class RateLimitError(ConicFolioAPIError):
+    """Raised on HTTP 429 rate-limit exhaustion."""
+
+
+class ValidationError(ConicFolioAPIError, ValueError):
+    """Raised on HTTP 400/413/422 payload or finite-number validation errors."""
+
+
+class TierLimitError(ConicFolioAPIError, PermissionError):
+    """Raised on HTTP 401/403 authentication or tier quota limits."""
+
+
 class BaseEstimator:
-    """Standard Python estimator base providing parameter inspection and configuration."""
+    """Standard estimator base providing parameter inspection and configuration."""
 
     def get_params(self, deep: bool = True) -> Dict[str, Any]:
         params = dict(getattr(self, "parameters", {}))
-        params["model_name"] = getattr(self, "model_name", None)
+        if hasattr(self, "model_name"):
+            params["model_name"] = getattr(self, "model_name", None)
+        if hasattr(self, "timeout"):
+            params["timeout"] = getattr(self, "timeout", 15.0)
         return params
 
-    def set_params(self, **params):
+    def set_params(self, **params: Any):
         for key, value in params.items():
             if hasattr(self, key):
                 setattr(self, key, value)
@@ -35,132 +66,926 @@ _DEFAULT_ENDPOINT = os.getenv("CONICFOLIO_API_URL", "https://api.conicfolio.com/
 _GLOBAL_API_KEY = os.getenv("CONICFOLIO_API_KEY", None)
 
 
-def set_api_key(api_key: str):
-    """Set global ConicFolio API key for the current Python session."""
+def set_api_key(api_key: str) -> None:
+    """Set process-wide ConicFolio API key fallback."""
     global _GLOBAL_API_KEY
     _GLOBAL_API_KEY = api_key
 
 
-def set_api_endpoint(endpoint_url: str):
-    """Set custom endpoint URL (useful for local testing or private proxy)."""
+def set_api_endpoint(endpoint_url: str) -> None:
+    """Set process-wide ConicFolio API endpoint fallback."""
     global _DEFAULT_ENDPOINT
     _DEFAULT_ENDPOINT = endpoint_url
 
 
-class BaseConicClient(BaseEstimator):
+def _derive_root_url(url: str) -> str:
+    return url.split("/v1/")[0].rstrip("/")
+
+
+def _request_with_retry(
+    method: str,
+    url: str,
+    headers: Dict[str, str],
+    json_payload: Optional[Dict[str, Any]] = None,
+    timeout: float = 15.0,
+    max_retries: int = 2,
+    retry_on_429: bool = False,
+) -> requests.Response:
+    last_exc: Optional[Exception] = None
+    for attempt in range(max_retries + 1):
+        try:
+            resp = requests.request(method, url, json=json_payload, headers=headers, timeout=timeout)
+        except requests.exceptions.RequestException as exc:
+            last_exc = exc
+            if attempt < max_retries:
+                time.sleep(0.25 * (2 ** attempt))
+                continue
+            raise ConnectionError(f"Failed to connect to ConicFolio Optimization API: {exc}") from exc
+
+        if resp.status_code == 429:
+            data = resp.json().get("detail", {}) if "application/json" in resp.headers.get("content-type", "") else {}
+            retry_sec = data.get("retry_after_seconds", 60) if isinstance(data, dict) else 60
+            if retry_on_429 and attempt < max_retries:
+                time.sleep(min(float(retry_sec), 2.0))
+                continue
+            raise RateLimitError(
+                f"Rate limit exceeded (60 req/min). Retry in {retry_sec} seconds. Upgrade key at https://conicfolio.com"
+            )
+        if resp.status_code in (401, 403):
+            raise TierLimitError(f"ConicFolio API Error ({resp.status_code}): {resp.text}")
+        if resp.status_code in (400, 413, 422):
+            raise ValidationError(f"ConicFolio API Validation Error ({resp.status_code}): {resp.text}")
+        if resp.status_code in (502, 503, 504) and attempt < max_retries:
+            time.sleep(0.25 * (2 ** attempt))
+            continue
+        if resp.status_code != 200:
+            raise ConicFolioAPIError(f"ConicFolio API Error ({resp.status_code}): {resp.text}")
+        return resp
+    raise ConnectionError(f"Request failed: {last_exc}")
+
+
+class BaseAPIClient(BaseEstimator):
     """
-    Base estimator sending convex/conic portfolio tasks to the hosted API.
+    Unified remote client contract shared across standalone estimators and the
+    resource-oriented ``ConicFolioClient``.
     """
+
     def __init__(
         self,
-        model_name: str,
+        model_name: Optional[str] = None,
         api_key: Optional[str] = None,
         endpoint_url: Optional[str] = None,
-        **parameters
+        base_url: Optional[str] = None,
+        max_retries: int = 2,
+        timeout: float = 15.0,
+        retry_on_429: bool = False,
+        **parameters: Any,
     ):
         self.model_name = model_name
         self.api_key = api_key or _GLOBAL_API_KEY
-        self.endpoint_url = endpoint_url or _DEFAULT_ENDPOINT
+        if endpoint_url:
+            self.endpoint_url = endpoint_url
+            self._explicit_base_url = _derive_root_url(endpoint_url)
+        elif base_url:
+            self._explicit_base_url = _derive_root_url(base_url)
+            self.endpoint_url = f"{self._explicit_base_url}/v1/optimize/solve"
+        else:
+            self.endpoint_url = _DEFAULT_ENDPOINT
+            self._explicit_base_url = None
+        self.max_retries = int(max_retries)
+        self.timeout = float(timeout)
+        self.retry_on_429 = bool(retry_on_429)
         self.parameters = parameters
 
+        self.connected_at_: Optional[float] = None
+        self.server_health_: Optional[Dict[str, Any]] = None
+        self.catalog_models_: Optional[Dict[str, Any]] = None
+        self.last_result_: Optional[Dict[str, Any]] = None
+        self.last_request_id_: Optional[str] = None
+        self.last_response_headers_: Dict[str, str] = {}
         self.weights_: Optional[np.ndarray] = None
         self.solve_time_ms_: Optional[float] = None
         self.effective_assets_: Optional[float] = None
         self.rate_limit_info_: Optional[Dict[str, Any]] = None
 
-    def fit(self, X: np.ndarray, y: Optional[np.ndarray] = None):
-        """
-        Send optimization payload to ConicFolio API.
-        
-        Args:
-            X: Asset returns matrix (T x N) or square covariance matrix (N x N).
-            y: Optional expected return vector (N-length).
-        """
-        mat = np.asarray(X, dtype=np.float64)
+    @property
+    def root(self) -> str:
+        """Gateway origin URL (e.g. ``http://127.0.0.1:8000``)."""
+        if self._explicit_base_url:
+            return self._explicit_base_url
+        return _derive_root_url(self.endpoint_url)
 
-        payload: Dict[str, Any] = {
-            "model": self.model_name,
-            "parameters": self.parameters,
-        }
-
-        if mat.shape[0] == mat.shape[1]:
-            payload["covariance_matrix"] = mat.tolist()
-        else:
-            payload["returns_matrix"] = mat.tolist()
-
-        if y is not None:
-            payload["expected_returns"] = np.asarray(y, dtype=np.float64).tolist()
-
+    def _build_headers(self, idempotency_key: Optional[str] = None) -> Dict[str, str]:
         headers = {"Content-Type": "application/json"}
         active_key = self.api_key or _GLOBAL_API_KEY
         if active_key:
             headers["X-API-Key"] = active_key
+        if idempotency_key:
+            headers["Idempotency-Key"] = str(idempotency_key)
+        return headers
 
-        try:
-            resp = requests.post(
-                self.endpoint_url,
-                json=payload,
-                headers=headers,
-                timeout=15.0
+    def _request(
+        self,
+        method: str,
+        url: str,
+        json_payload: Optional[Dict[str, Any]] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> requests.Response:
+        resp = _request_with_retry(
+            method,
+            url,
+            headers=self._build_headers(idempotency_key=idempotency_key),
+            json_payload=json_payload,
+            timeout=self.timeout,
+            max_retries=self.max_retries,
+            retry_on_429=self.retry_on_429,
+        )
+        hdrs = dict(getattr(resp, "headers", {}) or {})
+        self.last_response_headers_ = hdrs
+        self.last_request_id_ = hdrs.get("X-Request-ID") or hdrs.get("x-request-id")
+        return resp
+
+    def connect(self, verify_key: bool = False) -> Dict[str, Any]:
+        """Verify live API reachability (and optionally verify ``X-API-Key``)."""
+        health_payload = self.health()
+        self.connected_at_ = time.time()
+        self.server_health_ = health_payload
+        if verify_key and (self.api_key or _GLOBAL_API_KEY):
+            verify_resp = self._request("GET", f"{self.root}/v1/auth/verify-key")
+            return {"health": health_payload, "key": verify_resp.json(), "connected_at": self.connected_at_}
+        return health_payload
+
+    def health(self) -> Dict[str, Any]:
+        """Fetch live gateway health & version metadata (``GET /v1/health``)."""
+        return self._request("GET", f"{self.root}/v1/health").json()
+
+    def usage(self) -> Dict[str, Any]:
+        """Fetch live tier rate-limit quota and remaining daily/minute budget (``GET /v1/usage``)."""
+        return self._request("GET", f"{self.root}/v1/usage").json()
+
+    def models(self) -> Dict[str, Any]:
+        """Fetch live model catalog from the server (``GET /v1/models``)."""
+        payload = self._request("GET", f"{self.root}/v1/models").json()
+        self.catalog_models_ = payload
+        return payload
+
+    def metrics(self) -> Dict[str, Any]:
+        """Fetch live gateway latency & status telemetry (``GET /v1/metrics``)."""
+        return self._request("GET", f"{self.root}/v1/metrics").json()
+
+    def reset(self, **params: Any):
+        """Clear locally cached fitted results and optionally update hyperparameters."""
+        self.weights_ = None
+        self.solve_time_ms_ = None
+        self.effective_assets_ = None
+        self.last_result_ = None
+        if params:
+            self.set_params(**params)
+        return self
+
+    def reload(
+        self, remote: bool = False, purge_windows: bool = False, clear_idempotency: bool = False
+    ) -> Dict[str, Any]:
+        """Reset client state and refresh live server health & model catalog (optionally triggering admin reload)."""
+        self.reset()
+        out: Dict[str, Any] = {
+            "client_reset": True,
+            "health": self.health(),
+            "models": self.models(),
+        }
+        if remote:
+            admin_resp = self._request(
+                "POST",
+                f"{self.root}/v1/admin/reload",
+                json_payload={"purge_windows": bool(purge_windows), "clear_idempotency": bool(clear_idempotency)},
             )
-        except requests.exceptions.RequestException as e:
-            raise ConnectionError(f"Failed to connect to ConicFolio Optimization API: {e}")
+            out["server_reload"] = admin_resp.json()
+        self.server_health_ = out["health"]
+        return out
 
-        if resp.status_code == 429:
-            data = resp.json().get("detail", {})
-            retry_sec = data.get("retry_after_seconds", 60)
-            raise RuntimeError(
-                f"Rate limit exceeded (60 req/min). Retry in {retry_sec} seconds. "
-                f"Upgrade key at https://conicfolio.com"
-            )
+    def validate(self, X: Optional[np.ndarray] = None, y: Optional[np.ndarray] = None) -> bool:
+        """Client-side pre-flight validation checking URL config and finite numerical arrays."""
+        if not self.root.startswith(("http://", "https://")):
+            raise ValidationError(f"Invalid API base URL: {self.root}")
+        if X is not None:
+            mat = np.asarray(X, dtype=np.float64)
+            if mat.ndim != 2 or mat.size == 0:
+                raise ValidationError("Input matrix X must be a non-empty 2D array.")
+            if not np.all(np.isfinite(mat)):
+                raise ValidationError("Input matrix X contains NaN or Inf values.")
+        if y is not None:
+            vec = np.asarray(y, dtype=np.float64)
+            if not np.all(np.isfinite(vec)):
+                raise ValidationError("Expected returns vector y contains NaN or Inf values.")
+        return True
 
-        if resp.status_code == 403:
-            raise PermissionError(f"ConicFolio API Error (403 Forbidden): {resp.text}")
+    def close(self) -> None:
+        """Reset transient connection state cleanly (context-manager safe)."""
+        self.connected_at_ = None
 
-        if resp.status_code != 200:
-            raise RuntimeError(f"ConicFolio API Error ({resp.status_code}): {resp.text}")
+    def __enter__(self):
+        return self
 
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        self.close()
+
+
+class BaseConicClient(BaseAPIClient):
+    """Synchronous REST estimator sending portfolio optimization tasks to ConicFolio API."""
+
+    def __init__(
+        self,
+        model_name: str,
+        api_key: Optional[str] = None,
+        endpoint_url: Optional[str] = None,
+        max_retries: int = 2,
+        **parameters: Any,
+    ):
+        super().__init__(
+            model_name=model_name,
+            api_key=api_key,
+            endpoint_url=endpoint_url,
+            max_retries=max_retries,
+            **parameters,
+        )
+
+    def _build_payload(self, X: np.ndarray, y: Optional[np.ndarray] = None) -> Dict[str, Any]:
+        self.validate(X, y)
+        mat = np.asarray(X, dtype=np.float64)
+        payload: Dict[str, Any] = {"model": self.model_name, "parameters": self.parameters}
+        if mat.ndim == 2 and mat.shape[0] == mat.shape[1]:
+            payload["covariance_matrix"] = mat.tolist()
+        else:
+            payload["returns_matrix"] = mat.tolist()
+        if y is not None:
+            payload["expected_returns"] = np.asarray(y, dtype=np.float64).tolist()
+        return payload
+
+    def solve(
+        self, X: np.ndarray, y: Optional[np.ndarray] = None, idempotency_key: Optional[str] = None
+    ) -> Dict[str, Any]:
+        """Execute portfolio optimization and return full JSON result & gateway telemetry."""
+        resp = self._request(
+            "POST",
+            self.endpoint_url,
+            json_payload=self._build_payload(X, y),
+            idempotency_key=idempotency_key,
+        )
         res = resp.json()
         self.weights_ = np.asarray(res["weights"], dtype=np.float64)
         self.solve_time_ms_ = res.get("solve_time_ms")
         self.effective_assets_ = res.get("effective_assets")
         self.rate_limit_info_ = res.get("rate_limit", {})
+        self.last_result_ = res
+        return res
+
+    def fit(self, X: np.ndarray, y: Optional[np.ndarray] = None, idempotency_key: Optional[str] = None):
+        """Fit estimator against remote API and return ``self``."""
+        self.solve(X, y=y, idempotency_key=idempotency_key)
         return self
 
     def predict(self, X: Optional[np.ndarray] = None) -> np.ndarray:
+        """Return optimal portfolio weights after ``fit()``."""
         if self.weights_ is None:
             raise RuntimeError("Model is not fitted. Call fit() first.")
         return self.weights_
 
-    def fit_predict(self, X: np.ndarray, y: Optional[np.ndarray] = None) -> np.ndarray:
-        return self.fit(X, y).predict()
+    def fit_predict(
+        self, X: np.ndarray, y: Optional[np.ndarray] = None, idempotency_key: Optional[str] = None
+    ) -> np.ndarray:
+        """Run ``fit`` and immediately return optimal allocation vector."""
+        return self.fit(X, y=y, idempotency_key=idempotency_key).predict()
+
+
+class AsyncConicClient(BaseAPIClient):
+    """Non-blocking asyncio HTTPX client for concurrent algorithmic backtesting."""
+
+    def __init__(self, model_name: str, api_key: Optional[str] = None, endpoint_url: Optional[str] = None, **parameters: Any):
+        super().__init__(model_name=model_name, api_key=api_key, endpoint_url=endpoint_url, **parameters)
+
+    async def solve(
+        self, X: np.ndarray, y: Optional[np.ndarray] = None, idempotency_key: Optional[str] = None
+    ) -> Dict[str, Any]:
+        import httpx
+
+        self.validate(X, y)
+        mat = np.asarray(X, dtype=np.float64)
+        payload: Dict[str, Any] = {"model": self.model_name, "parameters": self.parameters}
+        if mat.ndim == 2 and mat.shape[0] == mat.shape[1]:
+            payload["covariance_matrix"] = mat.tolist()
+        else:
+            payload["returns_matrix"] = mat.tolist()
+        if y is not None:
+            payload["expected_returns"] = np.asarray(y, dtype=np.float64).tolist()
+
+        headers = self._build_headers(idempotency_key=idempotency_key)
+        async with httpx.AsyncClient(timeout=self.timeout) as client:
+            resp = await client.post(self.endpoint_url, json=payload, headers=headers)
+        if resp.status_code == 429:
+            raise RateLimitError(resp.text)
+        if resp.status_code in (401, 403):
+            raise TierLimitError(resp.text)
+        if resp.status_code in (400, 413, 422):
+            raise ValidationError(resp.text)
+        if resp.status_code != 200:
+            raise ConicFolioAPIError(f"Async API Error ({resp.status_code}): {resp.text}")
+        res = resp.json()
+        self.weights_ = np.asarray(res["weights"], dtype=np.float64)
+        self.last_result_ = res
+        return res
+
+    async def fit_predict(
+        self, X: np.ndarray, y: Optional[np.ndarray] = None, idempotency_key: Optional[str] = None
+    ) -> np.ndarray:
+        res = await self.solve(X, y=y, idempotency_key=idempotency_key)
+        return np.asarray(res["weights"], dtype=np.float64)
 
 
 class RiskParity(BaseConicClient):
     """Equal Risk Contribution (Spinu Newton Engine)."""
-    def __init__(self, api_key: Optional[str] = None, **kwargs):
+
+    def __init__(self, api_key: Optional[str] = None, **kwargs: Any):
         super().__init__("risk_parity", api_key=api_key, **kwargs)
 
 
 class HierarchicalRiskParity(BaseConicClient):
     """Hierarchical Risk Parity (HRP)."""
-    def __init__(self, linkage: str = "ward", api_key: Optional[str] = None, **kwargs):
-        super().__init__("hrp", api_key=api_key, parameters={"linkage": linkage}, **kwargs)
+
+    def __init__(self, linkage: str = "ward", api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("hrp", api_key=api_key, linkage=linkage, **kwargs)
 
 
 class HierarchicalEqualRiskContribution(BaseConicClient):
     """Hierarchical Equal Risk Contribution (HERC)."""
-    def __init__(self, n_clusters: int = 3, api_key: Optional[str] = None, **kwargs):
-        super().__init__("herc", api_key=api_key, parameters={"n_clusters": n_clusters}, **kwargs)
+
+    def __init__(self, n_clusters: int = 3, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("herc", api_key=api_key, n_clusters=n_clusters, **kwargs)
 
 
 class NestedClusteredOptimization(BaseConicClient):
     """Nested Clustered Optimization (NCO)."""
-    def __init__(self, n_clusters: int = 3, api_key: Optional[str] = None, **kwargs):
-        super().__init__("nco", api_key=api_key, parameters={"n_clusters": n_clusters}, **kwargs)
+
+    def __init__(self, n_clusters: int = 3, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("nco", api_key=api_key, n_clusters=n_clusters, **kwargs)
 
 
 class ConicPortfolio(BaseConicClient):
-    """Conic Portfolio (min_variance, max_sharpe, cvar, evar)."""
-    def __init__(self, objective: str = "min_variance", api_key: Optional[str] = None, **kwargs):
+    """Conic Portfolio (min_variance, max_sharpe, cvar, evar, rlvar, edar)."""
+
+    def __init__(self, objective: str = "min_variance", api_key: Optional[str] = None, **kwargs: Any):
         super().__init__(objective, api_key=api_key, **kwargs)
+
+
+class EntropicValueAtRiskPortfolio(BaseConicClient):
+    def __init__(self, alpha: float = 0.05, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("evar", api_key=api_key, alpha=alpha, **kwargs)
+
+
+class RelativisticValueAtRiskPortfolio(BaseConicClient):
+    def __init__(self, kappa: float = 0.2, alpha: float = 0.05, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("rlvar", api_key=api_key, kappa=kappa, alpha=alpha, **kwargs)
+
+
+class EntropicDrawdownAtRiskPortfolio(BaseConicClient):
+    def __init__(self, alpha: float = 0.05, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("edar", api_key=api_key, alpha=alpha, **kwargs)
+
+
+class WassersteinDRO(BaseConicClient):
+    def __init__(self, epsilon: float = 0.01, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("wasserstein_dro", api_key=api_key, epsilon=epsilon, **kwargs)
+
+
+class EntropyPoolingPortfolio(BaseConicClient):
+    def __init__(self, objective: str = "mean_variance", risk_aversion: float = 1.0, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("entropy_pooling", api_key=api_key, objective=objective, risk_aversion=risk_aversion, **kwargs)
+
+
+class KellyPortfolio(BaseConicClient):
+    def __init__(self, fraction: float = 1.0, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("kelly", api_key=api_key, fraction=fraction, **kwargs)
+
+
+class CriticalLineAlgorithm(BaseConicClient):
+    def __init__(self, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("cla", api_key=api_key, **kwargs)
+
+
+class MaximumDiversification(BaseConicClient):
+    def __init__(self, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("max_diversification", api_key=api_key, **kwargs)
+
+
+class MaximumDecorrelation(BaseConicClient):
+    def __init__(self, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("max_decorrelation", api_key=api_key, **kwargs)
+
+
+class OnlinePortfolioSelection(BaseConicClient):
+    """Online Portfolio Selection ('olps_eg' or 'olps_pamr')."""
+
+    def __init__(self, method: str = "olps_eg", api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__(method, api_key=api_key, **kwargs)
+
+
+class BenchmarkTracking(BaseConicClient):
+    def __init__(self, te_limit: float = 0.25, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("benchmark_tracking", api_key=api_key, te_limit=te_limit, **kwargs)
+
+
+class BlackLittermanPortfolio(BaseConicClient):
+    def __init__(self, risk_aversion: float = 1.0, api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("black_litterman", api_key=api_key, risk_aversion=risk_aversion, **kwargs)
+
+
+class NonConvexPortfolio(BaseConicClient):
+    def __init__(self, optimizer: str = "cmaes", objective: str = "max_sortino", api_key: Optional[str] = None, **kwargs: Any):
+        super().__init__("metaheuristic_portfolio", api_key=api_key, optimizer=optimizer, objective=objective, **kwargs)
+
+
+class CrossIndustryClient(BaseAPIClient):
+    """Thin client for Part 1 Cross-Industry Solvers (`/v1/public/cross-industry/solve`, `/v1/public/jobs`)."""
+
+    def __init__(self, api_key: Optional[str] = None, base_url: Optional[str] = None, **kwargs: Any):
+        super().__init__(model_name="cross_industry", api_key=api_key, base_url=base_url, **kwargs)
+
+    def solve(self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        resp = self._request(
+            "POST",
+            f"{self.root}/v1/public/cross-industry/solve",
+            json_payload={"problem_type": problem_type, "params": params},
+            idempotency_key=idempotency_key,
+        )
+        res = resp.json()
+        self.last_result_ = res
+        return res
+
+    def submit_job(self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        return self._request(
+            "POST",
+            f"{self.root}/v1/public/jobs",
+            json_payload={"problem_type": problem_type, "params": params},
+            idempotency_key=idempotency_key,
+        ).json()
+
+    def get_job(self, job_id: str) -> Dict[str, Any]:
+        return self._request("GET", f"{self.root}/v1/public/jobs/{job_id}").json()
+
+    def wait_for_job(self, job_id: str, timeout_s: float = 15.0, poll_interval_s: float = 0.05) -> Dict[str, Any]:
+        deadline = time.time() + float(timeout_s)
+        while time.time() < deadline:
+            status_obj = self.get_job(job_id)
+            if status_obj.get("status") in ("COMPLETED", "FAILED"):
+                return status_obj
+            time.sleep(poll_interval_s)
+        raise TimeoutError(f"Job '{job_id}' did not finish within {timeout_s}s.")
+
+    def fit(self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any):
+        self.solve(problem_type, idempotency_key=idempotency_key, **params)
+        return self
+
+    def predict(self) -> Dict[str, Any]:
+        if self.last_result_ is None:
+            raise RuntimeError("CrossIndustryClient has no cached result. Call fit() or solve() first.")
+        return self.last_result_
+
+    def fit_predict(self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        return self.solve(problem_type, idempotency_key=idempotency_key, **params)
+
+    def recommend(self, **spec: Any) -> Dict[str, Any]:
+        resp = self._request("POST", f"{self.root}/v1/catalog/recommend", json_payload=spec)
+        return resp.json()
+
+
+class OptimizationStudyClient(BaseAPIClient):
+    """
+    Google Vizier / Optuna-style Remote Ask-and-Tell Client over REST (`/v1/public/studies/*`).
+    """
+
+    def __init__(
+        self,
+        bounds: Sequence[Tuple[float, float]],
+        strategy: str = "gp_ei",
+        n_startup_trials: int = 6,
+        api_key: Optional[str] = None,
+        base_url: Optional[str] = None,
+        **kwargs: Any,
+    ):
+        super().__init__(
+            model_name=f"study:{strategy}",
+            api_key=api_key,
+            base_url=base_url,
+            strategy=strategy,
+            n_startup_trials=int(n_startup_trials),
+            **kwargs,
+        )
+        self.bounds = [list(b) for b in bounds]
+        self.strategy = strategy
+        self.n_startup_trials = int(n_startup_trials)
+        self.best_x_: Optional[np.ndarray] = None
+        self.study_id: str = self._create_study()
+
+    def _create_study(self) -> str:
+        resp = self._request(
+            "POST",
+            f"{self.root}/v1/public/studies",
+            json_payload={
+                "bounds": self.bounds,
+                "strategy": self.strategy,
+                "n_startup_trials": self.n_startup_trials,
+            },
+        )
+        return str(resp.json()["study_id"])
+
+    def reset(self, **params: Any):
+        super().reset(**params)
+        self.best_x_ = None
+        self.study_id = self._create_study()
+        return self
+
+    def ask(self, n_suggestions: int = 1) -> List[List[float]]:
+        resp = self._request(
+            "POST",
+            f"{self.root}/v1/public/studies/{self.study_id}/ask",
+            json_payload={"n_suggestions": n_suggestions},
+        )
+        return resp.json()["suggestions"]
+
+    def tell(self, x: Sequence[float], y: float) -> Dict[str, Any]:
+        resp = self._request(
+            "POST",
+            f"{self.root}/v1/public/studies/{self.study_id}/tell",
+            json_payload={"x": [float(v) for v in x], "y": float(y)},
+        )
+        res = resp.json()
+        self.last_result_ = res
+        if "best_x" in res and res["best_x"] is not None:
+            self.best_x_ = np.asarray(res["best_x"], dtype=np.float64)
+        return res
+
+    def get(self) -> Dict[str, Any]:
+        return self._request("GET", f"{self.root}/v1/public/studies/{self.study_id}").json()
+
+    def optimize(self, objective_fn: Callable[[np.ndarray], float], n_trials: int = 20) -> Dict[str, Any]:
+        last: Dict[str, Any] = {}
+        for _ in range(n_trials):
+            x_cand = self.ask(1)[0]
+            y_val = float(objective_fn(np.asarray(x_cand, float)))
+            last = self.tell(x_cand, y_val)
+        return last
+
+    def solve(self, objective_fn: Callable[[np.ndarray], float], n_trials: int = 20) -> Dict[str, Any]:
+        return self.optimize(objective_fn, n_trials=n_trials)
+
+    def fit(self, objective_fn: Callable[[np.ndarray], float], n_trials: int = 20):
+        self.optimize(objective_fn, n_trials=n_trials)
+        return self
+
+    def predict(self) -> np.ndarray:
+        if self.best_x_ is None:
+            raise RuntimeError("Study has no evaluated trials yet. Call fit() or optimize() first.")
+        return self.best_x_
+
+    def fit_predict(self, objective_fn: Callable[[np.ndarray], float], n_trials: int = 20) -> np.ndarray:
+        return self.fit(objective_fn, n_trials=n_trials).predict()
+
+
+class _PortfolioResource:
+    """Stripe-style namespace for ``client.portfolio`` endpoints."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def solve(
+        self,
+        model: Optional[str] = None,
+        covariance_matrix: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        returns_matrix: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        expected_returns: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        parameters: Optional[Dict[str, Any]] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        return self._client.optimize(
+            model=model,
+            covariance_matrix=covariance_matrix,
+            returns_matrix=returns_matrix,
+            expected_returns=expected_returns,
+            parameters=parameters,
+            idempotency_key=idempotency_key,
+        )
+
+    def optimize(self, *args: Any, **kwargs: Any) -> Dict[str, Any]:
+        return self.solve(*args, **kwargs)
+
+    def fit_predict(
+        self,
+        X: np.ndarray,
+        y: Optional[np.ndarray] = None,
+        model: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ) -> np.ndarray:
+        return self._client.fit_predict(X, y=y, model=model, idempotency_key=idempotency_key, **params)
+
+    def solve_dataframe(
+        self,
+        df: Any,
+        model: Optional[str] = None,
+        is_prices: bool = True,
+        parameters: Optional[Dict[str, Any]] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """
+        End-to-end Pandas/SQL DataFrame helper: cleans NaNs, computes returns & covariance,
+        calls ``/v1/optimize/solve``, and returns ``allocation: {ticker: weight}``.
+        """
+        from .data import prepare_market_inputs
+
+        prep = prepare_market_inputs(df, is_prices=is_prices)
+        tickers = prep["tickers"]
+        res = self.solve(
+            model=model,
+            covariance_matrix=prep["covariance_matrix"],
+            returns_matrix=prep["returns_matrix"],
+            expected_returns=prep["expected_returns_daily"],
+            parameters=parameters,
+            idempotency_key=idempotency_key,
+        )
+        res["tickers"] = tickers
+        res["allocation"] = {t: float(w) for t, w in zip(tickers, res["weights"])}
+        return res
+
+
+class _IndustriesResource:
+    """Stripe-style namespace for ``client.industries`` cross-industry solvers & jobs."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def solve(self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        return self._client.cross_industry(problem_type, idempotency_key=idempotency_key, **params)
+
+    def submit_job(self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        return self._client._request(
+            "POST",
+            f"{self._client.root}/v1/public/jobs",
+            json_payload={"problem_type": problem_type, "params": params},
+            idempotency_key=idempotency_key,
+        ).json()
+
+    def get_job(self, job_id: str) -> Dict[str, Any]:
+        return self._client._request("GET", f"{self._client.root}/v1/public/jobs/{job_id}").json()
+
+    def wait_for_job(self, job_id: str, timeout_s: float = 15.0, poll_interval_s: float = 0.05) -> Dict[str, Any]:
+        deadline = time.time() + float(timeout_s)
+        while time.time() < deadline:
+            res = self.get_job(job_id)
+            if res.get("status") in ("COMPLETED", "FAILED"):
+                return res
+            time.sleep(poll_interval_s)
+        raise TimeoutError(f"Job '{job_id}' did not finish within {timeout_s}s.")
+
+
+class _StudiesResource:
+    """Stripe-style namespace for ``client.studies`` black-box Ask/Tell optimization."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def create(
+        self,
+        bounds: Sequence[Tuple[float, float]],
+        strategy: str = "gp_ei",
+        n_startup_trials: int = 6,
+    ) -> OptimizationStudyClient:
+        return self._client.study(bounds=bounds, strategy=strategy, n_startup_trials=n_startup_trials)
+
+    def ask(self, study_id: str, n_suggestions: int = 1) -> List[List[float]]:
+        return self._client._request(
+            "POST", f"{self._client.root}/v1/public/studies/{study_id}/ask", json_payload={"n_suggestions": n_suggestions}
+        ).json()["suggestions"]
+
+    def tell(self, study_id: str, x: Sequence[float], y: float) -> Dict[str, Any]:
+        return self._client._request(
+            "POST",
+            f"{self._client.root}/v1/public/studies/{study_id}/tell",
+            json_payload={"x": [float(v) for v in x], "y": float(y)},
+        ).json()
+
+    def get(self, study_id: str) -> Dict[str, Any]:
+        return self._client._request("GET", f"{self._client.root}/v1/public/studies/{study_id}").json()
+
+
+class _CatalogResource:
+    """Stripe-style namespace for ``client.catalog`` discovery & recommendation."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def models(self) -> Dict[str, Any]:
+        return self._client.models()
+
+    def algorithms(self, industry: Optional[str] = None, tier: Optional[str] = None) -> Dict[str, Any]:
+        params = []
+        if industry:
+            params.append(f"industry={industry}")
+        if tier:
+            params.append(f"tier={tier}")
+        q = ("?" + "&".join(params)) if params else ""
+        return self._client._request("GET", f"{self._client.root}/v1/catalog/algorithms{q}").json()
+
+    def recommend(self, **spec: Any) -> Dict[str, Any]:
+        return self._client.recommend(**spec)
+
+
+class _TelemetryResource:
+    """Stripe-style namespace for ``client.telemetry`` SLO health, quota & metrics."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def health(self) -> Dict[str, Any]:
+        return self._client.health()
+
+    def usage(self) -> Dict[str, Any]:
+        return self._client.usage()
+
+    def metrics(self) -> Dict[str, Any]:
+        return self._client.metrics()
+
+
+class _AdminResource:
+    """Enterprise-only control namespace for ``client.admin`` live operations."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def reload(self, purge_windows: bool = False, clear_idempotency: bool = False) -> Dict[str, Any]:
+        return self._client._request(
+            "POST",
+            f"{self._client.root}/v1/admin/reload",
+            json_payload={"purge_windows": bool(purge_windows), "clear_idempotency": bool(clear_idempotency)},
+        ).json()
+
+    def revoke_key(self, api_key: str) -> Dict[str, Any]:
+        return self._client._request(
+            "POST",
+            f"{self._client.root}/v1/admin/revoke-key",
+            json_payload={"api_key": api_key},
+        ).json()
+
+
+class ConicFolioClient(BaseAPIClient):
+    """
+    Unified Stripe-style SDK Client for the ConicFolio Optimization Platform:
+      - Resource namespaces: ``.portfolio``, ``.industries``, ``.studies``,
+        ``.catalog``, ``.telemetry``, ``.admin``
+      - Lifecycle & validation: ``.connect()``, ``.validate()``, ``.reset()``,
+        ``.reload()``, ``.close()``, ``with ConicFolioClient(...) as client:``
+      - Direct estimators: ``.optimize(...)``, ``.fit(...)``, ``.predict()``,
+        ``.fit_predict(...)``, ``.solve(...)``
+    """
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        base_url: Optional[str] = None,
+        endpoint_url: Optional[str] = None,
+        default_model: str = "min_variance",
+        max_retries: int = 2,
+        timeout: float = 15.0,
+        **parameters: Any,
+    ):
+        super().__init__(
+            model_name=default_model,
+            api_key=api_key,
+            endpoint_url=endpoint_url,
+            base_url=base_url,
+            max_retries=max_retries,
+            timeout=timeout,
+            **parameters,
+        )
+        self.portfolio = _PortfolioResource(self)
+        self.industries = _IndustriesResource(self)
+        self.studies = _StudiesResource(self)
+        self.catalog = _CatalogResource(self)
+        self.telemetry = _TelemetryResource(self)
+        self.admin = _AdminResource(self)
+
+    def optimize(
+        self,
+        model: Optional[str] = None,
+        covariance_matrix: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        returns_matrix: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        expected_returns: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        parameters: Optional[Dict[str, Any]] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        payload: Dict[str, Any] = {
+            "model": model or self.model_name or "min_variance",
+            "parameters": {**self.parameters, **(parameters or {})},
+        }
+        if covariance_matrix is not None:
+            mat = np.asarray(covariance_matrix, dtype=np.float64)
+            self.validate(mat, expected_returns)
+            payload["covariance_matrix"] = mat.tolist()
+        elif returns_matrix is not None:
+            mat = np.asarray(returns_matrix, dtype=np.float64)
+            self.validate(mat, expected_returns)
+            payload["returns_matrix"] = mat.tolist()
+        else:
+            raise ValidationError("Either covariance_matrix or returns_matrix must be provided.")
+        if expected_returns is not None:
+            payload["expected_returns"] = np.asarray(expected_returns, dtype=np.float64).tolist()
+
+        res = self._request(
+            "POST",
+            self.endpoint_url,
+            json_payload=payload,
+            idempotency_key=idempotency_key,
+        ).json()
+        self.weights_ = np.asarray(res["weights"], dtype=np.float64)
+        self.solve_time_ms_ = res.get("solve_time_ms")
+        self.effective_assets_ = res.get("effective_assets")
+        self.rate_limit_info_ = res.get("rate_limit", {})
+        self.last_result_ = res
+        return res
+
+    def cross_industry(
+        self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any
+    ) -> Dict[str, Any]:
+        res = self._request(
+            "POST",
+            f"{self.root}/v1/public/cross-industry/solve",
+            json_payload={"problem_type": problem_type, "params": params},
+            idempotency_key=idempotency_key,
+        ).json()
+        self.last_result_ = res
+        return res
+
+    def recommend(self, **spec: Any) -> Dict[str, Any]:
+        return self._request("POST", f"{self.root}/v1/catalog/recommend", json_payload=spec).json()
+
+    def study(
+        self,
+        bounds: Sequence[Tuple[float, float]],
+        strategy: str = "gp_ei",
+        n_startup_trials: int = 6,
+    ) -> OptimizationStudyClient:
+        return OptimizationStudyClient(
+            bounds=bounds,
+            strategy=strategy,
+            n_startup_trials=n_startup_trials,
+            api_key=self.api_key,
+            base_url=self.root,
+        )
+
+    def fit(
+        self,
+        X: np.ndarray,
+        y: Optional[np.ndarray] = None,
+        model: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ):
+        mat = np.asarray(X, dtype=np.float64)
+        if mat.ndim == 2 and mat.shape[0] == mat.shape[1]:
+            self.optimize(model=model, covariance_matrix=mat, expected_returns=y, parameters=params, idempotency_key=idempotency_key)
+        else:
+            self.optimize(model=model, returns_matrix=mat, expected_returns=y, parameters=params, idempotency_key=idempotency_key)
+        return self
+
+    def predict(self, X: Optional[np.ndarray] = None) -> np.ndarray:
+        if self.weights_ is None:
+            raise RuntimeError("ConicFolioClient has not solved a portfolio yet. Call fit() or optimize() first.")
+        return self.weights_
+
+    def fit_predict(
+        self,
+        X: np.ndarray,
+        y: Optional[np.ndarray] = None,
+        model: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ) -> np.ndarray:
+        return self.fit(X, y=y, model=model, idempotency_key=idempotency_key, **params).predict()
+
+    def solve(
+        self,
+        target: Union[str, np.ndarray],
+        y: Optional[np.ndarray] = None,
+        model: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ) -> Dict[str, Any]:
+        """Dispatch either a cross-industry problem string or a portfolio matrix cleanly."""
+        if isinstance(target, str):
+            return self.cross_industry(target, idempotency_key=idempotency_key, **params)
+        mat = np.asarray(target, dtype=np.float64)
+        if mat.ndim == 2 and mat.shape[0] == mat.shape[1]:
+            return self.optimize(
+                model=model, covariance_matrix=mat, expected_returns=y, parameters=params, idempotency_key=idempotency_key
+            )
+        return self.optimize(
+            model=model, returns_matrix=mat, expected_returns=y, parameters=params, idempotency_key=idempotency_key
+        )

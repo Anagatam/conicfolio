@@ -236,6 +236,21 @@ Hands-on Jupyter walkthroughs are available in the [`notebooks/`](notebooks/) di
 - [`01_risk_parity_quickstart.ipynb`](notebooks/01_risk_parity_quickstart.ipynb): Solving Equal Risk Contribution step-by-step with interactive visualizers.
 - [`02_hierarchical_clustering_hrp_herc.ipynb`](notebooks/02_hierarchical_clustering_hrp_herc.ipynb): Tree clustering, dendrogram extraction, and recursive risk budgeting.
 
+### Conic Optimization Cookbook (`conicfolio.cookbook`)
+
+Install the optional local modeling cookbook extra (`pip install conicfolio[cookbook]`) to run 29 standalone mathematical recipes covering SOCP, 3D Power Cones, Exponential Cones, Semidefinite Programming (SDP), Portfolio Optimization, Industrial Engineering, and Convex ML:
+
+```python
+from conicfolio.cookbook import (
+    MeanVarianceSOCP,
+    PowerConeMarketImpact,
+    EqualRiskContributionERC,
+    BinaryQuadraticSDP,
+)
+```
+
+See [`docs/cookbook.md`](docs/cookbook.md) for the complete module catalog and open-source solver capability matrix.
+
 ---
 
 ## Benchmarking Methodology & Specifications
