@@ -26,9 +26,9 @@ except ModuleNotFoundError:
         os.path.join(_cb_dir, "__init__.py"),
         submodule_search_locations=[_cb_dir],
     )
+    assert _spec is not None and _spec.loader is not None
     _cb = importlib.util.module_from_spec(_spec)
     sys.modules["public_conicfolio_cookbook"] = _cb
-    assert _spec is not None and _spec.loader is not None
     _spec.loader.exec_module(_cb)
 
 SecondOrderCone = _cb.SecondOrderCone

@@ -30,9 +30,9 @@ def _get_sdk():
         os.path.join(pkg_dir, "__init__.py"),
         submodule_search_locations=[pkg_dir],
     )
+    assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     sys.modules["conicfolio_cov_alias"] = mod
-    assert spec is not None and spec.loader is not None
     spec.loader.exec_module(mod)
     return mod
 
@@ -273,3 +273,29 @@ def test_cookbook_edge_branches_and_helpers():
     assert gm["status"] == "OPTIMAL"
     iis_empty = cb_mod.InfeasibilityDiagnosticsIIS.isolate_conflicts(np.empty((0, 2)), np.empty(0))
     assert iis_empty["iis_size"] == 0
+
+
+@patch("requests.request")
+def test_cookbook_and_keys_resources(mock_req):
+    mock_req.side_effect = [
+        _mock_resp(200, {"count": 39, "recipes": [{"recipe": "MeanVarianceSOCP.optimize"}]}),
+        _mock_resp(200, {"status": "success", "recipe": "SecondOrderCone.solve_socp_ball_constraint", "result": {"status": "OPTIMAL"}}),
+        _mock_resp(200, {"status": "issued", "api_key": "cf_live_issued_free_key", "tier": "free"}),
+    ]
+    client = sdk.ConicFolioClient(base_url="https://api.example.com")
+    recs = client.cookbook.recipes(category="portfolio_recipes")
+    assert recs["count"] == 39
+
+    res = client.cookbook.solve(
+        "SecondOrderCone.solve_socp_ball_constraint",
+        c=np.array([1.0, 2.0]),
+        A_list=[np.eye(2)],
+        b_list=[np.zeros(2)],
+        d_list=[2.0],
+        meta={"arr": np.array([1, 2]), "scalar": np.float64(3.0)},
+    )
+    assert res["result"]["status"] == "OPTIMAL"
+
+    issued = client.keys.issue("dev@example.com", name="Dev User", organization="Quant Lab")
+    assert issued["tier"] == "free"
+    assert client.api_key == "cf_live_issued_free_key"

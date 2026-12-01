@@ -7,6 +7,7 @@ exceptions, retries, Ask/Tell studies, data loading & optional API gateway tests
 
 from __future__ import annotations
 
+import importlib
 import importlib.util
 import os
 import sys
@@ -35,9 +36,9 @@ def _load_public_sdk():
         os.path.join(pkg_dir, "__init__.py"),
         submodule_search_locations=[pkg_dir],
     )
+    assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     sys.modules["public_conicfolio"] = mod
-    assert spec is not None and spec.loader is not None
     spec.loader.exec_module(mod)
     return mod
 
@@ -58,7 +59,7 @@ def test_public_sdk_data_loader():
 @patch("pandas.read_parquet")
 def test_public_sdk_data_loader_parquet_connector(mock_read_parquet):
     dates = pd.date_range("2024-01-01", periods=10, freq="B")
-    fake_df = pd.DataFrame(np.full((10, 4), 0.001), index=dates, columns=["A", "B", "C", "D"])
+    fake_df = pd.DataFrame(np.full((10, 4), 0.001), index=dates, columns=pd.Index(["A", "B", "C", "D"]))
     mock_read_parquet.return_value = fake_df
 
     payload = sdk.load_from_parquet("dummy.parquet", is_prices=False)
@@ -69,19 +70,19 @@ def test_public_sdk_data_loader_parquet_connector(mock_read_parquet):
 
 def test_base_estimator_get_and_set_params():
     est = sdk.BaseEstimator()
-    est.model_name = "test_model"
-    est.parameters = {"param1": 10}
+    setattr(est, "model_name", "test_model")
+    setattr(est, "parameters", {"param1": 10})
 
     params = est.get_params()
     assert params["model_name"] == "test_model"
     assert params["param1"] == 10
 
     est.set_params(param1=20, param2="new")
-    assert est.parameters["param1"] == 20
-    assert est.parameters["param2"] == "new"
+    assert getattr(est, "parameters")["param1"] == 20
+    assert getattr(est, "parameters")["param2"] == "new"
 
     est.set_params(model_name="updated_model")
-    assert est.model_name == "updated_model"
+    assert getattr(est, "model_name") == "updated_model"
 
     est2 = sdk.BaseEstimator()
     est2.set_params(extra_param=123)
@@ -140,7 +141,7 @@ def test_public_sdk_risk_parity_serialization_and_wrappers(mock_req):
     _, kwargs = mock_req.call_args
     assert kwargs["headers"]["X-API-Key"] == "cf_live_mock_test_key"
     assert kwargs["json"]["model"] == "risk_parity"
-    assert len(model.weights_) == 2
+    assert model.weights_ is not None and len(model.weights_) == 2
     assert model.predict() is not None
 
     for cls_obj, expected_key in [
@@ -223,7 +224,9 @@ def test_public_sdk_live_e2e_against_fastapi_gateway():
     fastapi_tc = pytest.importorskip("fastapi.testclient")
     if REPO_ROOT not in sys.path:
         sys.path.insert(0, REPO_ROOT)
-    from server.app import app, limiter
+    server_app_mod = importlib.import_module("server.app")
+    app = server_app_mod.app
+    limiter = server_app_mod.limiter
 
     limiter.minute_windows.pop("cf_free_user_123", None)
     tc = fastapi_tc.TestClient(app)

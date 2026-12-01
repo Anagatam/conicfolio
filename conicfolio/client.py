@@ -815,6 +815,55 @@ class _TelemetryResource:
         return self._client.metrics()
 
 
+def _to_json_param(val: Any) -> Any:
+    if isinstance(val, np.ndarray):
+        return val.tolist()
+    if isinstance(val, np.generic):
+        return val.item()
+    if isinstance(val, (list, tuple)):
+        return [_to_json_param(x) for x in val]
+    if isinstance(val, dict):
+        return {str(k): _to_json_param(v) for k, v in val.items()}
+    return val
+
+
+class _CookbookResource:
+    """Stripe-style namespace for ``client.cookbook`` remote recipe discovery & execution."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def recipes(self, category: Optional[str] = None) -> Dict[str, Any]:
+        q = f"?category={category}" if category else ""
+        return self._client._request("GET", f"{self._client.root}/v1/public/cookbook/recipes{q}").json()
+
+    def solve(self, recipe: str, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        clean_params = {k: _to_json_param(v) for k, v in params.items()}
+        return self._client._request(
+            "POST",
+            f"{self._client.root}/v1/public/cookbook/solve",
+            json_payload={"recipe": recipe, "params": clean_params},
+            idempotency_key=idempotency_key,
+        ).json()
+
+
+class _KeysResource:
+    """Self-service namespace for ``client.keys`` public Free-tier API key provisioning."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def issue(self, email: str, name: str = "", organization: str = "", bind: bool = True) -> Dict[str, Any]:
+        res = self._client._request(
+            "POST",
+            f"{self._client.root}/v1/auth/keys/issue",
+            json_payload={"email": email, "name": name, "organization": organization},
+        ).json()
+        if bind and res.get("api_key"):
+            self._client.api_key = res["api_key"]
+        return res
+
+
 class _AdminResource:
     """Enterprise-only control namespace for ``client.admin`` live operations."""
 
@@ -868,6 +917,8 @@ class ConicFolioClient(BaseAPIClient):
         )
         self.portfolio = _PortfolioResource(self)
         self.industries = _IndustriesResource(self)
+        self.cookbook = _CookbookResource(self)
+        self.keys = _KeysResource(self)
         self.studies = _StudiesResource(self)
         self.catalog = _CatalogResource(self)
         self.telemetry = _TelemetryResource(self)
