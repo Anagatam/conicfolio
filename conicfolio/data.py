@@ -144,6 +144,6 @@ def load_from_yfinance(
     if raw is None or raw.empty:
         raise ValueError("No market data returned from yfinance.")
     close_raw = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
-    close_df: pd.DataFrame = close_raw.to_frame(name=str(tickers[0])) if isinstance(close_raw, pd.Series) else pd.DataFrame(close_raw)
+    close_df: pd.DataFrame = close_raw.to_frame(name=tickers[0]) if isinstance(close_raw, pd.Series) else pd.DataFrame(close_raw)
     ordered = [t for t in tickers if t in close_df.columns]
     return prepare_market_inputs(pd.DataFrame(close_df[ordered]), is_prices=True)

@@ -48,7 +48,7 @@ def cmd_doctor() -> Dict[str, object]:
         import cvxpy as cp
 
         open_source = {"CLARABEL", "ECOS", "ECOS_BB", "HIGHS", "OSQP", "SCIP", "SCIPY", "SCS", "CBC", "GLPK", "GLPK_MI"}
-        solvers = [str(s) for s in cp.installed_solvers() if str(s).upper() in open_source]
+        solvers = [s for s in cp.installed_solvers() if s.upper() in open_source]
     return {
         "environment": cmd_info(),
         "dependencies": deps,

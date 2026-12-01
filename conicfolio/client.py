@@ -182,7 +182,7 @@ class BaseAPIClient(BaseEstimator):
         if active_key:
             headers["X-API-Key"] = active_key
         if idempotency_key:
-            headers["Idempotency-Key"] = str(idempotency_key)
+            headers["Idempotency-Key"] = idempotency_key
         return headers
 
     def _request(
