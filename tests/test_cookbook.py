@@ -15,7 +15,6 @@ import os
 import sys
 
 import numpy as np
-import pytest
 
 try:
     import conicfolio.cookbook as _cb

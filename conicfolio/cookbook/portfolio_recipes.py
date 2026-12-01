@@ -15,7 +15,7 @@ Institutional portfolio optimization formulations spanning:
 
 from __future__ import annotations
 import math
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, Optional
 import numpy as np
 import cvxpy as cp
 

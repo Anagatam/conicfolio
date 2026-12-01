@@ -14,8 +14,7 @@ Formulations for statistical estimation, machine learning, and geometry:
 """
 
 from __future__ import annotations
-import math
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict
 import numpy as np
 import cvxpy as cp
 

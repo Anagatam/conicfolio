@@ -13,8 +13,7 @@ interior-point solvers for standard and specialized convex cones:
 """
 
 from __future__ import annotations
-import math
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional
 import numpy as np
 import cvxpy as cp
 
