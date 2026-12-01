@@ -48,17 +48,21 @@ class MultiNormRegression:
             prob = build_problem(cp.Minimize(cp.norm_inf(res)))
         elif norm_type == "deadzone":
             t = cp.Variable(N, nonneg=True)
-            cons: List[Any] = [t >= res - deadzone_threshold, t >= -res - deadzone_threshold]
-            prob = build_problem(cp.Minimize(cp.sum(t)), cons)
+            prob = build_problem(
+                cp.Minimize(cp.sum(t)),
+                [t >= res - deadzone_threshold, t >= -res - deadzone_threshold],
+            )
         elif norm_type == "lp":
             t = cp.Variable(N, nonneg=True)
             v = cp.Variable(N, nonneg=True)
-            cons: List[Any] = [
-                v >= res,
-                v >= -res,
-                cp.PowCone3D(t, np.ones(N), v, 1.0 / p_norm),
-            ]
-            prob = build_problem(cp.Minimize(cp.sum(t)), cons)
+            prob = build_problem(
+                cp.Minimize(cp.sum(t)),
+                [
+                    v >= res,
+                    v >= -res,
+                    cp.PowCone3D(t, np.ones(N), v, 1.0 / p_norm),
+                ],
+            )
         else:  # l2
             prob = build_problem(cp.Minimize(cp.norm2(res)))
 
