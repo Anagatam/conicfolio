@@ -19,21 +19,39 @@ import numpy as np
 import pandas as pd
 
 
-def load_market_data(n_assets: int = 15) -> pd.DataFrame:
+def load_market_data(n_assets: int = 15, n_sessions: int = 1257, seed: int = 42) -> pd.DataFrame:
     """
-    Load real-world institutional multi-asset daily returns.
-    """
-    local_path = os.path.join(
-        os.path.dirname(__file__), "..", "..", "conicfolio", "data", "real_market_universe.parquet"
-    )
-    if os.path.exists(local_path):
-        df = pd.read_parquet(local_path)
-        return df.iloc[:, :n_assets]
+    Generate deterministic multi-factor synthetic institutional daily returns.
 
-    rng = np.random.default_rng(42)
-    assets = [f"ASSET_{i+1:02d}" for i in range(n_assets)]
-    dates = pd.date_range("2019-01-01", periods=252, freq="B")
-    returns = rng.normal(0.0004, 0.012, size=(len(dates), n_assets))
+    Third-party market datasets are intentionally not redistributed in the SDK.
+    Use `load_from_sql`, `load_from_parquet`, `load_from_csv`, or `load_from_yfinance`
+    to ingest your own live or licensed market universe.
+    """
+    rng = np.random.default_rng(seed)
+    n_factors = 5
+    factor_names = ["EQUITY_US", "EQUITY_GLOBAL", "RATES_GOV", "CREDIT_IG", "COMMODITY"]
+    assets = [f"{factor_names[i % n_factors]}_{i + 1:02d}" for i in range(n_assets)]
+    dates = pd.date_range("2019-01-03", periods=n_sessions, freq="B")
+
+    # Correlated 5-factor return generating process (annualized ~10-18% vol structure)
+    factor_cov = np.array(
+        [
+            [1.00, 0.72, -0.28, 0.45, 0.25],
+            [0.72, 1.00, -0.22, 0.42, 0.30],
+            [-0.28, -0.22, 1.00, 0.35, -0.10],
+            [0.45, 0.42, 0.35, 1.00, 0.15],
+            [0.25, 0.30, -0.10, 0.15, 1.00],
+        ],
+        dtype=np.float64,
+    )
+    factors = rng.multivariate_normal(np.zeros(n_factors), factor_cov, size=n_sessions) * 0.011
+    loadings = np.zeros((n_assets, n_factors), dtype=np.float64)
+    for i in range(n_assets):
+        loadings[i, i % n_factors] = 0.85
+        loadings[i, (i + 1) % n_factors] = 0.15
+
+    idio = rng.normal(0.00035, 0.005, size=(n_sessions, n_assets))
+    returns = factors @ loadings.T + idio
     return pd.DataFrame(returns, index=dates, columns=assets)
 
 

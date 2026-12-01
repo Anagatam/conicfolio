@@ -38,12 +38,19 @@ from .client import (
     set_api_key,
     set_api_endpoint,
 )
-from .data import load_market_data
+from .data import (
+    load_from_csv,
+    load_from_parquet,
+    load_from_sql,
+    load_from_yfinance,
+    load_market_data,
+    prepare_market_inputs,
+)
 
 try:
     from . import cookbook
 except ImportError:  # Optional cookbook extra dependencies (cvxpy/clarabel)
-    cookbook = None
+    cookbook = None  # type: ignore[assignment]
 
 load_real_market_universe = load_market_data
 
@@ -83,4 +90,9 @@ __all__ = [
     "set_api_endpoint",
     "load_market_data",
     "load_real_market_universe",
+    "prepare_market_inputs",
+    "load_from_sql",
+    "load_from_parquet",
+    "load_from_csv",
+    "load_from_yfinance",
 ]

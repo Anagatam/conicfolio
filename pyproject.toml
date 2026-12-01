@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "conicfolio"
 version = "2.9.0"
-description = "Public Python SDK for ConicFolio: High-Performance Conic Portfolio Optimization API (Equal Risk Contribution, HRP, HERC, CVaR)"
+description = "Public Python SDK & Conic Cookbook for ConicFolio: Portfolio Optimization, Quantitative Risk, and Convex Modeling"
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [
@@ -25,8 +25,14 @@ dependencies = [
     "pandas>=1.4.0",
 ]
 
+[project.scripts]
+conicfolio = "conicfolio.cli:main"
+
 [tool.setuptools.packages.find]
 include = ["conicfolio*"]
+
+[tool.setuptools.package-data]
+conicfolio = ["py.typed", "cookbook/*.md"]
 
 [project.optional-dependencies]
 cookbook = [
@@ -34,9 +40,16 @@ cookbook = [
     "cvxpy>=1.4.0",
     "clarabel>=0.7.0",
 ]
+data = [
+    "yfinance>=0.2.36",
+    "pyarrow>=14.0.0",
+]
 dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.8.0",
+    "types-requests>=2.31.0",
     "scipy>=1.11.0",
     "cvxpy>=1.4.0",
     "clarabel>=0.7.0",
@@ -46,3 +59,18 @@ dev = [
 Homepage = "https://conicfolio.com"
 Documentation = "https://conicfolio.readthedocs.io/"
 Repository = "https://github.com/Anagatam/conicfolio"
+Changelog = "https://github.com/Anagatam/conicfolio/blob/main/CHANGELOG.md"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

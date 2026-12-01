@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a bug in conicfolio or conicfolio.cookbook
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of the unexpected behavior or solver error.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal Reproducible Example
+      description: Standalone Python snippet using synthetic or public inputs.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, OS, and `conicfolio doctor` output.
+      placeholder: |
+        - OS: Linux / macOS
+        - Python: 3.11
+        - conicfolio version: 2.9.0
+    validations:
+      required: true

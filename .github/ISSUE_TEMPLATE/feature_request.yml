@@ -1,0 +1,19 @@
+name: Feature or Formulation Request
+description: Propose a new SDK feature, connector, or conic cookbook recipe
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Motivation & Problem Formulation
+      description: Describe the optimization domain, cone structure, or SDK capability requested.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_api
+    attributes:
+      label: Proposed API or Cookbook Signature
+      render: python
+    validations:
+      required: false

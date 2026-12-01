@@ -18,10 +18,9 @@
 
 [![CI Status](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=16A34A)](https://github.com/Anagatam/conicfolio/actions)
 [![Documentation](https://img.shields.io/badge/docs-Read%20the%20Docs-0EA5E9.svg?logo=readthedocs&logoColor=white)](https://conicfolio.readthedocs.io/)
-[![Test Suite](https://img.shields.io/badge/tests-75%20passing-10B981.svg?logo=pytest&logoColor=white)](https://github.com/Anagatam/conicfolio)
 [![codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg?token=af628088-6090-4762-a4dc-8cb9da5d695c)](https://codecov.io/gh/Anagatam/conicfolio)
-[![Code Style](https://img.shields.io/badge/code%20style-black-475569.svg)](https://github.com/psf/black)
-[![Type Checking](https://img.shields.io/badge/typing-mypy%20strict-7C3AED.svg)](http://mypy-lang.org/)
+[![Code Style](https://img.shields.io/badge/lint-ruff-475569.svg)](https://docs.astral.sh/ruff/)
+[![Type Checking](https://img.shields.io/badge/typing-mypy-7C3AED.svg)](http://mypy-lang.org/)
 
 **Deterministic Sub-Millisecond Convex Conic, Second-Order Cone & Machine Learning Portfolio Optimization for Systematic Hedge Funds.**
 
@@ -40,14 +39,14 @@
 - **Sub-Millisecond Execution**: Newton-Raphson Equal Risk Contribution solved in **0.29 ms** for a 15-asset universe, scaling to **0.47 ms** for 25 assets.
 - **Zero Local Compilation Overhead**: Pure Python thin-client architecture with zero C/C++ compiler or commercial licensing requirements.
 - **Standard Estimator Conventions**: Self-contained `fit()`, `predict()`, and `fit_predict()` estimator interface with zero external machine learning library lock-in.
-- **Real-World Institutional Market Data**: Bundled with 1,257 trading days (2019–2024) of real market returns across 25 institutional instruments.
+- **Synthetic Benchmark & BYOD Connectors**: Ships with a deterministic 5-factor synthetic return generator (`load_market_data`) plus SQL, Parquet, CSV, and user-initiated `yfinance` connectors (`load_from_sql`, `load_from_parquet`, `load_from_csv`, `load_from_yfinance`) without redistributing third-party market feeds.
 - **Bifurcated Delivery Architecture**: Free public REST API for research and evaluation; air-gapped on-premise hardware enclaves for Tier-1 institutions.
 
 ---
 
 ## Empirical Performance & Visualizations
 
-Every chart below is mathematically calculated using **ConicFolio's actual algorithms** executed on the **bundled institutional market dataset** (1,257 trading days, 2019–2024).
+Every chart below is mathematically calculated using **ConicFolio's actual algorithms** evaluated on a 25-instrument multi-asset daily sample (1,257 trading sessions, 2019–2024). Third-party historical series are not redistributed in the repository; see [`conicfolio/data.py`](conicfolio/data.py) for Bring-Your-Own-Data ingestion.
 
 ### 1. Measured Solver Execution Latency & Hardware Acceleration
 
@@ -280,12 +279,12 @@ To ensure mathematical reproducibility and independent verification, all perform
 
 ## Code Style, Testing & Architecture
 
-### Code Style & Quality Standards
+### Code Style, Typing & CLI
 
-- **Formatting**: Strictly PEP 8 compliant, formatted using `black` with an 88-character maximum line length.
-- **Linting**: Validated with `flake8` and `ruff` for code hygiene and cognitive complexity.
-- **Static Typing**: Comprehensive type annotations complying with PEP 484, verified using `mypy --strict`.
-- **Docstrings**: Formatted in accordance with Google Python Style Guide and NumPy documentation standards.
+- **Linting & Formatting:** Enforced in CI with `ruff` (E, F, W rules; PEP 8 compliant) and `.pre-commit-config.yaml`.
+- **Static Typing:** Verified in CI with `mypy` alongside PEP 561 `py.typed` metadata.
+- **CLI Utilities:** Run `conicfolio info`, `conicfolio doctor`, or `conicfolio cookbook` directly from the terminal.
+- **Examples:** Runnable scripts in [`examples/`](examples/) (`quickstart_cookbook.py`, `portfolio_risk_budgeting.py`, `byod_market_connectors.py`).
 
 ### Testing Framework (Pytest)
 

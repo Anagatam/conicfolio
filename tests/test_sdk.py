@@ -47,15 +47,15 @@ def test_public_sdk_data_loader():
     assert df_alias.shape[1] == 3
 
 
-@patch("os.path.exists")
 @patch("pandas.read_parquet")
-def test_public_sdk_data_loader_local_parquet(mock_read_parquet, mock_exists):
-    mock_exists.return_value = True
-    fake_df = pd.DataFrame(np.ones((10, 20)))
+def test_public_sdk_data_loader_parquet_connector(mock_read_parquet):
+    dates = pd.date_range("2024-01-01", periods=10, freq="B")
+    fake_df = pd.DataFrame(np.full((10, 4), 0.001), index=dates, columns=["A", "B", "C", "D"])
     mock_read_parquet.return_value = fake_df
 
-    df = sdk.load_market_data(n_assets=8)
-    assert df.shape == (10, 8)
+    payload = sdk.load_from_parquet("dummy.parquet", is_prices=False)
+    assert payload["tickers"] == ["A", "B", "C", "D"]
+    assert len(payload["returns_matrix"]) == 10
     mock_read_parquet.assert_called_once()
 
 

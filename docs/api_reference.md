@@ -1,69 +1,81 @@
 # API Reference
 
-Complete Python API reference for the `conicfolio` public SDK.
+Complete Python API reference for the `conicfolio` public SDK, data connectors, CLI, and `conicfolio.cookbook`.
 
 ---
 
-## `conicfolio.RiskParity`
+## Core Estimators (`conicfolio.client`)
+
+### `conicfolio.RiskParity`
 ```python
-class RiskParity(api_key: Optional[str] = None)
+class RiskParity(api_key: Optional[str] = None, covariance_estimator: str = "sample", **params)
 ```
 Equal Risk Contribution (ERC) portfolio solver using the Spinu Newton-Raphson convex engine.
 
-**Parameters:**
-- `api_key` *(str, optional)*: Custom ConicFolio API key. If omitted, uses key set by `cf.set_api_key()`.
-
-**Attributes:**
-- `weights_` *(np.ndarray)*: Array of optimal portfolio weights summing to 1.0.
-- `solve_time_ms_` *(float)*: Latency of the optimization execution in milliseconds.
-- `effective_assets_` *(float)*: Herfindahl inverse diversification metric ($N_{eff} = 1 / \sum w_i^2$).
-
----
-
-## `conicfolio.HierarchicalRiskParity`
+### `conicfolio.HierarchicalRiskParity`
 ```python
-class HierarchicalRiskParity(linkage: str = "ward", api_key: Optional[str] = None)
+class HierarchicalRiskParity(linkage: str = "ward", api_key: Optional[str] = None, **params)
 ```
-Hierarchical Risk Parity (HRP) using tree clustering and recursive bisection.
+Hierarchical Risk Parity (HRP) using tree clustering and recursive bisection (`"ward"`, `"single"`, `"complete"`).
 
-**Parameters:**
-- `linkage` *(str)*: Hierarchical clustering linkage method (`"ward"`, `"single"`, `"complete"`).
-
----
-
-## `conicfolio.HierarchicalEqualRiskContribution`
+### `conicfolio.HierarchicalEqualRiskContribution`
 ```python
-class HierarchicalEqualRiskContribution(n_clusters: int = 3, api_key: Optional[str] = None)
+class HierarchicalEqualRiskContribution(n_clusters: int = 3, api_key: Optional[str] = None, **params)
 ```
-Hierarchical Equal Risk Contribution (HERC) balancing risk both within and across asset clusters.
+Hierarchical Equal Risk Contribution (HERC) balancing risk within and across asset clusters.
 
----
-
-## `conicfolio.NestedClusteredOptimization`
+### `conicfolio.NestedClusteredOptimization`
 ```python
-class NestedClusteredOptimization(n_clusters: int = 3, api_key: Optional[str] = None)
+class NestedClusteredOptimization(n_clusters: int = 3, api_key: Optional[str] = None, **params)
 ```
 Nested Clustered Optimization (NCO) decomposing covariance into block-diagonal structures.
 
----
-
-## `conicfolio.ConicPortfolio`
+### `conicfolio.ConicPortfolio`
 ```python
-class ConicPortfolio(objective: str = "min_variance", api_key: Optional[str] = None)
+class ConicPortfolio(objective: str = "min_variance", api_key: Optional[str] = None, **params)
 ```
-General conic portfolio solver.
+General conic portfolio estimator supporting `"min_variance"`, `"max_sharpe"`, `"cvar"`, `"mean_variance"`, `"target_return"`, `"target_risk"`, and `"turnover_constrained"`.
 
-**Objectives:**
-- `"min_variance"`: Minimum overall portfolio volatility.
-- `"max_sharpe"`: Tangency portfolio maximizing return-to-risk ratio.
-- `"cvar"`: Downside tail crash protection minimizing Conditional Value at Risk.
+### Additional Quantitative Estimators
+- `conicfolio.EntropicValueAtRiskPortfolio(alpha=0.05, ...)` — Exponential-cone EVaR allocation
+- `conicfolio.RelativisticValueAtRiskPortfolio(...)` — Relativistic tail risk allocation
+- `conicfolio.EntropicDrawdownAtRiskPortfolio(...)` — EDaR drawdown protection
+- `conicfolio.WassersteinDRO(epsilon=0.02, ...)` — Wasserstein-1 Distributionally Robust optimization
+- `conicfolio.EntropyPoolingPortfolio(...)` — Posterior scenario reweighting
+- `conicfolio.KellyPortfolio(...)`, `conicfolio.CriticalLineAlgorithm(...)`
+- `conicfolio.MaximumDiversification(...)`, `conicfolio.MaximumDecorrelation(...)`
+- `conicfolio.OnlinePortfolioSelection(...)`, `conicfolio.BenchmarkTracking(...)`
+- `conicfolio.BlackLittermanPortfolio(...)`, `conicfolio.NonConvexPortfolio(...)`
 
 ---
 
-## Utility Functions
+## Unified REST, Async & Cross-Industry Clients
 
-### `conicfolio.set_api_key(api_key: str)`
-Configures the global API key for the current Python session.
+### `conicfolio.ConicFolioClient` & `conicfolio.AsyncConicClient`
+Unified synchronous and `asyncio` resource-namespaced clients (`client.portfolio`, `client.industries`, `client.studies`, `client.catalog`, `client.telemetry`).
 
-### `conicfolio.load_market_data(n_assets: int = 15) -> pd.DataFrame`
-Loads 5 years (1,257 daily trading sessions) of real institutional asset returns.
+### `conicfolio.CrossIndustryClient`
+Solves operational optimization models (`"vrp_alns"`, `"astar_grid"`, `"bin_packing"`, `"scheduling_neh"`, `"linear_mpc"`, `"truss_sizing"`, `"economic_dispatch"`, etc.) and queries `recommend()`.
+
+### `conicfolio.OptimizationStudyClient`
+Ask/Tell Bayesian & black-box optimizer client supporting `"gp_ei"`, `"gp_ucb"`, `"tpe"`, and `"cmaes"`.
+
+---
+
+## Data Connectors & Preparation (`conicfolio.data`)
+
+Third-party market feeds are never redistributed; use the connectors below to load synthetic benchmarks or your own licensed data:
+
+- `conicfolio.load_market_data(n_assets=15, n_sessions=1257, seed=42) -> pd.DataFrame` — Deterministic 5-factor synthetic institutional returns.
+- `conicfolio.prepare_market_inputs(df, is_prices=True, annualize_days=252)` — Converts price/return DataFrames to JSON-ready covariance & return payloads.
+- `conicfolio.load_from_sql(connection, query, ...)` — Pivots SQLite/PostgreSQL/DuckDB/SQLAlchemy results directly into API payloads.
+- `conicfolio.load_from_parquet(path, is_prices=True)` — Loads Parquet tables (requires optional `pyarrow`).
+- `conicfolio.load_from_csv(path, date_col="date", is_prices=True)` — Loads CSV tables.
+- `conicfolio.load_from_yfinance(tickers, start="2023-01-01", ...)` — Fetches user-initiated Yahoo Finance data on demand (requires optional `yfinance`).
+
+---
+
+## Local Conic Cookbook & CLI
+
+- **Cookbook (`pip install "conicfolio[cookbook]"`):** Import 29 local recipes from `conicfolio.cookbook` (see [Conic Optimization Cookbook](cookbook.md)).
+- **CLI:** Run `conicfolio info`, `conicfolio doctor`, or `conicfolio cookbook`.
