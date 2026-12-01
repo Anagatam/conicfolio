@@ -15,6 +15,13 @@ SDK_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
 def _load_pkg():
+    try:
+        import conicfolio as cf
+
+        if os.path.abspath(os.path.dirname(cf.__file__)) == os.path.join(SDK_ROOT, "conicfolio"):
+            return cf
+    except ImportError:
+        pass
     pkg_dir = os.path.join(SDK_ROOT, "conicfolio")
     spec = importlib.util.spec_from_file_location(
         "public_conicfolio_cli_test",
@@ -29,7 +36,7 @@ def _load_pkg():
 
 
 sdk = _load_pkg()
-cli = importlib.import_module("public_conicfolio_cli_test.cli")
+cli = importlib.import_module(f"{sdk.__name__}.cli")
 
 
 def test_synthetic_market_data_shape_and_determinism():
@@ -63,6 +70,7 @@ def test_load_from_sql_sqlite():
         price_col="ret",
         is_prices=False,
     )
+    conn.close()
     assert len(payload["tickers"]) == 3
     assert len(payload["returns_matrix"]) == 20
 

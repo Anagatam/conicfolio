@@ -21,7 +21,14 @@ REPO_ROOT = os.path.abspath(os.path.join(SDK_ROOT, ".."))
 
 
 def _load_public_sdk():
-    """Import `public-sdk/conicfolio` cleanly even inside monorepo environments."""
+    """Import `public-sdk/conicfolio`, falling back to alias only inside monorepo root."""
+    try:
+        import conicfolio as cf
+
+        if os.path.abspath(os.path.dirname(cf.__file__)) == os.path.join(SDK_ROOT, "conicfolio"):
+            return cf
+    except ImportError:
+        pass
     pkg_dir = os.path.join(SDK_ROOT, "conicfolio")
     spec = importlib.util.spec_from_file_location(
         "public_conicfolio",
@@ -30,6 +37,7 @@ def _load_public_sdk():
     )
     mod = importlib.util.module_from_spec(spec)
     sys.modules["public_conicfolio"] = mod
+    assert spec is not None and spec.loader is not None
     spec.loader.exec_module(mod)
     return mod
 
