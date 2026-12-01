@@ -143,6 +143,7 @@ class BaseAPIClient(BaseEstimator):
     ):
         self.model_name = model_name
         self.api_key = api_key or _GLOBAL_API_KEY
+        self._explicit_base_url: Optional[str] = None
         if endpoint_url:
             self.endpoint_url = endpoint_url
             self._explicit_base_url = _derive_root_url(endpoint_url)
@@ -885,18 +886,19 @@ class ConicFolioClient(BaseAPIClient):
             "model": model or self.model_name or "min_variance",
             "parameters": {**self.parameters, **(parameters or {})},
         }
+        exp_arr = np.asarray(expected_returns, dtype=np.float64) if expected_returns is not None else None
         if covariance_matrix is not None:
             mat = np.asarray(covariance_matrix, dtype=np.float64)
-            self.validate(mat, expected_returns)
+            self.validate(mat, exp_arr)
             payload["covariance_matrix"] = mat.tolist()
         elif returns_matrix is not None:
             mat = np.asarray(returns_matrix, dtype=np.float64)
-            self.validate(mat, expected_returns)
+            self.validate(mat, exp_arr)
             payload["returns_matrix"] = mat.tolist()
         else:
             raise ValidationError("Either covariance_matrix or returns_matrix must be provided.")
-        if expected_returns is not None:
-            payload["expected_returns"] = np.asarray(expected_returns, dtype=np.float64).tolist()
+        if exp_arr is not None:
+            payload["expected_returns"] = exp_arr.tolist()
 
         res = self._request(
             "POST",

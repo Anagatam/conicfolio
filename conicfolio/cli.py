@@ -11,7 +11,7 @@ import argparse
 import importlib
 import json
 import platform
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 
 def _check_optional_dependencies() -> Dict[str, str]:
@@ -87,6 +87,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     """CLI entrypoint."""
     parser = build_parser()
     args = parser.parse_args(argv)
+    payload: Dict[str, Any]
     if args.command == "doctor":
         payload = cmd_doctor()
     elif args.command == "cookbook":
