@@ -14,11 +14,11 @@ Formulations for statistical estimation, machine learning, and geometry:
 """
 
 from __future__ import annotations
-from typing import Any, Dict
+from typing import Any, Dict, List
 import numpy as np
 import cvxpy as cp
 
-from ._helpers import normalize_status
+from ._helpers import build_problem, normalize_status, to_float
 
 
 class MultiNormRegression:
@@ -43,29 +43,29 @@ class MultiNormRegression:
         res = X @ w - y
 
         if norm_type == "l1":
-            prob = cp.Problem(cp.Minimize(cp.norm1(res)))
+            prob = build_problem(cp.Minimize(cp.norm1(res)))
         elif norm_type == "linf":
-            prob = cp.Problem(cp.Minimize(cp.norm_inf(res)))
+            prob = build_problem(cp.Minimize(cp.norm_inf(res)))
         elif norm_type == "deadzone":
             t = cp.Variable(N, nonneg=True)
-            cons = [t >= res - deadzone_threshold, t >= -res - deadzone_threshold]
-            prob = cp.Problem(cp.Minimize(cp.sum(t)), cons)
+            cons: List[Any] = [t >= res - deadzone_threshold, t >= -res - deadzone_threshold]
+            prob = build_problem(cp.Minimize(cp.sum(t)), cons)
         elif norm_type == "lp":
             t = cp.Variable(N, nonneg=True)
             v = cp.Variable(N, nonneg=True)
-            cons = [
+            cons: List[Any] = [
                 v >= res,
                 v >= -res,
                 cp.PowCone3D(t, np.ones(N), v, 1.0 / p_norm),
             ]
-            prob = cp.Problem(cp.Minimize(cp.sum(t)), cons)
+            prob = build_problem(cp.Minimize(cp.sum(t)), cons)
         else:  # l2
-            prob = cp.Problem(cp.Minimize(cp.norm2(res)))
+            prob = build_problem(cp.Minimize(cp.norm2(res)))
 
         prob.solve(solver=cp.CLARABEL)
         return {
             "status": normalize_status(prob.status),
-            "objective_value": float(prob.value) if prob.value is not None else 0.0,
+            "objective_value": to_float(prob.value),
             "weights": np.array(w.value).flatten() if w.value is not None else np.zeros(d),
             "residual_l2": float(np.linalg.norm(X @ w.value - y)) if w.value is not None else 0.0,
         }
@@ -85,7 +85,7 @@ class SparseRankOneRegression:
         r = cp.Variable(N)
         t = cp.Variable(N, nonneg=True)
 
-        cons = [
+        cons: List[Any] = [
             r == X @ w - y,
             t >= r,
             t >= -r,
@@ -93,7 +93,7 @@ class SparseRankOneRegression:
             w >= -big_m * z,
             cp.sum(z) <= k_max
         ]
-        prob = cp.Problem(cp.Minimize(cp.sum(t)), cons)
+        prob = build_problem(cp.Minimize(cp.sum(t)), cons)
         prob.solve(solver=cp.SCIPY)
 
         return {
@@ -117,7 +117,7 @@ class NonparametricConvexDensity:
         phi = cp.Variable(n)
 
         # Concavity condition: slope is monotonically non-increasing
-        cons = []
+        cons: List[Any] = []
         for i in range(1, n - 1):
             h_prev = pts[i] - pts[i - 1]
             h_next = pts[i + 1] - pts[i]
@@ -130,13 +130,13 @@ class NonparametricConvexDensity:
             integral.append(0.5 * h * (cp.exp(phi[i]) + cp.exp(phi[i + 1])))
         cons.append(cp.sum(integral) <= 1.0)
 
-        prob = cp.Problem(cp.Maximize(cp.sum(phi)), cons)
+        prob = build_problem(cp.Maximize(cp.sum(phi)), cons)
         prob.solve(solver=cp.CLARABEL)
 
         phi_vals = np.array(phi.value).flatten() if phi.value is not None else np.zeros(n)
         return {
             "status": normalize_status(prob.status),
-            "log_likelihood": float(prob.value) if prob.value is not None else 0.0,
+            "log_likelihood": to_float(prob.value),
             "density_estimates": np.exp(phi_vals),
         }
 
@@ -153,17 +153,17 @@ class PiecewiseLinearConvexFitting:
         y_hat = cp.Variable(N)
         g = cp.Variable(N)
 
-        cons = []
+        cons: List[Any] = []
         for i in range(N):
             for j in range(N):
                 cons.append(y_hat[i] - y_hat[j] >= g[j] * (x_pts[i] - x_pts[j]))
 
-        prob = cp.Problem(cp.Minimize(cp.sum_squares(y_hat - y_pts)), cons)
+        prob = build_problem(cp.Minimize(cp.sum_squares(y_hat - y_pts)), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "mse_loss": float(prob.value / N) if prob.value is not None else 0.0,
+            "mse_loss": to_float(prob.value) / N if prob.value is not None else 0.0,
             "convex_fits": np.array(y_hat.value).flatten() if y_hat.value is not None else y_pts,
         }
 
@@ -180,7 +180,7 @@ class ConicClustering:
         dist = cp.Variable((N, k_clusters), nonneg=True)
         big_m = float(np.max(np.ptp(points, axis=0)) * d * 2.0 + 10.0) if N > 0 else 50.0
 
-        cons = [cp.sum(z, axis=1) == 1]
+        cons: List[Any] = [cp.sum(z, axis=1) == 1]
         for j in range(k_clusters):
             u_j = cp.Variable((N, d), nonneg=True)
             diff_j = points - cp.vstack([centers[j] for _ in range(N)])
@@ -188,7 +188,7 @@ class ConicClustering:
             cons.append(u_j >= -diff_j)
             cons.append(dist[:, j] >= cp.sum(u_j, axis=1) - big_m * (1.0 - z[:, j]))
 
-        prob = cp.Problem(cp.Minimize(cp.sum(dist) / max(N, 1)), cons)
+        prob = build_problem(cp.Minimize(cp.sum(dist) / max(N, 1)), cons)
         prob.solve(solver=cp.SCIPY)
 
         return {
@@ -211,7 +211,7 @@ class BinaryQuadraticSDP:
         X = cp.Variable((n, n), symmetric=True)
 
         L = np.diag(np.sum(adjacency_matrix, axis=1)) - adjacency_matrix
-        prob = cp.Problem(cp.Maximize(0.25 * cp.trace(L @ X)), [X >> 0, cp.diag(X) == 1.0])
+        prob = build_problem(cp.Maximize(0.25 * cp.trace(L @ X)), [X >> 0, cp.diag(X) == 1.0])
         prob.solve(solver=cp.CLARABEL)
 
         # Randomized hyperplane rounding
@@ -229,7 +229,7 @@ class BinaryQuadraticSDP:
                 best_cut = cut_val
                 best_partition = s
 
-        sdp_bound = float(prob.value) if prob.value is not None else best_cut
+        sdp_bound = to_float(prob.value, best_cut)
         return {
             "status": "OPTIMAL",
             "sdp_relaxed_upper_bound": sdp_bound,
@@ -254,19 +254,19 @@ class OptimalTransportWasserstein:
         p = cp.Variable(N, nonneg=True)
         T_plans = [cp.Variable((N, N), nonneg=True) for _ in range(K)]
 
-        cons = [cp.sum(p) == 1.0]
+        cons: List[Any] = [cp.sum(p) == 1.0]
         total_cost = 0.0
         for k in range(K):
             cons.append(cp.sum(T_plans[k], axis=1) == p)
             cons.append(cp.sum(T_plans[k], axis=0) == distributions[k])
             total_cost += (1.0 / K) * cp.sum(cp.multiply(ground_distance_matrix, T_plans[k]))
 
-        prob = cp.Problem(cp.Minimize(total_cost), cons)
+        prob = build_problem(cp.Minimize(total_cost), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "barycenter_distance": float(prob.value) if prob.value is not None else 0.0,
+            "barycenter_distance": to_float(prob.value),
             "barycenter_distribution": np.array(p.value).flatten() if p.value is not None else np.ones(N) / N,
         }
 

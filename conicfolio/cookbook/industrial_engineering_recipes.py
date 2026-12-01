@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import cvxpy as cp
 
-from ._helpers import normalize_status
+from ._helpers import build_problem, normalize_status, to_float
 
 
 class PowerSystemsUnitCommitment:
@@ -47,7 +47,7 @@ class PowerSystemsUnitCommitment:
         p = cp.Variable((G, T), nonneg=True)
         u = cp.Variable((G, T), boolean=True)
 
-        cons = []
+        cons: List[Any] = []
         for t in range(T):
             cons.append(cp.sum(p[:, t]) >= demand[t])
             for g in range(G):
@@ -59,12 +59,12 @@ class PowerSystemsUnitCommitment:
                     cons.append(p[g, t - 1] - p[g, t] <= ramp_limit[g])
 
         total_cost = cp.sum(cost_fixed @ u) + cp.sum(cost_marginal @ p)
-        prob = cp.Problem(cp.Minimize(total_cost), cons)
+        prob = build_problem(cp.Minimize(total_cost), cons)
         prob.solve(solver=cp.SCIPY)
 
         return {
             "status": normalize_status(prob.status),
-            "total_generation_cost": float(prob.value) if prob.value is not None else 0.0,
+            "total_generation_cost": to_float(prob.value),
             "generation_schedule": np.array(p.value) if p.value is not None else np.zeros((G, T)),
             "unit_statuses": (np.array(u.value) > 0.5).astype(int) if u.value is not None else np.zeros((G, T), dtype=int),
         }
@@ -93,7 +93,7 @@ class GeometricProgrammingToolbox:
         iron_mass_term = 1.5 * s_core
         copper_mass_term = n_turns + s_wire + 0.5 * s_core
 
-        cons = [
+        cons: List[Any] = [
             # Winding window area constraint
             n_turns + s_wire - s_core <= math.log(0.35),
             # Magnetic flux density limit
@@ -103,7 +103,7 @@ class GeometricProgrammingToolbox:
             s_wire >= math.log(1e-6),
             n_turns >= math.log(15.0),
         ]
-        prob = cp.Problem(cp.Minimize(cp.log_sum_exp(cp.hstack([iron_mass_term, copper_mass_term]))), cons)
+        prob = build_problem(cp.Minimize(cp.log_sum_exp(cp.hstack([iron_mass_term, copper_mass_term]))), cons)
         prob.solve(solver=cp.CLARABEL)
 
         opt_physical = np.exp(log_x.value) if log_x.value is not None else np.array([0.01, 1e-5, 50.0])
@@ -112,7 +112,7 @@ class GeometricProgrammingToolbox:
             "core_area_m2": float(opt_physical[0]),
             "wire_gauge_area_m2": float(opt_physical[1]),
             "primary_turns": float(opt_physical[2]),
-            "total_mass_metric": float(np.exp(prob.value)) if prob.value is not None else 0.0,
+            "total_mass_metric": math.exp(to_float(prob.value)) if prob.value is not None else 0.0,
         }
 
 
@@ -132,13 +132,13 @@ class WirelessSINROptimization:
         v = np.array([target_sinr * noise_vector[i] / G_channel[i, i] for i in range(n)])
 
         p = cp.Variable(n, nonneg=True)
-        prob = cp.Problem(cp.Minimize(cp.sum(p)), [(np.eye(n) - F) @ p >= v])
+        prob = build_problem(cp.Minimize(cp.sum(p)), [(np.eye(n) - F) @ p >= v])
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
             "transmit_powers": np.array(p.value).flatten() if p.value is not None else np.zeros(n),
-            "total_transmit_power": float(prob.value) if prob.value is not None else 0.0,
+            "total_transmit_power": to_float(prob.value),
         }
 
 
@@ -160,17 +160,17 @@ class StructuralTrussTopology:
         s = cp.Variable(m)
         a = cp.Variable(m, nonneg=True)
 
-        cons = [
+        cons: List[Any] = [
             nodal_equilibrium_matrix @ s == external_forces,
             s <= a,
             s >= -a
         ]
-        prob = cp.Problem(cp.Minimize(bar_lengths @ a), cons)
+        prob = build_problem(cp.Minimize(bar_lengths @ a), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "total_structure_volume": float(prob.value) if prob.value is not None else 0.0,
+            "total_structure_volume": to_float(prob.value),
             "bar_internal_forces": np.array(s.value).flatten() if s.value is not None else np.zeros(m),
             "bar_cross_sections": np.array(a.value).flatten() if a.value is not None else np.zeros(m),
         }
@@ -195,17 +195,17 @@ class SpringMassMechanicalEquilibrium:
         p = cp.Variable((N, d))
         u = cp.Variable(E, nonneg=True)
 
-        cons = [p[0] == nodes_init[0]]
+        cons: List[Any] = [p[0] == nodes_init[0]]
         for idx, (i, j) in enumerate(edges):
             cons.append(cp.norm2(p[i] - p[j]) <= rest_lengths[idx] + u[idx])
 
         potential = 0.5 * cp.sum(cp.multiply(stiffness, cp.square(u))) + 9.81 * cp.sum(cp.multiply(masses, p[:, -1]))
-        prob = cp.Problem(cp.Minimize(potential), cons)
+        prob = build_problem(cp.Minimize(potential), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "potential_energy": float(prob.value) if prob.value is not None else 0.0,
+            "potential_energy": to_float(prob.value),
             "nodal_positions": np.array(p.value) if p.value is not None else nodes_init,
         }
 
@@ -227,18 +227,18 @@ class GeometricFacilityLocation:
         big_m = float(np.max(np.ptp(points, axis=0)) * 2.0 + 10.0) if N > 0 else 100.0
 
         use_euclidean_misocp = "ECOS_BB" in cp.installed_solvers()
-        cons = [cp.sum(z, axis=1) == 1]
+        cons: List[Any] = [cp.sum(z, axis=1) == 1]
         for i in range(N):
             for j in range(k):
                 dist_expr = cp.norm2(points[i] - centers[j]) if use_euclidean_misocp else cp.norm_inf(points[i] - centers[j])
                 cons.append(dist_expr <= R + big_m * (1 - z[i, j]))
 
-        prob = cp.Problem(cp.Minimize(R), cons)
+        prob = build_problem(cp.Minimize(R), cons)
         prob.solve(solver=cp.ECOS_BB if use_euclidean_misocp else cp.SCIPY)
 
         return {
             "status": normalize_status(prob.status),
-            "coverage_radius": float(prob.value) if prob.value is not None else 0.0,
+            "coverage_radius": to_float(prob.value),
             "station_centers": np.array(centers.value) if centers.value is not None else np.zeros((k, d)),
         }
 
@@ -256,14 +256,14 @@ class LownerJohnEnclosingEllipsoid:
         A = cp.Variable((n, n), PSD=True)
         b = cp.Variable(n)
 
-        cons = [cp.norm2(A @ points[i] + b) <= 1.0 for i in range(m)]
-        prob = cp.Problem(cp.Maximize(cp.log_det(A)), cons)
+        cons: List[Any] = [cp.norm2(A @ points[i] + b) <= 1.0 for i in range(m)]
+        prob = build_problem(cp.Maximize(cp.log_det(A)), cons)
         prob.solve(solver=cp.CLARABEL)
 
         center_pt = -np.linalg.solve(A.value, b.value) if (A.value is not None and b.value is not None) else np.zeros(n)
         return {
             "status": normalize_status(prob.status),
-            "log_volume_metric": float(prob.value) if prob.value is not None else 0.0,
+            "log_volume_metric": to_float(prob.value),
             "shape_matrix_A": np.array(A.value) if A.value is not None else np.eye(n),
             "center": center_pt,
         }
@@ -283,7 +283,7 @@ class InfeasibilityDiagnosticsIIS:
             if not indices:
                 return False
             x = cp.Variable(n)
-            p = cp.Problem(cp.Minimize(0), [A_matrix[indices] @ x <= b_bounds[indices]])
+            p = build_problem(cp.Minimize(0), [A_matrix[indices] @ x <= b_bounds[indices]])
             try:
                 p.solve(solver=cp.CLARABEL, verbose=False)
                 return p.status in ("infeasible", "infeasible_inaccurate")
@@ -320,13 +320,13 @@ class SurfaceHomologyShortestCycle:
         v_pos = cp.Variable(num_edges, nonneg=True)
         v_neg = cp.Variable(num_edges, nonneg=True)
 
-        cons = [initial_cycle + boundary_matrix @ u == v_pos - v_neg]
-        prob = cp.Problem(cp.Minimize(edge_weights @ (v_pos + v_neg)), cons)
+        cons: List[Any] = [initial_cycle + boundary_matrix @ u == v_pos - v_neg]
+        prob = build_problem(cp.Minimize(edge_weights @ (v_pos + v_neg)), cons)
         prob.solve(solver=cp.CLARABEL)
 
         cycle_vals = (np.array(v_pos.value) - np.array(v_neg.value)).flatten() if v_pos.value is not None else initial_cycle
         return {
             "status": normalize_status(prob.status),
-            "shortest_length": float(prob.value) if prob.value is not None else 0.0,
+            "shortest_length": to_float(prob.value),
             "optimal_cycle": cycle_vals,
         }

@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 import cvxpy as cp
 
-from ._helpers import normalize_status
+from ._helpers import build_problem, normalize_status, to_float
 
 
 class SecondOrderCone:
@@ -40,13 +40,13 @@ class SecondOrderCone:
         """
         n = len(c)
         x = cp.Variable(n)
-        cons = [cp.norm2(A_list[i] @ x + b_list[i]) <= d_list[i] for i in range(len(A_list))]
-        prob = cp.Problem(cp.Minimize(c @ x), cons)
+        cons: List[Any] = [cp.norm2(A_list[i] @ x + b_list[i]) <= d_list[i] for i in range(len(A_list))]
+        prob = build_problem(cp.Minimize(c @ x), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "objective_value": float(prob.value) if prob.value is not None else 0.0,
+            "objective_value": to_float(prob.value),
             "x": np.array(x.value).flatten() if x.value is not None else np.zeros(n),
         }
 
@@ -69,16 +69,16 @@ class SecondOrderCone:
 
         x = cp.Variable(n)
         s = cp.Variable(nonneg=True)
-        cons = [
+        cons: List[Any] = [
             cp.SOC(s + 0.5, cp.hstack([s - 0.5, L.T @ x])),
             cp.norm2(x) <= radius_bound,
         ]
-        prob = cp.Problem(cp.Minimize(s + c_vector @ x), cons)
+        prob = build_problem(cp.Minimize(s + c_vector @ x), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "objective_value": float(prob.value) if prob.value is not None else 0.0,
+            "objective_value": to_float(prob.value),
             "x": np.array(x.value).flatten() if x.value is not None else np.zeros(n),
         }
 
@@ -102,18 +102,18 @@ class PowerConeRecipes:
         t = cp.Variable(m, nonneg=True)
         v = cp.Variable(m, nonneg=True)
 
-        cons = [
+        cons: List[Any] = [
             v >= res,
             v >= -res,
             cp.PowCone3D(t, np.ones(m), v, 1.0 / p)
         ]
 
-        prob = cp.Problem(cp.Minimize(cp.sum(t)), cons)
+        prob = build_problem(cp.Minimize(cp.sum(t)), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "p_norm_value": float(prob.value) if prob.value is not None else 0.0,
+            "p_norm_value": to_float(prob.value),
             "x": np.array(x.value).flatten() if x.value is not None else np.zeros(n),
         }
 
@@ -137,16 +137,16 @@ class ExponentialConeRecipes:
         """
         n = A.shape[1]
         p = cp.Variable(n, nonneg=True)
-        cons = [
+        cons: List[Any] = [
             cp.sum(p) == 1.0,
             A @ p == b
         ]
-        prob = cp.Problem(cp.Maximize(cp.sum(cp.entr(p))), cons)
+        prob = build_problem(cp.Maximize(cp.sum(cp.entr(p))), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "shannon_entropy": float(prob.value) if prob.value is not None else 0.0,
+            "shannon_entropy": to_float(prob.value),
             "probabilities": np.array(p.value).flatten() if p.value is not None else np.ones(n) / n,
         }
 
@@ -157,12 +157,12 @@ class ExponentialConeRecipes:
         """
         n = A.shape[1]
         x = cp.Variable(n)
-        prob = cp.Problem(cp.Minimize(cp.log_sum_exp(A @ x + b)))
+        prob = build_problem(cp.Minimize(cp.log_sum_exp(A @ x + b)))
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "log_sum_exp": float(prob.value) if prob.value is not None else 0.0,
+            "log_sum_exp": to_float(prob.value),
             "x": np.array(x.value).flatten() if x.value is not None else np.zeros(n),
         }
 
@@ -183,15 +183,15 @@ class ExponentialConeRecipes:
         n = len(q_arr)
 
         p = cp.Variable(n, nonneg=True)
-        cons = [cp.sum(p) == 1.0]
+        cons: List[Any] = [cp.sum(p) == 1.0]
         if A is not None and b is not None:
             cons.append(A @ p == b)
-        prob = cp.Problem(cp.Minimize(cp.sum(cp.kl_div(p, q_arr))), cons)
+        prob = build_problem(cp.Minimize(cp.sum(cp.kl_div(p, q_arr))), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "kl_divergence": float(prob.value) if prob.value is not None else 0.0,
+            "kl_divergence": to_float(prob.value),
             "probabilities": np.array(p.value).flatten() if p.value is not None else q_arr,
         }
 
@@ -210,17 +210,17 @@ class SemidefiniteConeRecipes:
         """
         n = A_corrupt.shape[0]
         X = cp.Variable((n, n), symmetric=True)
-        cons = [
+        cons: List[Any] = [
             X >> 0,
             cp.diag(X) == 1.0
         ]
-        prob = cp.Problem(cp.Minimize(cp.norm(X - A_corrupt, "fro")), cons)
+        prob = build_problem(cp.Minimize(cp.norm(X - A_corrupt, "fro")), cons)
         prob.solve(solver=cp.CLARABEL)
 
         min_eig = float(np.min(np.linalg.eigvalsh(X.value))) if X.value is not None else 0.0
         return {
             "status": normalize_status(prob.status),
-            "frobenius_distance": float(prob.value) if prob.value is not None else 0.0,
+            "frobenius_distance": to_float(prob.value),
             "correlation_matrix": np.array(X.value) if X.value is not None else np.eye(n),
             "min_eigenvalue": min_eig,
         }
@@ -234,13 +234,13 @@ class SemidefiniteConeRecipes:
         """
         n = A_matrices[0].shape[0]
         X = cp.Variable((n, n), PSD=True)
-        cons = [cp.trace(A_matrices[i] @ X) <= b_bounds[i] for i in range(len(A_matrices))]
-        prob = cp.Problem(cp.Maximize(cp.log_det(X)), cons)
+        cons: List[Any] = [cp.trace(A_matrices[i] @ X) <= b_bounds[i] for i in range(len(A_matrices))]
+        prob = build_problem(cp.Maximize(cp.log_det(X)), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "log_det": float(prob.value) if prob.value is not None else 0.0,
+            "log_det": to_float(prob.value),
             "matrix_X": np.array(X.value) if X.value is not None else np.eye(n),
         }
 
@@ -262,12 +262,12 @@ class SemidefiniteConeRecipes:
         t = cp.Variable(nonneg=True)
 
         lmi = cp.bmat([[X, c_arr.reshape(-1, 1)], [c_arr.reshape(1, -1), cp.reshape(t, (1, 1), order="C")]])
-        prob = cp.Problem(cp.Minimize(t), [lmi >> 0, cp.trace(X) <= trace_budget])
+        prob = build_problem(cp.Minimize(t), [lmi >> 0, cp.trace(X) <= trace_budget])
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "optimal_value": float(prob.value) if prob.value is not None else 0.0,
+            "optimal_value": to_float(prob.value),
             "matrix_X": np.array(X.value) if X.value is not None else np.eye(n),
         }
 
@@ -281,12 +281,12 @@ class GeometricAndHarmonicMeanRecipes:
     @staticmethod
     def maximize_geometric_mean(budget: float = 4.0, n: int = 4) -> Dict[str, Any]:
         x = cp.Variable(n, nonneg=True)
-        prob = cp.Problem(cp.Maximize(cp.geo_mean(x)), [cp.sum(x) <= budget])
+        prob = build_problem(cp.Maximize(cp.geo_mean(x)), [cp.sum(x) <= budget])
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "geometric_mean": float(prob.value) if prob.value is not None else 0.0,
+            "geometric_mean": to_float(prob.value),
             "x": np.array(x.value).flatten() if x.value is not None else np.ones(n),
         }
 
@@ -297,12 +297,12 @@ class GeometricAndHarmonicMeanRecipes:
             max  t   s.t.  sum z_i <= n / t (or max 1 / sum inv_pos(x_i)), sum x_i <= budget
         """
         x = cp.Variable(n, pos=True)
-        prob = cp.Problem(cp.Maximize(cp.harmonic_mean(x)), [cp.sum(x) <= budget])
+        prob = build_problem(cp.Maximize(cp.harmonic_mean(x)), [cp.sum(x) <= budget])
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "harmonic_mean": float(prob.value) if prob.value is not None else 0.0,
+            "harmonic_mean": to_float(prob.value),
             "x": np.array(x.value).flatten() if x.value is not None else np.ones(n),
         }
 
@@ -316,13 +316,13 @@ class GeometricAndHarmonicMeanRecipes:
         m, d = pts.shape
         c = cp.Variable(d)
         r = cp.Variable(nonneg=True)
-        cons = [cp.norm2(pts[i] - c) <= r for i in range(m)]
-        prob = cp.Problem(cp.Minimize(r), cons)
+        cons: List[Any] = [cp.norm2(pts[i] - c) <= r for i in range(m)]
+        prob = build_problem(cp.Minimize(r), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "radius": float(prob.value) if prob.value is not None else 0.0,
+            "radius": to_float(prob.value),
             "center": np.array(c.value).flatten() if c.value is not None else np.zeros(d),
         }
 
@@ -338,12 +338,12 @@ class GeometricAndHarmonicMeanRecipes:
         x_c = cp.Variable(n)
 
         a_norms = np.linalg.norm(A, axis=1)
-        cons = [A[i] @ x_c + r * a_norms[i] <= b[i] for i in range(m)]
-        prob = cp.Problem(cp.Maximize(r), cons)
+        cons: List[Any] = [A[i] @ x_c + r * a_norms[i] <= b[i] for i in range(m)]
+        prob = build_problem(cp.Maximize(r), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "radius": float(prob.value) if prob.value is not None else 0.0,
+            "radius": to_float(prob.value),
             "center": np.array(x_c.value).flatten() if x_c.value is not None else np.zeros(n),
         }

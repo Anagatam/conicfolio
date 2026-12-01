@@ -15,11 +15,11 @@ Institutional portfolio optimization formulations spanning:
 
 from __future__ import annotations
 import math
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 import numpy as np
 import cvxpy as cp
 
-from ._helpers import normalize_status
+from ._helpers import build_problem, normalize_status, to_float
 
 
 class MeanVarianceSOCP:
@@ -44,7 +44,7 @@ class MeanVarianceSOCP:
         w = cp.Variable(n, nonneg=True)
         sigma_p = cp.Variable(nonneg=True)
 
-        cons = [
+        cons: List[Any] = [
             cp.sum(w) == 1.0,
             w <= max_asset_weight,
             cp.norm2(covariance_factor.T @ w) <= sigma_p,
@@ -54,15 +54,15 @@ class MeanVarianceSOCP:
 
         # Robust SOCP objective with ellipsoidal return uncertainty & volatility penalty
         obj = -expected_returns @ w + uncertainty_radius * cp.norm2(w) + risk_aversion * sigma_p
-        prob = cp.Problem(cp.Minimize(obj), cons)
+        prob = build_problem(cp.Minimize(obj), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "objective_value": float(prob.value) if prob.value is not None else 0.0,
+            "objective_value": to_float(prob.value),
             "weights": np.array(w.value).flatten() if w.value is not None else np.ones(n) / n,
             "portfolio_return": float(expected_returns @ w.value) if w.value is not None else 0.0,
-            "portfolio_volatility": float(sigma_p.value) if sigma_p.value is not None else 0.0,
+            "portfolio_volatility": to_float(sigma_p.value),
         }
 
 
@@ -87,7 +87,7 @@ class PowerConeMarketImpact:
         u = cp.Variable(n, nonneg=True)
         impact = cp.Variable(n, nonneg=True)
 
-        cons = [
+        cons: List[Any] = [
             delta_w == w - w_current,
             u >= delta_w,
             u >= -delta_w,
@@ -97,7 +97,7 @@ class PowerConeMarketImpact:
         risk = cp.quad_form(w, covariance_matrix)
         total_obj = -expected_returns @ w + 0.5 * risk + impact_scale * cp.sum(impact)
 
-        prob = cp.Problem(cp.Minimize(total_obj), cons)
+        prob = build_problem(cp.Minimize(total_obj), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
@@ -124,18 +124,18 @@ class DownsideRiskSuite:
         gamma = cp.Variable()
         u = cp.Variable(T, nonneg=True)
 
-        cons = [
+        cons: List[Any] = [
             cp.sum(w) == 1.0,
             u >= -scenario_returns @ w - gamma
         ]
         cvar_loss = gamma + (1.0 / ((1.0 - alpha_confidence) * T)) * cp.sum(u)
-        prob = cp.Problem(cp.Minimize(cvar_loss), cons)
+        prob = build_problem(cp.Minimize(cvar_loss), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "cvar_risk": float(prob.value) if prob.value is not None else 0.0,
-            "var_quantile": float(gamma.value) if gamma.value is not None else 0.0,
+            "cvar_risk": to_float(prob.value),
+            "var_quantile": to_float(gamma.value),
             "weights": np.array(w.value).flatten() if w.value is not None else np.ones(n) / n,
         }
 
@@ -147,15 +147,15 @@ class DownsideRiskSuite:
         T, n = scenario_returns.shape
         w = cp.Variable(n, nonneg=True)
 
-        cons = [cp.sum(w) == 1.0]
+        cons: List[Any] = [cp.sum(w) == 1.0]
         # Exact Entropic Value-at-Risk via log-sum-exp exponential cone
         loss = cp.log_sum_exp(-scenario_returns @ w) - math.log(T) - math.log(1.0 - alpha_confidence)
-        prob = cp.Problem(cp.Minimize(loss), cons)
+        prob = build_problem(cp.Minimize(loss), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "evar_metric": float(prob.value) if prob.value is not None else 0.0,
+            "evar_metric": to_float(prob.value),
             "weights": np.array(w.value).flatten() if w.value is not None else np.ones(n) / n,
         }
 
@@ -180,7 +180,7 @@ class EqualRiskContributionERC:
 
         # Convex Spinu objective: (1/2) y^T Sigma y - sum b_i log(y_i)
         obj = 0.5 * cp.quad_form(y, covariance_matrix) - b @ cp.log(y)
-        prob = cp.Problem(cp.Minimize(obj))
+        prob = build_problem(cp.Minimize(obj))
         prob.solve(solver=cp.CLARABEL)
 
         y_vals = np.array(y.value).flatten() if y.value is not None else np.ones(n)
@@ -216,20 +216,20 @@ class DistributionallyRobustPortfolio:
         lam = cp.Variable(nonneg=True)
         s = cp.Variable(N)
 
-        cons = [
+        cons: List[Any] = [
             cp.sum(w) == 1.0,
             cp.norm2(w) <= lam,
         ]
         for i in range(N):
             cons.append(s[i] >= -scenario_returns[i] @ w)
 
-        prob = cp.Problem(cp.Minimize(lam * ambiguity_radius + (1.0 / N) * cp.sum(s)), cons)
+        prob = build_problem(cp.Minimize(lam * ambiguity_radius + (1.0 / N) * cp.sum(s)), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "worst_case_risk": float(prob.value) if prob.value is not None else 0.0,
-            "dual_lambda": float(lam.value) if lam.value is not None else 0.0,
+            "worst_case_risk": to_float(prob.value),
+            "dual_lambda": to_float(lam.value),
             "weights": np.array(w.value).flatten() if w.value is not None else np.ones(n) / n,
         }
 
@@ -256,7 +256,7 @@ class TaxAwareTurnoverMILP:
         delta_plus = cp.Variable(n, nonneg=True)
         delta_minus = cp.Variable(n, nonneg=True)
 
-        cons = [
+        cons: List[Any] = [
             cp.sum(w) == 1.0,
             w <= z,
             cp.sum(z) <= k_max_assets,
@@ -270,7 +270,7 @@ class TaxAwareTurnoverMILP:
 
         # Objective: Maximize return - tax cost
         tax_cost = tax_costs_per_asset @ delta_minus
-        prob = cp.Problem(cp.Maximize(expected_returns @ w - tax_cost), cons)
+        prob = build_problem(cp.Maximize(expected_returns @ w - tax_cost), cons)
         prob.solve(solver=cp.SCIPY)
 
         return {
@@ -306,19 +306,19 @@ class FactorModelPortfolioSOCP:
 
         w = cp.Variable(N, nonneg=True)
         f = cp.Variable(K)
-        cons = [
+        cons: List[Any] = [
             cp.sum(w) == 1.0,
             f == factor_loadings.T @ w,
             cp.norm2(cp.hstack([L_om.T @ f, cp.multiply(D_sqrt, w)])) <= max_volatility,
         ]
-        prob = cp.Problem(cp.Maximize(expected_returns @ w), cons)
+        prob = build_problem(cp.Maximize(expected_returns @ w), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
             "weights": np.array(w.value).flatten() if w.value is not None else np.ones(N) / N,
             "factor_exposures": np.array(f.value).flatten() if f.value is not None else np.zeros(K),
-            "expected_return": float(prob.value) if prob.value is not None else 0.0,
+            "expected_return": to_float(prob.value),
         }
 
 
@@ -338,7 +338,7 @@ class MultiPeriodDynamicPortfolio:
     ) -> Dict[str, Any]:
         H, N = horizon_returns.shape
         W = cp.Variable((H, N), nonneg=True)
-        cons = [cp.sum(W[t]) == 1.0 for t in range(H)]
+        cons: List[Any] = [cp.sum(W[t]) == 1.0 for t in range(H)]
 
         total_utility = 0.0
         for t in range(H):
@@ -348,11 +348,11 @@ class MultiPeriodDynamicPortfolio:
             tx_t = tx_cost_rate * cp.norm1(W[t] - prev_w)
             total_utility += ret_t - risk_t - tx_t
 
-        prob = cp.Problem(cp.Maximize(total_utility), cons)
+        prob = build_problem(cp.Maximize(total_utility), cons)
         prob.solve(solver=cp.CLARABEL)
 
         return {
             "status": normalize_status(prob.status),
-            "horizon_utility": float(prob.value) if prob.value is not None else 0.0,
+            "horizon_utility": to_float(prob.value),
             "weight_trajectory": np.array(W.value) if W.value is not None else np.tile(w_initial, (H, 1)),
         }

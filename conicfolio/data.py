@@ -13,7 +13,7 @@ into ConicFolio Public & Enterprise APIs cleanly with zero shape/NaN errors.
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional, Sequence
+from typing import Any, Dict, Literal, Optional, Sequence
 import numpy as np
 import pandas as pd
 
@@ -51,14 +51,14 @@ def load_market_data(n_assets: int = 15, n_sessions: int = 1257, seed: int = 42)
 
     idio = rng.normal(0.00035, 0.005, size=(n_sessions, n_assets))
     returns = factors @ loadings.T + idio
-    return pd.DataFrame(returns, index=dates, columns=assets)
+    return pd.DataFrame(returns, index=dates, columns=pd.Index(assets))
 
 
 def prepare_market_inputs(
     df: pd.DataFrame,
     is_prices: bool = True,
     annualize_days: int = 252,
-    dropna_how: str = "any",
+    dropna_how: Literal["any", "all"] = "any",
 ) -> Dict[str, Any]:
     """
     Convert a Pandas DataFrame (prices OR returns, columns=tickers, index=dates) into
@@ -141,8 +141,9 @@ def load_from_yfinance(
         if end:
             kw["end"] = end
     raw = yf.download(list(tickers), **kw)
-    close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
-    if isinstance(close, pd.Series):
-        close = close.to_frame(name=str(tickers[0]))
-    ordered = [t for t in tickers if t in close.columns]
-    return prepare_market_inputs(close[ordered], is_prices=True)
+    if raw is None or raw.empty:
+        raise ValueError("No market data returned from yfinance.")
+    close_raw = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]]
+    close_df: pd.DataFrame = close_raw.to_frame(name=str(tickers[0])) if isinstance(close_raw, pd.Series) else pd.DataFrame(close_raw)
+    ordered = [t for t in tickers if t in close_df.columns]
+    return prepare_market_inputs(pd.DataFrame(close_df[ordered]), is_prices=True)
