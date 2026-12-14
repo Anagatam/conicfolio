@@ -1,8 +1,8 @@
 """
 ===============================================================================
-CONICFOLIO PUBLIC PYTHON SDK (v2.9.0)
+CONICFOLIO PUBLIC PYTHON SDK (v6.0.1)
 ===============================================================================
-Official zero-IP REST & Async thin client for ConicFolio Optimization API.
+Official zero-IP REST & Async thin client for conicfolio Optimization API.
 """
 
 from .client import (
@@ -54,9 +54,12 @@ except ImportError:  # Optional cookbook extra dependencies (cvxpy/clarabel)
 
 load_real_market_universe = load_market_data
 
-__version__ = "2.9.0"
+__version__ = "6.0.1"
+ConicfolioClient = ConicFolioClient
+ConicfolioAPIError = ConicFolioAPIError
 __all__ = [
     "cookbook",
+    "ConicfolioAPIError",
     "ConicFolioAPIError",
     "RateLimitError",
     "ValidationError",
@@ -65,6 +68,7 @@ __all__ = [
     "BaseAPIClient",
     "BaseConicClient",
     "AsyncConicClient",
+    "ConicfolioClient",
     "ConicFolioClient",
     "RiskParity",
     "HierarchicalRiskParity",

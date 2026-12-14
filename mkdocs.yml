@@ -1,6 +1,6 @@
-site_name: ConicFolio Documentation
+site_name: conicfolio Documentation
 site_description: High-Performance Quantitative Portfolio Optimization Suite
-site_author: ConicFolio Labs
+site_author: conicfolio
 site_url: https://conicfolio.readthedocs.io/
 repo_name: Anagatam/conicfolio
 repo_url: https://github.com/Anagatam/conicfolio
