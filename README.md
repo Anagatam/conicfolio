@@ -15,6 +15,7 @@
 [![CI Status](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=16A34A)](https://github.com/Anagatam/conicfolio/actions)
 [![Code Style](https://img.shields.io/badge/lint-ruff-475569.svg)](https://docs.astral.sh/ruff/)
 [![Type Checking](https://img.shields.io/badge/typing-mypy-7C3AED.svg)](http://mypy-lang.org/)
+[![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 
 **Sub-millisecond compiled Rust & hybrid mathematical optimization across 18 global industries — with Certify-KKT proofs, Heal-IIS repair, 1-line CVXPY/PuLP drop-in, strict BYOD privacy, and an AI-native `/mcp` server.**
 
