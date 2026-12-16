@@ -15,6 +15,7 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-DC2626.svg?logo=apache&logoColor=white)](LICENSE)
 [![Zero GPL/AGPL](https://img.shields.io/badge/license_purity-Zero%20GPL%2FAGPL-0F766E.svg)](https://docs.conicfolio.com)
 [![CI Status](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=16A34A)](https://github.com/Anagatam/conicfolio/actions)
+[![Codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg)](https://codecov.io/gh/Anagatam/conicfolio)
 [![Testing](https://img.shields.io/badge/tests-Diff%20%2B%20Metamorphic%20%2B%20Fuzz-059669.svg)](https://docs.conicfolio.com/benchmarks)
 [![Code Style](https://img.shields.io/badge/lint-ruff-475569.svg)](https://docs.astral.sh/ruff/)
 [![Type Checking](https://img.shields.io/badge/typing-mypy-7C3AED.svg)](http://mypy-lang.org/)
