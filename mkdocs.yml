@@ -1,7 +1,7 @@
 site_name: conicfolio Documentation
-site_description: High-Performance Quantitative Portfolio Optimization Suite
+site_description: Official developer documentation for conicfolio — mathematical optimization APIs across 18 industries and folioquant.
 site_author: conicfolio
-site_url: https://conicfolio.readthedocs.io/
+site_url: https://docs.conicfolio.com
 repo_name: Anagatam/conicfolio
 repo_url: https://github.com/Anagatam/conicfolio
 
@@ -32,6 +32,8 @@ theme:
     - content.code.annotate
 
 markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -44,16 +46,35 @@ markdown_extensions:
   - tables
   - attr_list
 
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
-  - Model Guide:
-      - Selection Guide: models/index.md
-      - Equal Risk Contribution: models/risk_parity.md
-      - Hierarchical Allocation (HRP & HERC): models/hierarchical.md
-      - Tail Risk & CVaR: models/tail_risk.md
-  - Optimization Cookbook: cookbook.md
-  - Empirical Benchmarks: benchmarks.md
-  - Free API vs Enterprise: enterprise.md
-  - Security & Privacy: security.md
-  - API Reference: api_reference.md
+  - folioquant (Quant Finance): folioquant.md
+  - Cookbooks:
+      - folioquant Institutional Recipes: cookbooks/folioquant-recipes.md
+      - SDK Recipes: cookbook.md
+  - SDKs & Drop-Ins:
+      - Python SDK & CLI: sdk/python.md
+      - 1-Line CVXPY & PuLP Drop-In: sdk/cvxpy-pulp.md
+  - Core Guarantees:
+      - Certify-KKT Proofs: concepts/certify-kkt.md
+      - Heal-IIS Auto-Repair: concepts/heal-iis.md
+      - Security & Privacy: security.md
+  - API Reference:
+      - Raw Math & Binary CSC: api/raw-math.md
+      - 18 Industry Verticals: api/verticals.md
+      - DecisionOps & Webhooks: api/decisionops.md
+      - SDK Client Reference: api_reference.md
+  - AI Agents:
+      - Model Context Protocol (/mcp): ai/mcp.md
+  - Articles:
+      - Inside folioquant (Quant Finance): articles/folioquant-institutional-portfolio-architecture.md
+      - Certify-KKT & Heal-IIS Proofs: articles/certify-kkt-and-heal-iis-mathematical-trust.md
+      - 18 Industries, One Engine: articles/beyond-finance-18-industries-one-api.md
+      - Deterministic AI Agents via /mcp: articles/deterministic-ai-agents-with-mcp.md
+  - Benchmarks: benchmarks.md
+  - Pricing: pricing.md

@@ -1,73 +1,114 @@
-# Quickstart Guide
+# 30-Second Quickstart
 
-Get up and running with **ConicFolio** in less than 60 seconds.
+Go from zero to a KKT-certified optimal decision over HTTPS in under 30 seconds.
 
 ---
 
-## 1. Installation
+## 1. Issue a Free API Key
 
-Install the official Python package from [PyPI](https://pypi.org/project/conicfolio/):
+Create a free workspace at [conicfolio.com/#signup](https://conicfolio.com/#signup) (no credit card required), open **API Keys**, and copy your secret key (`cf_live_...`):
 
 ```bash
-pip install conicfolio
+export CONICFOLIO_API_KEY="cf_live_your_api_key"
 ```
 
 ---
 
-## 2. Basic Usage (3 Lines of Code)
+## 2. Run Your First Solve
 
-ConicFolio bundles 5 years (1,257 trading days) of real-world institutional multi-asset market returns.
+=== "cURL"
 
-```python
-import conicfolio as cf
+    ```bash
+    curl -s -X POST "https://api.conicfolio.com/v1/portfolio:optimize" \
+      -H "Content-Type: application/json" \
+      -H "X-API-Key: $CONICFOLIO_API_KEY" \
+      -d '{
+        "universe": ["ASSET_A", "ASSET_B", "ASSET_C", "ASSET_D"],
+        "expected_returns": [0.11, 0.14, 0.10, 0.18],
+        "covariance_matrix": [
+          [0.040, 0.010, 0.005, 0.002],
+          [0.010, 0.090, 0.012, 0.006],
+          [0.005, 0.012, 0.025, 0.004],
+          [0.002, 0.006, 0.004, 0.060]
+        ],
+        "risk_aversion": 1.5
+      }'
+    ```
 
-# 1. Load institutional market returns
-returns = cf.load_market_data(n_assets=10)
+=== "Python"
 
-# 2. Fit the Equal Risk Contribution model
-model = cf.RiskParity()
-model.fit(returns)
+    ```bash
+    pip install conicfolio
+    ```
 
-# 3. Access optimal weights and execution metrics
-print("Optimal Allocations:")
-for asset, weight in zip(returns.columns, model.weights_):
-    print(f"  {asset}: {weight * 100:.2f}%")
+    ```python
+    from conicfolio import ConicfolioClient
 
-print(f"\nSolved in: {model.solve_time_ms_} ms")
-```
+    client = ConicfolioClient()  # reads CONICFOLIO_API_KEY from env
+    result = client.solve_portfolio(
+        universe=["ASSET_A", "ASSET_B", "ASSET_C", "ASSET_D"],
+        expected_returns=[0.11, 0.14, 0.10, 0.18],
+        covariance_matrix=[
+            [0.040, 0.010, 0.005, 0.002],
+            [0.010, 0.090, 0.012, 0.006],
+            [0.005, 0.012, 0.025, 0.004],
+            [0.002, 0.006, 0.004, 0.060],
+        ],
+        risk_aversion=1.5,
+    )
+    print(result.status, result.allocations)
+    print(result.kkt_certificate)
+    ```
+
+=== "TypeScript"
+
+    ```typescript
+    const response = await fetch("https://api.conicfolio.com/v1/portfolio:optimize", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-API-Key": process.env.CONICFOLIO_API_KEY!,
+      },
+      body: JSON.stringify({
+        universe: ["ASSET_A", "ASSET_B", "ASSET_C", "ASSET_D"],
+        expected_returns: [0.11, 0.14, 0.10, 0.18],
+        covariance_matrix: [
+          [0.040, 0.010, 0.005, 0.002],
+          [0.010, 0.090, 0.012, 0.006],
+          [0.005, 0.012, 0.025, 0.004],
+          [0.002, 0.006, 0.004, 0.060],
+        ],
+        risk_aversion: 1.5,
+      }),
+    });
+    const data = await response.json();
+    console.log(data.response.allocations, data.response.kkt_certificate);
+    ```
 
 ---
 
-## 3. Configuring Your Free API Key
+## 3. Inspect the Certified JSON Response
 
-Anyone can generate a free API key at [conicfolio.com](https://conicfolio.com).
-
-```python
-import conicfolio as cf
-
-# Set key globally for your Python session
-cf.set_api_key("cf_live_YOUR_FREE_API_KEY")
-
-# Or pass it directly to the estimator
-model = cf.RiskParity(api_key="cf_live_YOUR_FREE_API_KEY")
-model.fit(returns)
-```
-
----
-
-## 4. Standard Estimator Interface
-
-ConicFolio models follow standard Python estimator conventions (`fit`, `predict`, `fit_predict`), allowing seamless integration into custom quantitative pipelines:
-
-```python
-import conicfolio as cf
-
-# Initialize and fit model
-model = cf.RiskParity()
-model.fit(returns)
-
-# Extract optimal allocations and solve metrics
-weights = model.weights_
-print(f"Optimal Asset Weights: {weights}")
-print(f"Solve Time: {model.solve_time_ms_:.2f} ms")
+```json
+{
+  "done": true,
+  "response": {
+    "status": "OPTIMAL",
+    "compute_ms": 1.25,
+    "objective_value": -0.1073,
+    "allocations": {
+      "ASSET_A": 0.0000,
+      "ASSET_B": 0.1981,
+      "ASSET_C": 0.0000,
+      "ASSET_D": 0.8019
+    },
+    "kkt_certificate": {
+      "verified": true,
+      "primal_residual": 0.0,
+      "dual_residual": 1.1e-11,
+      "duality_gap": 2.4e-11,
+      "sha256": "9079020132f8a4c1d9e041b87c6512ab..."
+    }
+  }
+}
 ```
