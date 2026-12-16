@@ -18,7 +18,7 @@
 [![Testing](https://img.shields.io/badge/tests-Diff%20%2B%20Metamorphic%20%2B%20Fuzz-059669.svg)](https://docs.conicfolio.com/benchmarks)
 [![Code Style](https://img.shields.io/badge/lint-ruff-475569.svg)](https://docs.astral.sh/ruff/)
 [![Type Checking](https://img.shields.io/badge/typing-mypy-7C3AED.svg)](http://mypy-lang.org/)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio-platform/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio-platform)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 
 **Sub-millisecond compiled Rust & hybrid mathematical optimization across 18 global industries — with Certify-KKT proofs, Heal-IIS repair, 1-line CVXPY/PuLP drop-in, strict BYOD privacy, and an AI-native `/mcp` server.**
