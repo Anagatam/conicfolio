@@ -10,11 +10,15 @@
 <div align="center">
 
 [![PyPI version](https://img.shields.io/pypi/v/conicfolio.svg?logo=pypi&logoColor=white&color=0284C7&label=pypi)](https://pypi.org/project/conicfolio/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/conicfolio.svg?logo=pypi&logoColor=white&color=059669&label=downloads)](https://pypi.org/project/conicfolio/)
 [![Python Versions](https://img.shields.io/pypi/pyversions/conicfolio.svg?logo=python&logoColor=white&color=2563EB&label=python)](https://pypi.org/project/conicfolio/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-DC2626.svg?logo=apache&logoColor=white)](LICENSE)
+[![Zero GPL/AGPL](https://img.shields.io/badge/license_purity-Zero%20GPL%2FAGPL-0F766E.svg)](https://docs.conicfolio.com)
 [![CI Status](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=16A34A)](https://github.com/Anagatam/conicfolio/actions)
+[![Testing](https://img.shields.io/badge/tests-Diff%20%2B%20Metamorphic%20%2B%20Fuzz-059669.svg)](https://docs.conicfolio.com/benchmarks)
 [![Code Style](https://img.shields.io/badge/lint-ruff-475569.svg)](https://docs.astral.sh/ruff/)
 [![Type Checking](https://img.shields.io/badge/typing-mypy-7C3AED.svg)](http://mypy-lang.org/)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio-platform/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio-platform)
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 
 **Sub-millisecond compiled Rust & hybrid mathematical optimization across 18 global industries — with Certify-KKT proofs, Heal-IIS repair, 1-line CVXPY/PuLP drop-in, strict BYOD privacy, and an AI-native `/mcp` server.**
