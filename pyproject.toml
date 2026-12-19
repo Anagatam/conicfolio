@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "conicfolio"
 version = "6.0.1"
-description = "Official Python SDK, CLI, and cloud API client for conicfolio: certified decision intelligence in pure safe Rust — predict with Krama, prove with Sankhya, decide with Parama across 44 cloud engines."
+description = "Official Python SDK, CLI, and cloud API client for conicfolio: certified decision intelligence across Krama (forecasting), Sankhya (econometrics), and Parama (18-industry optimization)."
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [

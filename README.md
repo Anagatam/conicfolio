@@ -1,126 +1,149 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/conicfolio-wordmark-dark.png">
-    <img alt="conicfolio" src="assets/conicfolio-wordmark.png" width="380">
+    <img alt="conicfolio" src="assets/conicfolio-wordmark.png" width="360">
   </picture>
 </p>
 
-<h3 align="center">Certified Decision Intelligence in Pure Safe Rust — 44 Cloud APIs Across Forecasting, Econometrics &amp; Optimization</h3>
+<h3 align="center">Certified Decision Intelligence API — Forecasting, Econometrics &amp; Optimization Across 18 Industries</h3>
 
 <div align="center">
 
 [![PyPI version](https://img.shields.io/pypi/v/conicfolio.svg?logo=pypi&logoColor=white&color=0284C7&label=pypi)](https://pypi.org/project/conicfolio/)
-[![PyPI Downloads](https://img.shields.io/pypi/dm/conicfolio.svg?logo=pypi&logoColor=white&color=059669&label=downloads)](https://pypi.org/project/conicfolio/)
 [![Python Versions](https://img.shields.io/pypi/pyversions/conicfolio.svg?logo=python&logoColor=white&color=2563EB&label=python)](https://pypi.org/project/conicfolio/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-DC2626.svg?logo=apache&logoColor=white)](LICENSE)
-[![Zero GPL/AGPL](https://img.shields.io/badge/license_purity-Zero%20GPL%2FAGPL-0F766E.svg)](https://conicfolio.com/docs)
-[![CI Status](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=16A34A)](https://github.com/Anagatam/conicfolio/actions)
+[![License](https://img.shields.io/badge/license-Apache--2.0-0F172A.svg)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=16A34A)](https://github.com/Anagatam/conicfolio/actions)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/codeql.yml?branch=main&label=CodeQL&logo=github&logoColor=white&color=0EA5E9)](https://github.com/Anagatam/conicfolio/security/code-scanning)
-[![Codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg)](https://codecov.io/gh/Anagatam/conicfolio)
-[![Code Style](https://img.shields.io/badge/lint-ruff-475569.svg)](https://docs.astral.sh/ruff/)
-[![Type Checking](https://img.shields.io/badge/typing-mypy-7C3AED.svg)](http://mypy-lang.org/)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 
-**Human working memory saturates past a handful of competing variables. `conicfolio` replaces fragmented tools with one calm, proof-carrying loop: predict with Krama, prove with Sankhya, and lock the optimal move with Parama.**
+**Predict what comes next with Krama. Prove what is true with Sankhya. Lock the optimal decision with Parama.**  
+*44 deterministic cloud APIs with independent mathematical verification on every response.*
 
 </div>
 
 ---
 
-## Why Three Pillars — Not Just an Optimizer
+## Architecture
 
-Optimization without calibrated uncertainty optimizes noise. Forecasting without causal inference mistakes correlation for leverage. Statistics without constrained optimization stops one step short of action.
+Most operational teams run forecasting, causal inference, and mathematical optimization in separate silos. Noise compounds silently across every handoff—optimizing point forecasts without calibrated uncertainty, or acting on correlations that fail under intervention.
 
-`conicfolio` unifies all three cognitive stages into **44 live cloud engines** operated by **Anagatam Technologies Private Limited**, compiled in safe Rust (`#![deny(unsafe_code)]`, zero `unsafe` blocks, zero GPL/LGPL/AGPL dependencies) so every prediction, inference, and decision carries a deterministic SHA-256 verification receipt.
+`conicfolio` unifies all three stages into a single stateless Cloud API operated by **Anagatam Technologies Private Limited**. Every prediction, statistical estimate, and operational plan passes an independent verification gate and returns with a deterministic SHA-256 audit receipt.
 
-| Cognitive Stage | Pillar | Live Engines | What It Computes | Proof Gate |
-|---|---|---:|---|---|
-| **1. Predict** what comes next | **Krama** | 10 | Temporal & tabular forecasting, Test-Time Compute (`deep` mode), Rust Histogram GBDT + Kernel Ridge, 9-decile non-crossing PAVA conformal cones (`q10`–`q90`), global cross-series panel pooling, intermittent Croston-SBA/TSB | `Certify-Forecast` (monotonicity + empirical coverage) |
-| **2. Prove** what is true | **Sankhya** | 16 | Exact linear & GLM, two-way fixed effects, Arellano–Bond dynamic panel with Windmeijer SE, causal inference (IV/2SLS, DiD, RD, DML), VAR/GARCH/EVT tail risk, survival analysis, Bayesian NUTS/HMC | `Certify-Stat` (identifiability, residuals & convergence) |
-| **3. Decide** the optimal move | **Parama** | 18 | Conic QP/SOCP, Exact Cardinality MIQP, DistFlow SOCP AC-OPF + AC polish, Bilinear Pooling (McCormick SBB + polish), Stabilized Column Generation, Multi-Cut Benders + HiGHS auto-crossover, Multi-Stage SDDP, Dinic Max-Flow, HGS/EV-RCSP routing, CP-SAT scheduling | `Certify-Parama` / `Certify-KKT` + `Heal-IIS` conflict repair |
+<p align="center">
+  <img src="assets/architecture-three-pillars.png" alt="conicfolio Three-Pillar Closed-Loop Architecture: Krama, Sankhya, and Parama" width="100%">
+</p>
 
----
-
-## Inside the 44 Cloud Engines
-
-- **Krama (10 Forecasting & Predictive Engines):** Univariate and multivariate time series, exogenous tabular regression/classification, conformal prediction cones (`q10`–`q90`) with isotonic non-crossing guarantees, intermittent demand (Croston-SBA, TSB), hierarchical reconciliation, structural break detection, global panel cross-learning, and adaptive Test-Time Compute (`mode="deep"`).
-- **Sankhya (16 Econometric & Statistical Engines):** OLS/WLS/GLS with HC3/Newey–West/clustered SEs, Logistic/Poisson/Negative Binomial GLMs, panel fixed/random effects & dynamic GMM, causal inference (2SLS, Difference-in-Differences, Regression Discontinuity, Double ML), multivariate VAR/VECM, GARCH/EGARCH volatility, Extreme Value Theory (POT/GPD), Kaplan–Meier & Cox survival, and compiled-Rust Bayesian NUTS.
-- **Parama (18 Industry Optimization Verticals):**
-  - *Capital & Markets (`folioquant`):* Factor Mean-Variance QP, Exact Cardinality MIQP/MISOCP with dual-tree completeness certificates, Charnes–Cooper Max-Sharpe, CVaR/CDaR, Gelbrich–Wasserstein DRO, Risk Parity, Fractional Kelly, and Multi-Pod Central Risk Book. *(Strictly computation-only; zero investment advice.)*
-  - *Physical Operations & Networks:* Power grid AC-OPF & BESS SDDP (`GridPulse`), last-mile HGS & nonlinear EV routing (`SwiftRoute`), multi-echelon supply chain & facility location (`FlowNet`), cutting stock & 3D packing (`PackCube`), bilinear refining/chemical pooling & open-pit mine closure (`ChemBlend` / `RefinOpt`), workforce rostering (`ShiftPulse`), job-shop RCPSP (`JobForge`), surgical OR scheduling (`SurgFlow`), dynamic MNL pricing (`PriceCurve`), cold-chain decay, aviation, telecom N-1 flow, transit, and cloud compute scheduling.
+| Pillar | Live Engines | Core Capabilities | Verification Gate |
+|---|---:|---|---|
+| **Krama** · Forecasting | 10 | Temporal & tabular forecasting, Test-Time Compute (`deep` mode), 9-decile non-crossing conformal cones (`q10`–`q90`), global panel cross-learning, intermittent demand (Croston-SBA, TSB), structural breaks | `Certify-Forecast` (monotonicity & empirical coverage) |
+| **Sankhya** · Econometrics | 16 | Linear & GLM with HC3/clustered/Newey–West SEs, two-way fixed effects, Arellano–Bond dynamic panel with Windmeijer SEs, causal inference (IV/2SLS, DiD, RDD, Double ML), VAR/GARCH/EVT, survival analysis, Bayesian NUTS | `Certify-Stat` (identifiability, residuals & convergence) |
+| **Parama** · Optimization | 18 | Conic QP/SOCP, Exact MIQP, DistFlow AC-OPF, bilinear pooling, stabilized column generation, multi-cut Benders, multi-stage SDDP, Dinic max-flow, HGS/EV-RCSP routing, CP-SAT scheduling | `Certify-Parama` (primal violation, optimality gap) + `Heal-IIS` |
 
 ---
 
-## Verified Benchmarks (`conicfolio_native v6.2`)
+## All 18 Production Industries (Parama)
 
-Measured live on **Apple Silicon ARM64 CPU** (`0` `unsafe` Rust, `0` GPL dependencies, verified against independent reference libraries — reporting both speedups and honest baselines):
+Every industry vertical ships with domain-native mathematical formulations, automatic `Krama`/`Sankhya` uncertainty handoff, independent optimality verification (`Certify-Parama`), and minimal conflict diagnostics (`Heal-IIS`) when constraints are mutually infeasible.
 
-| Pillar · Workload | Problem Scale | `conicfolio` (Rust) | Reference Baseline | Baseline Time | Speedup | Independent Verification |
-|---|---|---|---|---|---|---|
-| **Parama** · Factor Mean-Variance QP | `N=200`, box | **0.126 ms** | PyPortfolioOpt | 39.68 ms | **315.5×** | rel diff `2.83e-15` · KKT `1.37e-14` |
-| **Parama** · Factor Mean-Variance QP | `N=1,000`, box+sector | **0.985 ms** | CVXPY (Clarabel) | 32.36 ms | **32.8×** | rel diff `4.12e-12` · KKT `4.66e-15` |
-| **Parama** · Exact Cardinality MIQP | `N=500, K=25` | **5.68 ms** | `highspy` OA baseline | 9,712.2 ms | **1,711×** | `0.0000%` gap · dual-tree proof `<= 1e-10` |
-| **Parama** · GridPulse DistFlow AC-OPF | 14-bus IEEE radial | **8.4 ms** | SOCP LB + AC polish | — | exact AC | certified gap `< 0.5%` · primal viol `< 1e-7` |
-| **Parama** · FlowNet Capacitated Facility | `20×50` dense CFL | **58.9 ms** | HiGHS auto-crossover | 81.0 ms | **1.38×** | `0.00%` proven optimality gap |
-| **Parama** · SwiftRoute VRPTW (HGS) | 25-stop TW | **< 25 ms** | Greedy insertion | — | **40.5% shorter** | `285.37` vs `479.57` distance · `Certify-Route` |
-| **Parama** · Tail-Risk CVaR (`α=0.95`) | `N=100, T=500` | **127.96 ms** | SciPy (HiGHS LP) | 30.33 ms | **0.24×** | transparently reported pure-LP baseline |
-| **Sankhya** · Two-Way FE & Windmeijer GMM | `N=500, T=10` | **< 5 ms** | Pure Python reference | — | exact parity | `Certify-Stat` SE parity `< 1e-10` |
-| **Krama** · Conformal 9-Decile + Rust GBDT | `T=250`, `H=24` | **< 15 ms** | Split conformal + PAVA | — | monotonic | `0` quantile crossings · `Certify-Forecast` |
+<p align="center">
+  <img src="assets/parama-18-industries.png" alt="All 18 Production Industries Supported by Parama" width="100%">
+</p>
+
+<details>
+<summary><strong>Explore all 18 verticals and their mathematical formulations</strong></summary>
+
+| # | Industry Vertical | Engine | Mathematical Formulation & Guarantees |
+| :-: | :--- | :--- | :--- |
+| **01** | **Energy & Power Grids** | `GridPulse` | DistFlow SOCP AC-OPF + nonlinear AC primal polish, SCUC ramping, multi-stage SDDP BESS arbitrage |
+| **02** | **Supply Chain & MEIO** | `FlowNet` | Multi-cut Benders + HiGHS auto-crossover facility location, multi-period SDDP inventory, conformal safety stock |
+| **03** | **Last-Mile Fleet Routing** | `SwiftRoute` | Multi-depot VRPTW & PDPTW via Hybrid Genetic Search (HGS) + ALNS with route certification |
+| **04** | **Electric Vehicle Fleets** | `SwiftRoute-EV` | EV-VRPTW with nonlinear CC-CV partial charging via resource-constrained shortest path labeling (RCSP) |
+| **05** | **Food & Cold-Chain** | `FoodChain` | Perishable shelf-life decay MEIO, cold-route ALNS, recipe blending SOCP, production scheduling |
+| **06** | **3D Packing & Cutting Stock** | `PackCube` | Multi-start 3D container bin packing + Gilmore–Gomory stabilized column generation for 1D/2D roll cutting |
+| **07** | **Chemical, Refining & Mining** | `RefinOpt` | Multi-pool bilinear quality blending (McCormick outer approximation + NLP polish) & Dinic open-pit closure |
+| **08** | **Workforce & Crew Rostering** | `ShiftPulse` | Fair shift/rest/skill rostering via CP-SAT + stabilized column generation with conflict diagnostics |
+| **09** | **Manufacturing & Construction** | `JobForge` | Flexible job-shop scheduling (FJSP) with setup/blackout windows & renewable-resource RCPSP |
+| **10** | **Healthcare Surgical OR** | `SurgFlow` | Stochastic operating-room block scheduling with `Krama` duration-quantile overtime protection |
+| **11** | **Municipal Public Transit** | `TransitSync` | Periodic timetabling & headway conflict minimization via graph coloring + CP-SAT |
+| **12** | **Cloud Compute Scheduling** | `PodPack` | Multi-dimensional vector bin packing & anti-affinity cluster placement (exact Branch-and-Bound) |
+| **13** | **Retail & Assortment Pricing** | `PriceCurve` | Multinomial Logit (MNL) assortment optimization & discrete price-ladder MILP with cross-SKU substitution |
+| **14** | **Marketing Mix Modeling** | `MediaCone` | Separable concave exponential-cone budget allocation with diminishing-return saturation curves |
+| **15** | **Aviation Hub Capacity** | `AeroLink` | Rotated-SOCP congestion allocation & multi-commodity N-1 resilient hub flow |
+| **16** | **Aerospace SatCom Beams** | `OrbitSat` | Exponential-cone Shannon water-filling spot-beam allocation under rain-fade uncertainty |
+| **17** | **Telecom 5G Slicing** | `WaveSlice` | Multi-commodity N-1 resilient backbone routing with M/M/1 queueing-delay SOCP bounds |
+| **18** | **Quantitative Finance** | `FolioQuant` | Factor Mean-Variance QP, Exact Cardinality MIQP, CVaR/CDaR, Gelbrich–Wasserstein DRO, Risk Parity *(computation-only)* |
+
+</details>
+
+---
+
+## Verified Performance Across Pillars & Industries
+
+Every benchmark below is measured live on a single-node **Apple Silicon ARM64 CPU** and verified against independent reference solvers. We report both sub-millisecond wins and honest baselines.
+
+<p align="center">
+  <img src="assets/krama-conformal-and-benchmarks.png" alt="Krama 9-Decile Conformal Forecast and Cross-Pillar Multi-Industry Execution Speed" width="100%">
+</p>
+
+| Pillar · Workload | Domain | Scale | `conicfolio` | Reference / Verification |
+|---|---|---|---:|---|
+| **Parama** · Open-Pit Mine Closure (`RefinOpt`) | Mining | 100 blocks, precedence graph | **0.08 ms** | `0.00%` proven optimality gap (Dinic max-flow) |
+| **Parama** · 1D Cutting Stock (`PackCube`) | Packaging & Metals | 1,713 roll demands, 5 widths | **0.49 ms** | `0.00%` proven gap (stabilized column generation) |
+| **Sankhya** · OLS with HC3 SE (`OLS`) | Econometrics | `n=2,000, p=12` | **0.73 ms** | `Certify-Stat` SE parity `< 1e-10` |
+| **Parama** · Factor Mean-Variance QP (`FolioQuant`) | Finance | `N=1,000`, box + sector | **0.99 ms** | **32.8×** vs. CVXPY Clarabel (`32.36 ms`) · KKT `4.66e-15` |
+| **Parama** · DistFlow AC-OPF (`GridPulse`) | Energy Grids | 14-bus radial network | **1.00 ms** | `0.00%` certified AC gap · primal viol `< 1e-7` |
+| **Parama** · Exact Cardinality MIQP (`FolioQuant`) | Finance | `N=500, K=25` | **5.68 ms** | **1,711×** vs. `highspy` OA (`9,712 ms`) · `0.0000%` gap |
+| **Parama** · Capacitated Facility Location (`FlowNet`) | Supply Chain | `12×30` network | **17.91 ms** | `0.00%` proven gap (auto-crossover exact MILP) |
+| **Parama** · Last-Mile VRPTW (`SwiftRoute`) | Fleet Logistics | 25 stops, 5 vehicles (HGS) | **32.48 ms** | **40.5% shorter** routes vs. greedy · `Certify-Route` |
+| **Krama** · 9-Decile Conformal Forecast (`Auto`) | Forecasting | `T=120`, `H=24`, 9 quantiles | **47.56 ms** | `79.2%` coverage on `80%` band · `0` quantile crossings |
+| **Parama** · Tail-Risk CVaR (`α=0.95`) | Finance | `N=100, T=500` | **127.96 ms** | `2.51×` vs. Clarabel (`320.85 ms`); `0.24×` vs. SciPy HiGHS LP (`30.33 ms`) |
 
 ---
 
 ## Quickstart
 
-Install the lightweight, zero-IP Python SDK (`numpy`, `requests`, `pandas`):
+Install the lightweight Python SDK (`numpy`, `requests`, `pandas`):
 
 ```bash
 pip install conicfolio
 ```
 
-Optional research & CVXPY/Clarabel cookbook extras:
+Optional CVXPY / Clarabel cookbook extras:
 
 ```bash
 pip install "conicfolio[cookbook]"
 ```
 
-Mint a free API key at [https://conicfolio.com](https://conicfolio.com) and run across all three pillars:
+Generate a free API key at [conicfolio.com](https://conicfolio.com) and run across any pillar or industry:
 
 ```python
-import numpy as np
 from conicfolio import ConicfolioClient
 
 client = ConicfolioClient(api_key="cf_live_your_api_key")
 
-# 1. Parama — Portfolio optimization (FolioQuant)
-returns = np.array([
-    [0.010, 0.020, -0.005],
-    [0.015, -0.010, 0.012],
-    [0.020, 0.015, 0.008],
-    [-0.004, 0.011, 0.009],
-])
-alloc = client.portfolio.solve(model="erc", returns_matrix=returns)
-print("Certified weights:", alloc["weights"])
-
-# 2. Parama — Cross-industry optimization (18 verticals)
+# Parama — Last-mile fleet routing (one of 18 industry verticals)
 route = client.industries.solve(
     problem_type="routing",
     depot=[0.0, 0.0],
-    stops=[{"id": "S1", "x": 1.2, "y": 2.1, "demand": 2}],
+    stops=[
+        {"id": "S1", "x": 1.2, "y": 2.1, "demand": 2},
+        {"id": "S2", "x": -0.8, "y": 3.4, "demand": 3},
+    ],
     num_vehicles=1,
 )
-print("Route plan:", route)
+print("Certified route:", route)
 ```
 
-Or call **Krama**, **Sankhya**, and **Parama** directly over HTTPS (`https://api.conicfolio.com`) or connect any AI agent via our native **Model Context Protocol (`/mcp`)** endpoint at `https://api.conicfolio.com/mcp`:
+Call **Krama**, **Sankhya**, and **Parama** directly over HTTPS (`https://api.conicfolio.com`) or connect AI agents via the native **Model Context Protocol** endpoint at `https://api.conicfolio.com/mcp`:
 
 ```bash
-# Krama — 9-decile conformal forecast with Test-Time Compute
+# 1. Krama — 9-decile non-crossing conformal forecast
 curl -sS https://api.conicfolio.com/v1/krama/forecast \
   -H "X-API-Key: $CONICFOLIO_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"series":[102,108,115,119,124,131,128,137,144,151],"horizon":6,"mode":"deep"}'
+  -d '{"series":[412,438,465,492,510,498,471,445,421,408,430,459],"horizon":6,"mode":"deep"}'
 
-# Sankhya — Econometric inference with Certify-Stat receipt
+# 2. Sankhya — Econometric regression with HC3 robust standard errors
 curl -sS https://api.conicfolio.com/v1/sankhya/ols \
   -H "X-API-Key: $CONICFOLIO_API_KEY" \
   -H "Content-Type: application/json" \
@@ -129,24 +152,23 @@ curl -sS https://api.conicfolio.com/v1/sankhya/ols \
 
 ---
 
-## Security, Privacy & Cloud-Only Architecture
+## Security & Data Governance
 
-- **100% Stateless Cloud API (Zero Retention):** `conicfolio` operates exclusively as a stateless HTTPS Cloud API. Request arrays are processed in isolated OS worker memory and wiped immediately on response—never stored on disk, never logged, and never used for training. We do not distribute offline binaries or on-premise appliances.
-- **Strict BYOD & BYO-Key:** `conicfolio` never scrapes or redistributes licensed market data. Supply your own matrices or time series directly in each request.
-- **Independent Verification on Every Pillar:** Every response is sealed by an independent verification gate (`Certify-Forecast`, `Certify-Stat`, or `Certify-Parama` / `Certify-KKT`) with a deterministic SHA-256 receipt; infeasible optimization models automatically return minimal `Heal-IIS` conflict diagnostics.
-- **Supply-Chain Hardening:** Full Apache-2.0 licensing, SHA-pinned CI workflows with least-privilege `GITHUB_TOKEN` permissions, CodeQL static analysis, Atheris fuzzing, Dependabot security updates, and OpenSSF Scorecard publishing. See [SECURITY.md](SECURITY.md) for disclosure policy (`support@conicfolio.com`).
+- **Stateless Cloud API (Zero Data Retention):** `conicfolio` operates exclusively as a stateless HTTPS Cloud API. Request payloads execute in isolated volatile memory and are cleared immediately upon response—never persisted to disk, never logged, and never used to train models.
+- **Bring Your Own Data (BYOD):** Hosted endpoints never scrape or redistribute licensed third-party data. Clients pass numerical inputs directly per request.
+- **Supply-Chain Assurance:** Apache-2.0 licensed, CodeQL static analysis, Atheris fuzzing, Dependabot monitoring, hash-pinned CI dependencies, cryptographic release provenance, and continuous OpenSSF Scorecard auditing. See [SECURITY.md](SECURITY.md) for responsible disclosure.
 
 ---
 
-## Links & Contact
+## Resources
 
-- **Platform & Interactive Sandbox:** [https://conicfolio.com](https://conicfolio.com)
-- **API Documentation & Cookbooks:** [https://conicfolio.com/docs](https://conicfolio.com/docs)
-- **Live Benchmarks:** [https://conicfolio.com/benchmarks](https://conicfolio.com/benchmarks)
-- **Pricing & Free Academic Tier:** [https://conicfolio.com/#pricing](https://conicfolio.com/#pricing)
+- **Platform & Sandbox:** [conicfolio.com](https://conicfolio.com)
+- **Documentation & Cookbooks:** [conicfolio.com/docs](https://conicfolio.com/docs)
+- **Benchmarks:** [conicfolio.com/benchmarks](https://conicfolio.com/benchmarks)
+- **Pricing & Academic Tier:** [conicfolio.com/#pricing](https://conicfolio.com/#pricing)
 - **General & Enterprise Inquiries:** [contact@conicfolio.com](mailto:contact@conicfolio.com)
-- **Security & Technical Support:** [support@conicfolio.com](mailto:support@conicfolio.com)
+- **Security & Support:** [support@conicfolio.com](mailto:support@conicfolio.com)
 
 ---
 
-*`conicfolio` is a deterministic decision intelligence Cloud API platform (Krama, Sankhya, and Parama) operated by Anagatam Technologies Private Limited. It is strictly a computational software service: it does not redistribute licensed market data and does not provide investment, financial, legal, or trading advice.*
+*`conicfolio` is a cloud decision intelligence platform (Krama, Sankhya, and Parama) operated by Anagatam Technologies Private Limited. It is strictly a computational software service and does not provide investment, financial, legal, or trading advice.*
