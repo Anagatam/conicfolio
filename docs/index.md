@@ -23,8 +23,8 @@ Every request to `https://api.conicfolio.com` runs through four deterministic st
 
 | Pillar | Live Engines | Core Capabilities | Proof Gate |
 |---|---:|---|---|
-| **Krama** (Forecasting) | 10 | Temporal & tabular forecasting, Test-Time Compute (`deep`), 9-decile non-crossing conformal cones, global panel pooling, intermittent demand | `Certify-Forecast` |
-| **Sankhya** (Econometrics) | 16 | Linear & GLM, two-way FE & Arellano–Bond Windmeijer GMM, causal IV/DiD/RDD/DML, VAR/GARCH/EVT, survival, Bayesian NUTS | `Certify-Stat` |
+| **Krama** (Forecasting) | 10 | Time-series & tabular forecasting, adaptive high-accuracy mode (`deep`), calibrated 9-decile non-crossing bands, cross-series panel learning, intermittent demand | `Certify-Forecast` |
+| **Sankhya** (Econometrics) | 16 | Linear & generalized regression, longitudinal & dynamic panels, causal inference, multivariate time-series, volatility & tail risk, survival, Bayesian inference | `Certify-Stat` |
 | **Parama** (Optimization) | 18 | Energy grids, supply chain, fleet & EV routing, cold-chain, 3D packing & cutting stock, chemical/mining, workforce, manufacturing, healthcare OR, transit, cloud compute, pricing, marketing mix, aviation, SatCom, telecom 5G, quantitative finance | `Certify-Parama` + `Heal-IIS` |
 
 ---
