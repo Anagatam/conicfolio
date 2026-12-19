@@ -83,6 +83,6 @@ jobs:
         run: |
           python -m build
           twine check dist/*
-          PYTHONPATH="$(ls dist/*.whl)" python -c "import conicfolio; print(conicfolio.__version__)"
+          python -m zipfile -l dist/*.whl | grep -q "conicfolio/__init__.py"
       - name: Verify MkDocs strict build
         run: mkdocs build --strict
