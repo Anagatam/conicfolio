@@ -1,10 +1,10 @@
 # conicfolio Documentation
 
-**Optimization engines built for scale (`conicfolio_native v6.1.0`).**
+**Certified decision intelligence in pure safe Rust (`conicfolio_native v6.2`).**
 
-`conicfolio` is deterministic mathematical optimization software covering **18 production industries**, where each industry has its own specialized models (such as `folioquant` v6.1 for quantitative finance, `gridpulse` for power grids, `swiftroute` for vehicle routing, and `flownet` for cold-chain operations) — compiled in safe Rust (`0 warnings`, `0 unsafe blocks`) on ARM64/x86 CPUs.
+Human working memory breaks past a handful of coupled variables. `conicfolio` unifies **44 live cloud engines** across three pillars — **Krama** (Forecasting & Predictive Analytics), **Sankhya** (Econometrics & Statistical Inference), and **Parama** (Mathematical Optimization across 18 industries) — compiled in safe Rust (`0 warnings`, `0 unsafe blocks`, `0 GPL/AGPL`).
 
-Send business JSON, CSV matrices, or compressed sparse column (CSC) arrays over HTTPS and receive **KKT-certified optimal decisions** with deterministic SHA-256 receipts and pure-NumPy dual-tree global optimality proofs in milliseconds.
+Send JSON, CSV matrices, or compressed sparse column (CSC) arrays over HTTPS and receive **independently certified predictions, statistical inferences, and optimal decisions** sealed with deterministic SHA-256 receipts in milliseconds.
 
 ---
 
@@ -13,36 +13,32 @@ Send business JSON, CSV matrices, or compressed sparse column (CSC) arrays over 
 Every call to `https://api.conicfolio.com` runs through four deterministic stages:
 
 1. **Ingest & Validate:** Recursive finiteness (`NaN` / `Inf`) checks, dimension verification, automatic numerical equilibration, and factor reduction.
-2. **Isolated Execution:** Auto-dispatched across exact mixed-integer, quadratic, conic (SOCP, Exponential, 3/2 Power), linear, constraint-programming, and routing engines inside OS-isolated workers.
-3. **Certify or Heal:** Continuous solves pass independent unscaled `Certify-KKT` verification sealed with SHA-256; exact MIQP/MISOCP solves return independently verifiable global optimality certificates; infeasible models invoke `Heal-IIS` / `Heal-IIS-MIP`.
-4. **Zero-Retention Delivery:** Results, integer OMS blotters, and dual shadow prices return over TLS 1.3 (or HMAC-SHA256 webhooks) while volatile solve memory is released immediately.
+2. **Isolated Execution:** Auto-dispatched across **Krama** (Test-Time Compute, Rust GBDT + Kernel Ridge, 9-decile PAVA conformal cones), **Sankhya** (OLS/GLM, panel Windmeijer GMM, causal IV/DiD/RD/DML, VAR/GARCH/EVT, Bayesian NUTS), and **Parama** (QP/SOCP, Exact MIQP, DistFlow AC-OPF, Bilinear Pooling, Stabilized ColGen, Multi-Cut Benders, SDDP, HGS/EV-RCSP, CP-SAT) inside OS-isolated workers.
+3. **Certify or Heal:** Every output passes an independent proof gate (`Certify-Forecast`, `Certify-Stat`, or `Certify-Parama` / `Certify-KKT`) sealed with SHA-256; infeasible optimization models invoke `Heal-IIS`.
+4. **Zero-Retention Delivery:** Results return over TLS 1.3 while volatile compute memory is cleared immediately.
 
 ---
 
-## Key Capabilities
+## The Three Pillars
 
-| Capability | Endpoint / Interface | Guarantee |
-|---|---|---|
-| **18 Industry Verticals** | `POST /v1/<vertical>:<action>` | Zero-modeling-tax JSON payloads |
-| **`folioquant` v6.1 Exact MIQP/MISOCP** | `POST /v1/portfolio:exact_miqp`, `:exact_misocp`, `:analyze` | `0.77 ms` (`N=200`) · `3.21 ms` (`N=1,000`) · Pure-NumPy dual-tree proof |
-| **`folioquant` v6.1 Institutional Desk** | `:cvar:optimize`, `:crb:cross`, `:tax_harvest:optimize`, `:execution:optimize`, `:regime_dro:optimize`, `:risk_parity:optimize`, `:frontier:homotopy`, `/warmstart:*` | `9.03 ms` CVaR (`3.3x` HiGHS) · `10.45 ms` Delage-Ye (`1,035x` PSD) · `0.64 ms` 50-pt Frontier (`761x` PyPortfolioOpt) |
-| **10,000-Account Rebalance & CRB** | `POST /v1/portfolio:batch_rebalance_and_cross`, `:central_risk_book` | `241.2 ms` (`44,267 accts/sec`, `85.5%` crossing) · `7.24 ms` CRB |
-| **Raw Math & Binary CSC** | `POST /v1/models:solveBinary` | Zero-JSON binary sparse transport |
-| **Certify-KKT & Heal-IIS** | Every solve + `POST /v1/models/{id}:diagnose` | Unscaled primal/dual residuals $\le 10^{-9}$ + minimal conflict repair |
-| **DecisionOps & AI Agents** | `/v1/decisionops/*` & `/mcp` | Scenario compare, shadow replay, signed webhooks & native MCP server |
+| Pillar | Live Engines | Core Capabilities | Proof Gate |
+|---|---:|---|---|
+| **Krama** (Forecasting) | 10 | Temporal & tabular forecasting, Test-Time Compute (`deep`), Rust Histogram GBDT, 9-decile non-crossing conformal cones, global panel pooling, intermittent Croston-SBA/TSB | `Certify-Forecast` |
+| **Sankhya** (Econometrics) | 16 | Exact linear & GLM, two-way FE & Arellano–Bond Windmeijer GMM, causal IV/DiD/RD/DML, VAR/GARCH/EVT, survival, Bayesian NUTS | `Certify-Stat` |
+| **Parama** (Optimization) | 18 | `folioquant` Factor QP & Exact MIQP, `GridPulse` AC-OPF + SDDP, `FlowNet` Benders/HiGHS CFL, `PackCube` ColGen, `RefinOpt` Bilinear Pooling, `SwiftRoute` HGS/EV-RCSP, `ShiftPulse` & `JobForge` | `Certify-Parama` / `Certify-KKT` + `Heal-IIS` |
 
 ---
 
 ## Quick Links
 
-- [30-Second Quickstart](quickstart.md) — Mint your free API key and execute your first solve.
-- [`folioquant` (Quantitative Finance · conicfolio)](folioquant.md) — Portfolio X-Ray up to `N=10,000`, Exact Cardinality MIQP, Causal Regime DRO, and verifiable proofs.
-- [Technical Articles](articles/folioquant-institutional-portfolio-architecture.md) — Deep dives on `folioquant`, `Certify-KKT` / `Heal-IIS` trust, all 18 industry verticals, and `/mcp` AI agents.
+- [30-Second Quickstart](quickstart.md) — Mint your free API key and execute your first call.
+- [`folioquant` (Quantitative Finance · Parama)](folioquant.md) — Portfolio X-Ray up to `N=10,000`, Exact Cardinality MIQP, Causal Regime DRO, and dual-tree proofs.
 - [Python SDK & CLI](sdk/python.md) — Install `pip install conicfolio` with typed sync/async clients.
 - [1-Line CVXPY & PuLP Drop-In](sdk/cvxpy-pulp.md) — Route existing Python models to `conicfolio` in one line.
-- [18 Industry Verticals & `folioquant` v6.1](api/verticals.md) — Complete endpoint schemas and sample payloads.
-- **Verified Benchmarks (`v6.1.0`):** [benchmarks.md](benchmarks.md) — Live-measured Apple Silicon ARM64 CPU benchmarks.
+- [18 Industry Verticals](api/verticals.md) — Complete Parama endpoint schemas and payloads.
+- [Verified Benchmarks](benchmarks.md) — Live-measured Apple Silicon ARM64 CPU benchmarks.
+- [Security & Zero-Retention Architecture](security.md) — Stateless cloud execution, TLS 1.3, and supply-chain verification.
 
 ---
 
-*`conicfolio` is a deterministic mathematical optimization API (`https://conicfolio.com`). It does not redistribute licensed market data and does not provide investment, financial, or trading advice.*
+*`conicfolio` is a deterministic decision intelligence Cloud API platform (`https://conicfolio.com`) operated by Anagatam Technologies Private Limited. It does not redistribute licensed market data and does not provide investment, financial, or trading advice.*

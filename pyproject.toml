@@ -5,14 +5,21 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "conicfolio"
 version = "6.0.1"
-description = "Official Python SDK, CLI, and 1-line CVXPY/PuLP cloud solver drop-in for conicfolio: deterministic Rust mathematical optimization across 18 industries (portfolio, routing, energy grids, scheduling, packing) with Certify-KKT proofs, Heal-IIS repair, and /mcp integration."
+description = "Official Python SDK, CLI, and cloud API client for conicfolio: certified decision intelligence in pure safe Rust — predict with Krama, prove with Sankhya, decide with Parama across 44 cloud engines."
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [
-    { name = "Anagatam Technologies Private Limited", email = "developers@conicfolio.com" }
+    { name = "Anagatam Technologies Private Limited", email = "contact@conicfolio.com" }
 ]
 license = "Apache-2.0"
 keywords = [
+    "decision-intelligence",
+    "forecasting",
+    "conformal-prediction",
+    "time-series",
+    "econometrics",
+    "statistical-inference",
+    "causal-inference",
     "optimization",
     "conic",
     "socp",
@@ -20,16 +27,12 @@ keywords = [
     "miqp",
     "qp",
     "cvxpy",
-    "pulp",
     "operations-research",
     "vehicle-routing",
-    "workforce-scheduling",
     "supply-chain",
     "energy-grid",
-    "bin-packing",
     "quantitative-finance",
     "kkt",
-    "decisionops",
     "mcp",
 ]
 classifiers = [
