@@ -1,5 +1,5 @@
 site_name: conicfolio Documentation
-site_description: Official developer documentation for conicfolio — certified decision intelligence in pure safe Rust across Krama (forecasting), Sankhya (econometrics), and Parama (18-industry optimization).
+site_description: Official developer documentation for conicfolio — certified decision intelligence across Krama (forecasting), Sankhya (econometrics), and Parama (18-industry optimization).
 site_author: conicfolio
 site_url: https://docs.conicfolio.com
 repo_name: Anagatam/conicfolio
