@@ -56,10 +56,10 @@ Point forecasts hide risk until it breaks operations. **Krama** replaces single-
   <img src="assets/fig2-krama-real-forecast.png" alt="Krama 24-month calibrated 9-decile forecast on real NOAA Mauna Loa CO2 data" width="100%">
 </p>
 
-*Real-world run 2 — Macroeconomic shock regime: 15-quarter out-of-sample forecast on real **US Federal Reserve Quarterly Real GDP** trained through 2005 Q4 and evaluated directly across the 2007–2009 recession (`86.7%` empirical coverage on the `80%` calibrated band, `0` quantile crossings).*
+*Real-world run 2 — Exogenous macroeconomic forecasting: 16-quarter (4-year) out-of-sample forecast on real **US Federal Reserve Quarterly Real GDP** with real economic drivers (trained through 2003 Q4, evaluated on held-out 2004–2007 actuals — `0.23%` MAPE, `100.0%` coverage on the `80%` calibrated band, `0` quantile crossings in `144 ms`).*
 
 <p align="center">
-  <img src="assets/fig2b-krama-us-gdp-regime.png" alt="Krama multi-year calibrated 9-decile forecast on real US Federal Reserve Quarterly Real GDP across the 2007-2009 recession" width="100%">
+  <img src="assets/fig2b-krama-us-gdp-regime.png" alt="Krama 4-year exogenous calibrated 9-decile forecast on real US Federal Reserve Quarterly Real GDP" width="100%">
 </p>
 
 ---
