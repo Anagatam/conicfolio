@@ -60,6 +60,7 @@ nav:
   - Solutions & Use Cases:
       - Why conicfolio: solutions/why-conicfolio.md
       - 18-Industry Outcomes: solutions/industry-outcomes.md
+      - Institutional Finance (Buy-Side): solutions/institutional-finance.md
       - Enterprise & Technical FAQ: solutions/faq.md
   - Real-Data API Gallery:
       - Gallery Overview (36 Charts): gallery/index.md

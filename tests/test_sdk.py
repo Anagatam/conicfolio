@@ -267,3 +267,37 @@ def test_public_sdk_live_e2e_against_fastapi_gateway():
         assert bp["num_bins"] == 2
         rec = ci.recommend(industry="logistics", scale="medium")
         assert rec["recommended_tier"] == "part1_public"
+
+
+@patch("requests.request")
+def test_public_sdk_institutional_folioquant_10_engines(mock_req):
+    """Verify all 10 Wave 1-3 institutional FolioQuant buy-side methods route to exact live endpoints."""
+    seen_urls = []
+
+    def _side_effect(method, url, json=None, headers=None, timeout=15.0):
+        seen_urls.append(url)
+        resp = MagicMock()
+        resp.status_code = 200
+        resp.headers = {"content-type": "application/json"}
+        resp.json.return_value = {"status": "OPTIMAL_VERIFIED", "ok": True}
+        return resp
+
+    mock_req.side_effect = _side_effect
+    client = sdk.ConicFolioClient(api_key="cf_test_key", base_url="https://api.conicfolio.com")
+    methods = [
+        ("portfolio_dcc_garch", "/v1/portfolio:dcc_garch"),
+        ("portfolio_index_tracking", "/v1/portfolio:index_tracking"),
+        ("portfolio_fixed_income", "/v1/portfolio:fixed_income"),
+        ("portfolio_liquidity_stress", "/v1/portfolio:liquidity_stress"),
+        ("portfolio_attribution", "/v1/portfolio:attribution"),
+        ("portfolio_pe_pacing", "/v1/portfolio:pe_pacing"),
+        ("portfolio_vc_reserves", "/v1/portfolio:vc_reserves"),
+        ("portfolio_family_office", "/v1/portfolio:family_office"),
+        ("portfolio_multi_prime", "/v1/portfolio:multi_prime"),
+        ("portfolio_etf_basket", "/v1/portfolio:etf_basket"),
+    ]
+    for method_name, _ in methods:
+        out = getattr(client, method_name)({"sample": True})
+        assert out["status"] == "OPTIMAL_VERIFIED"
+
+    assert seen_urls == [f"https://api.conicfolio.com{path}" for _, path in methods]
