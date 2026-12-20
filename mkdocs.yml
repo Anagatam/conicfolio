@@ -53,6 +53,14 @@ extra_javascript:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
+  - Real-Data API Gallery:
+      - Gallery Overview (36 Charts): gallery/index.md
+      - "01 · Finance & Markets": gallery/finance.md
+      - "02 · Energy & Climate": gallery/energy-climate.md
+      - "03 · Supply Chain & Fleet": gallery/supply-chain.md
+      - "04 · Healthcare & Clinical": gallery/healthcare.md
+      - "05 · Retail, Pricing & MMM": gallery/retail-pricing.md
+      - "06 · Industrial & Macro": gallery/industrial-macro.md
   - folioquant (Quant Finance): folioquant.md
   - Cookbooks:
       - folioquant Institutional Recipes: cookbooks/folioquant-recipes.md
