@@ -1,6 +1,6 @@
-# Institutional Buy-Side Finance Suite (`folioquant`)
+# FolioQuant — Institutional Buy-Side Finance Solution
 
-**`folioquant`** is the specialized quantitative finance engine inside `conicfolio`, serving **Mutual Funds & AMCs, ETF Issuers, Hedge Funds, Private Equity & Private Credit, Venture Capital, and Family Offices & Endowments** through a single stateless HTTPS API (`https://api.conicfolio.com`) and zero-retention Python SDK (`pip install conicfolio`).
+**`FolioQuant`** is `conicfolio`'s dedicated buy-side finance solution—built on top of our three core products (**`Krama`** for forecasting & regime cones, **`Sankhya`** for volatility, factor & causal inference, and **`Parama`** for certified mathematical optimization)—serving **Mutual Funds & AMCs, ETF Issuers, Hedge Funds, Private Equity & Private Credit, Venture Capital, and Family Offices & Endowments** through `https://api.conicfolio.com` and `pip install conicfolio`.
 
 > **Computation-Only Notice:** All `folioquant` endpoints perform deterministic mathematical optimization and quantitative computation exclusively on caller-supplied BYOD inputs. `conicfolio` does not provide investment, financial, legal, or tax advice.
 

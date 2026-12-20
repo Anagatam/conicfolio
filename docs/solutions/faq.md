@@ -11,10 +11,12 @@ Straight, verifiable answers for engineering leaders, quants, operations teams, 
 ## General & Capabilities
 
 ### What does `conicfolio` actually do?
-`conicfolio` is a stateless HTTPS Cloud API built by **Anagatam Technologies** that unifies three mathematical pillars behind one API key and lightweight Python SDK (`pip install conicfolio`):
-- **Krama (10 engines):** Calibrated 9-decile time-series & exogenous tabular forecasting, hierarchical reconciliation, and drift monitoring.
-- **Sankhya (16 domains):** Robust econometrics & statistical inference (`HC0`–`HC3`, clustered/HAC SEs, quantile regression, volatility clustering, `VAR`, causal inference, survival analysis).
-- **Parama (18 industries):** Deterministic mathematical optimization across finance, energy grids, supply chain, fleet & EV routing, cold-chain, cutting stock, mining/blending, workforce rostering, manufacturing, surgical OR, transit, cloud placement, pricing, marketing mix, aviation, SatCom, and 5G slicing.
+`conicfolio` is a stateless HTTPS Cloud API built by **Anagatam Technologies** around **three core products** behind one API key and lightweight Python SDK (`pip install conicfolio`):
+- **Krama (Product · 10 engines):** Calibrated 9-decile time-series & exogenous tabular forecasting, hierarchical reconciliation, and drift monitoring.
+- **Sankhya (Product · 16 domains):** Robust econometrics & statistical inference (`HC0`–`HC3`, clustered/HAC SEs, quantile regression, volatility clustering, `VAR`, causal inference, survival analysis).
+- **Parama (Product · 18 industries):** Deterministic mathematical optimization across conic LP/QP/SOCP/SDP, exact MIQP/MISOCP, SDDP, routing, and scheduling.
+
+Together, these three core products power **18+ vertical Industry Solutions**—including **`FolioQuant`** (Institutional Buy-Side Finance for AMCs, ETFs, Hedge Funds, PE, VC, and Family Offices), **`GridPulse`** (Energy), **`FlowNet`/`SwiftRoute`** (Supply Chain & Fleet), **`SurgFlow`/`ShiftPulse`** (Healthcare), and **`PriceCurve`/`MediaCone`** (Retail & Pricing).
 
 ### How does `conicfolio` verify every result?
 Every response passes an independent verification gate and returns sealed with a deterministic **`SHA-256` receipt**:

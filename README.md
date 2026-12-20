@@ -36,7 +36,7 @@ Every high-performing biological brain survives through a continuous three-step 
 
 Modern teams shatter that loop across disconnected tools. One pipeline outputs a single-number forecast with no uncertainty band. Another guesses which levers matter from noisy correlations. A third feeds those fragile numbers into spreadsheets or brittle rules—and only discovers the mistake after a stockout, thermal grid excursion, missed delivery window, or overtime cascade.
 
-**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It unifies **44 specialized cloud engines** across three pillars—**Krama** (Forecasting), **Sankhya** (Econometrics & Statistical Inference), and **Parama** (Mathematical Optimization across 18 industries)—so uncertainty, causal evidence, and operational constraints move together without loss. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
+**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It is built around **three core products**—**Krama** (Forecasting & Sequence Intelligence), **Sankhya** (Econometrics & Causal Proof), and **Parama** (Certified Mathematical Optimization)—powering **18+ industry solutions** (including **`FolioQuant`** for institutional buy-side finance, **`GridPulse`** for energy grids, **`FlowNet`/`SwiftRoute`** for supply chain & fleet, and **`SurgFlow`/`ShiftPulse`** for healthcare) so uncertainty, causal evidence, and operational constraints move together without loss. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
 
 <p align="center">
   <img src="assets/fig1-closed-loop-architecture.png" alt="Legacy fragmented pipelines versus the conicfolio unified closed-loop decision architecture" width="100%">
@@ -44,7 +44,7 @@ Modern teams shatter that loop across disconnected tools. One pipeline outputs a
 
 ---
 
-## The Three Solutions — Demonstrated on Real-World Data
+## The Three Core Products — Demonstrated on Real-World Data
 
 ### 1. Krama · Calibrated Forecasting (10 Cloud Engines)
 
