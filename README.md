@@ -24,7 +24,7 @@
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 
 **Predict what comes next with Krama. Prove what is true with Sankhya. Lock the optimal move with Parama.**  
-*Built by **Anagatam Technologies** — 44 stateless cloud APIs where every output carries an independent mathematical proof.*
+*Built by **Anagatam Technologies** — 44 stateless cloud APIs where every answer carries an independent mathematical proof.*
 
 </div>
 
@@ -32,53 +32,67 @@
 
 ## What is `conicfolio`?
 
-Every high-functioning biological brain survives through a continuous three-step loop known in neuroscience as **predictive coding**: anticipate what is about to happen, test which signals truly drive the outcome, and commit to the best action within physical limits.
+Every high-performing biological brain survives through a continuous three-step loop known in neuroscience as **predictive coding**: anticipate what is about to happen, verify which signals truly drive the outcome, and commit to the best feasible move within physical limits.
 
-Modern organizations break that loop into pieces. One team produces a single-number forecast with no calibrated uncertainty. Another team guesses which levers matter from noisy correlations. A third team feeds those flawed numbers into spreadsheets or brittle rules—and only discovers the mistake after a stockout, grid excursion, missed delivery window, or overtime surge.
+Modern teams shatter that loop across disconnected tools. One pipeline outputs a single-number forecast with no uncertainty band. Another guesses which levers matter from noisy correlations. A third feeds those fragile numbers into spreadsheets or brittle rules—and only discovers the mistake after a stockout, thermal grid excursion, missed delivery window, or overtime cascade.
 
-**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** Instead of shipping separate point tools, `conicfolio` unifies **44 specialized cloud engines** across three pillars—**Krama** (Forecasting), **Sankhya** (Econometrics & Statistical Inference), and **Parama** (Mathematical Optimization across 18 industries)—so uncertainty, causal proof, and hard operational constraints flow together without loss. Every response passes an independent verification gate and returns sealed with a deterministic `SHA-256` audit digest.
+**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It unifies **44 specialized cloud engines** across three pillars—**Krama** (Forecasting), **Sankhya** (Econometrics & Statistical Inference), and **Parama** (Mathematical Optimization across 18 industries)—so uncertainty, causal evidence, and operational constraints move together without loss. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
 
 <p align="center">
-  <img src="assets/fig1-closed-loop-architecture.png" alt="Figure 1: Legacy fragmented pipelines versus the conicfolio unified closed-loop decision architecture" width="100%">
+  <img src="assets/fig1-closed-loop-architecture.png" alt="Legacy fragmented pipelines versus the conicfolio unified closed-loop decision architecture" width="100%">
 </p>
 
 ---
 
-## The Three Solutions
+## The Three Solutions — Demonstrated on Real-World Data
 
-| Solution | Role in the Loop | Live Engines | What It Solves | Independent Proof Gate |
-|---|---|---:|---|---|
-| **Krama** | **Predict** what comes next | 10 | Replaces brittle single-point forecasts with calibrated **9-decile non-crossing uncertainty bands** (`q10`–`q90`) across time series, exogenous tabular data, sparse/intermittent demand, hierarchical product trees, and structural regime breaks. | `Certify-Forecast` *(monotonicity & empirical coverage)* |
-| **Sankhya** | **Prove** what actually drives outcomes | 16 | Separates real cause from coincidence—delivering linear and generalized regression with robust/clustered standard errors, longitudinal & dynamic panel estimation, causal inference and policy evaluation, volatility/tail-risk modeling, survival analysis, and Bayesian inference. | `Certify-Stat` *(identifiability, residuals & diagnostics)* |
-| **Parama** | **Decide** the best feasible action | 18 | Converts calibrated bands, causal elasticities, and hard physical/business constraints into globally optimal operational plans across **18 production industries**—and isolates exact minimal conflicts whenever constraints contradict each other. | `Certify-Parama` *(feasibility & optimality proof)* + `Heal-IIS` |
+### 1. Krama · Calibrated Forecasting (10 Cloud Engines)
+
+Point forecasts hide risk until it breaks operations. **Krama** replaces single-number guesses with calibrated **9-decile non-crossing uncertainty bands** (`q10`–`q90`) across temporal series, exogenous tabular data, sparse/intermittent demand, hierarchical product trees, and structural regime shifts—independently checked by **`Certify-Forecast`** for monotonicity and empirical coverage.
+
+*Real-world run below: 24-month out-of-sample forecast on real monthly **NOAA Mauna Loa Observatory CO₂** observations (trained 1990–1999, evaluated on held-out 2000–2001 actuals).*
+
+<p align="center">
+  <img src="assets/fig2-krama-real-forecast.png" alt="Krama 24-month calibrated 9-decile forecast on real NOAA Mauna Loa CO2 data" width="100%">
+</p>
 
 ---
 
-## How `conicfolio` Works in Real Life
+### 2. Sankhya · Econometrics & Statistical Inference (16 Cloud Engines)
 
-Because all three pillars share one data contract, teams can run any pillar standalone **or** chain all three in milliseconds inside production pipelines:
+Acting on spurious correlations wastes capital and capacity. **Sankhya** separates true causal drivers from noise across 16 statistical domains—linear and generalized regression with robust/clustered standard errors, longitudinal & dynamic panel estimation, causal inference and policy evaluation, multivariate time-series, volatility and tail-risk modeling, survival analysis, and Bayesian inference—verified by **`Certify-Stat`**.
+
+*Real-world run below: heteroskedasticity-robust (`HC3`) multivariate inference on real clinical progression data (`n = 442` patients, 10 standardized biomarkers), isolating statistically significant risk drivers from non-significant noise in `5.22 ms`.*
 
 <p align="center">
-  <img src="assets/fig2-real-world-workflows.png" alt="Figure 2: Real-world operational workflows across Energy, Supply Chain, and Healthcare, plus all 18 production industries" width="100%">
+  <img src="assets/fig3-sankhya-real-inference.png" alt="Sankhya HC3 robust inference forest plot on real clinical progression data (n=442)" width="100%">
 </p>
 
-### Real-World Operational Walkthroughs
+---
 
-1. **Energy & Power Grids (`GridPulse`)** — A regional grid operator streams historical demand and weather feeds. **Krama** generates calibrated 24-hour load and solar uncertainty bands; **Sankhya** quantifies price sensitivity and outage risk; **Parama** dispatches generators and battery storage with zero thermal violations and a certified optimality receipt.
-2. **Supply Chain & Last-Mile Fleets (`FlowNet` + `SwiftRoute`)** — A distributor sends store order histories, warehouse capacities, and delivery time windows. **Krama** forecasts store-level demand deciles; **Sankhya** isolates promotional lift and supplier lead-time drivers; **Parama** positions safety stock and dispatches time-windowed vehicle routes that cut travel distance while guaranteeing every service window.
-3. **Hospitals & Shift-Based Operations (`SurgFlow` + `ShiftPulse`)** — Scheduling surgical blocks or 24/7 clinical staff by average durations guarantees cascading overtime. **Krama** estimates upper-tail case duration quantiles (`q80`/`q90`); **Sankhya** identifies overtime bottlenecks; **Parama** builds overtime-resilient operating-room blocks and labor-compliant rosters—automatically triggering `Heal-IIS` to pinpoint exact conflicting rules if a schedule is over-constrained.
-4. **Pricing, Manufacturing & Capital (`PriceCurve`, `PackCube`, `RefinOpt`, `FolioQuant`)** — Retail teams pair **Sankhya** cross-SKU demand elasticities with **Parama** price ladders; industrial plants minimize roll-cutting waste and optimize nonlinear multi-tank quality blending; quantitative desks compute risk-aware, constraint-verified capital allocations *(strictly computation-only; zero investment advice)*.
+### 3. Parama · Mathematical Optimization Across 18 Industries (18 Cloud Engines)
 
-<details>
-<summary><strong>Explore all 18 production industries in Parama</strong></summary>
+Knowing what might happen is only half the job—real operations must obey hard capacities, time windows, safety bounds, and physics simultaneously. **Parama** turns calibrated forecasts and proven elasticities into globally optimal operational plans verified by **`Certify-Parama`**. Whenever real-world rules contradict each other, **`Heal-IIS`** automatically pinpoints the minimal conflicting constraints instead of returning a silent failure.
 
-| # | Industry Vertical | Engine | Operational Scope & Certified Guarantees |
+*Real-world run below: certified optimal AC power dispatch across 19 load regimes on the standard **IEEE 14-Bus Power System** (`19/19 OPTIMAL_VERIFIED`, `0.000%` max optimality gap, `0.80 ms` median solve), automatically transitioning from baseload to mid-merit and peaking units while accounting for nonlinear AC line losses.*
+
+<p align="center">
+  <img src="assets/fig4-parama-real-optimization.png" alt="Parama certified optimal AC power dispatch across real IEEE 14-Bus load regimes" width="100%">
+</p>
+
+---
+
+## All 18 Production Industries Covered by Parama
+
+Every vertical below ships as a dedicated cloud endpoint with domain-native constraints, direct `Krama`/`Sankhya` uncertainty handoff, **`Certify-Parama`** optimality proofs, and **`Heal-IIS`** conflict diagnostics:
+
+| # | Industry Vertical | Engine | Real-World Operational Scope |
 | :-: | :--- | :--- | :--- |
 | **01** | **Energy & Power Grids** | `GridPulse` | AC power-flow dispatch, thermal & ramping unit commitment, and multi-period battery storage scheduling |
-| **02** | **Supply Chain & MEIO** | `FlowNet` | Capacitated facility placement, network flow, and multi-echelon safety stock driven by calibrated demand bands |
-| **03** | **Last-Mile Fleet Routing** | `SwiftRoute` | Multi-depot vehicle routing with time windows, capacities, pickup-and-delivery limits, and route verification |
+| **02** | **Supply Chain & MEIO** | `FlowNet` | Capacitated facility placement, multi-echelon network flow, and safety stock driven by calibrated demand bands |
+| **03** | **Last-Mile Fleet Routing** | `SwiftRoute` | Multi-depot vehicle routing with delivery time windows, capacities, pickup-and-delivery limits, and route verification |
 | **04** | **Electric Vehicle Fleets** | `SwiftRoute-EV` | EV fleet routing with state-of-charge limits, charger selection, and nonlinear partial-charging schedules |
-| **05** | **Food & Cold-Chain** | `FoodChain` | Perishable shelf-life decay inventory, temperature-controlled routing, recipe blending, and production scheduling |
+| **05** | **Food & Cold-Chain** | `FoodChain` | Perishable shelf-life decay inventory, temperature-controlled routing, recipe blending, and food production scheduling |
 | **06** | **Municipal Public Transit** | `TransitSync` | Periodic timetable synchronization, headway spacing, and passenger transfer-wait minimization |
 | **07** | **3D Packing & Cutting Stock** | `PackCube` | 3D container load planning and minimal-waste 1D/2D roll & sheet cutting with certified material yield bounds |
 | **08** | **Chemical, Refining & Mining** | `RefinOpt` | Nonlinear multi-tank quality blending and precedence-constrained open-pit mine closure with certified gaps |
@@ -93,29 +107,24 @@ Because all three pillars share one data contract, teams can run any pillar stan
 | **17** | **Telecom 5G Slicing** | `WaveSlice` | Latency-bounded slice allocation and N-1 link-failure resilient backbone traffic engineering |
 | **18** | **Quantitative Finance** | `FolioQuant` | Factor risk allocation, cardinality-constrained construction, risk parity, and tail-risk control *(computation-only)* |
 
-</details>
-
 ---
 
-## Verified Empirical Performance
+## Verified Cross-Pillar Benchmarks
 
-A human blink takes **100–400 ms**. Most `conicfolio` engines solve and independently certify production problems well inside a single blink—measured live on a single-node **Apple Silicon ARM64 CPU**, reporting both wins and honest reference baselines:
-
-<p align="center">
-  <img src="assets/fig3-verified-performance.png" alt="Figure 3: Krama live 9-decile calibrated forecast and cross-pillar multi-industry solve latency" width="100%">
-</p>
+Measured live on a single-node **Apple Silicon ARM64 CPU**—reporting both sub-millisecond wins and honest reference baselines:
 
 | Pillar · Workload | Industry | Problem Scale | `conicfolio` | Independent Verification / Reference |
 |---|---|---|---:|---|
 | **Parama** · Open-Pit Mine Closure (`RefinOpt`) | Mining | 100 blocks, precedence graph | **0.08 ms** | `0.00%` proven optimality gap |
 | **Parama** · 1D Roll Cutting Stock (`PackCube`) | Packaging & Metals | 1,713 roll demands, 5 widths | **0.49 ms** | `0.00%` proven optimality gap |
 | **Sankhya** · Robust Linear Regression (`OLS`) | Econometrics | `n=2,000, p=12` | **0.73 ms** | `Certify-Stat` standard-error parity `< 1e-10` |
+| **Parama** · IEEE 14-Bus AC Dispatch (`GridPulse`) | Energy Grids | 14-bus network, 19 load levels | **0.80 ms** | `0.000%` certified gap · `19/19 PASS` |
 | **Parama** · Factor Portfolio Allocation (`FolioQuant`) | Finance | `N=1,000`, box + sector | **0.99 ms** | **32.8×** vs. CVXPY baseline (`32.36 ms`) · KKT `4.66e-15` |
-| **Parama** · Power Grid AC Dispatch (`GridPulse`) | Energy Grids | 14-bus network | **1.00 ms** | `0.00%` certified gap · primal viol `< 1e-7` |
+| **Sankhya** · Clinical Progression Study (`OLS-HC3`) | Healthcare | `n=442`, 10 real biomarkers | **5.22 ms** | `Certify-Stat: PASS` · `R² = 0.518` |
 | **Parama** · Exact Cardinality Allocation (`FolioQuant`) | Finance | `N=500, K=25` | **5.68 ms** | **1,711×** vs. open-source reference (`9,712 ms`) · `0.0000%` gap |
 | **Parama** · Supply Chain Network Design (`FlowNet`) | Supply Chain | `12×30` network | **17.91 ms** | `0.00%` proven optimality gap |
 | **Parama** · Last-Mile Fleet Routing (`SwiftRoute`) | Fleet Logistics | 25 stops, 5 vehicles | **32.48 ms** | **40.5% shorter** routes vs. greedy · `Certify-Route` |
-| **Krama** · 9-Decile Calibrated Forecast (`Auto`) | Forecasting | `T=120`, `H=24`, 9 deciles | **47.56 ms** | `79.2%` coverage on `80%` band · `0` crossings |
+| **Krama** · 9-Decile Calibrated Forecast (`Auto`) | Forecasting | `T=120`, `H=24`, 9 deciles | **47.56 ms** | `0` quantile crossings · `Certify-Forecast: PASS` |
 | **Parama** · Tail-Risk Allocation (`α=0.95`) | Finance | `N=100, T=500` | **127.96 ms** | `2.51×` vs. CVXPY (`320.85 ms`); `0.24×` vs. SciPy LP (`30.33 ms`) |
 
 ---
@@ -134,7 +143,7 @@ Optional cookbook extras:
 pip install "conicfolio[cookbook]"
 ```
 
-Generate a free API key at [conicfolio.com](https://conicfolio.com) and run across any pillar or industry:
+Generate a free API key at [conicfolio.com](https://conicfolio.com) and call any pillar or industry:
 
 ```python
 from conicfolio import ConicfolioClient
@@ -174,9 +183,9 @@ curl -sS https://api.conicfolio.com/v1/sankhya/ols \
 
 ## Security, Zero Retention & Supply-Chain Integrity
 
-- **Stateless Cloud API (Zero Data Retention):** `conicfolio` runs exclusively as a stateless HTTPS Cloud API. Request payloads execute inside isolated volatile memory and clear immediately upon response—never written to disk, never logged, and never used to train models.
-- **Bring Your Own Data (BYOD):** Hosted endpoints never scrape or redistribute licensed third-party data; clients supply numerical arrays directly per request.
-- **Audited Public Tooling:** This public repository contains strictly the lightweight Apache-2.0 Python SDK, CLI, and documentation—verified with CodeQL SAST, Atheris fuzzing, SHA-256 hash-pinned CI, SLSA Level 3 cryptographic release provenance, and OpenSSF Scorecard (`8.0/10`). See [SECURITY.md](SECURITY.md) for responsible disclosure.
+- **Stateless Cloud API (Zero Data Retention):** `conicfolio` operates exclusively as a stateless HTTPS Cloud API. Request payloads execute in isolated volatile memory and clear immediately upon response—never written to disk, never logged, and never used to train models.
+- **Bring Your Own Data (BYOD):** Hosted endpoints never scrape or redistribute licensed third-party data; clients pass numerical arrays directly per request.
+- **Zero Backend Code in Public SDK:** This Apache-2.0 repository contains strictly the lightweight thin-client Python SDK, CLI, and documentation—verified with CodeQL SAST, Atheris fuzzing, SHA-256 hash-pinned CI, SLSA Level 3 cryptographic release provenance, and OpenSSF Scorecard (`8.0/10`). See [SECURITY.md](SECURITY.md) for responsible disclosure.
 
 ---
 
