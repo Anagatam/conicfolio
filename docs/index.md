@@ -6,6 +6,8 @@
 
 Send structured JSON, CSV matrices, or compressed sparse column (CSC) arrays over HTTPS and receive **independently verified forecasts, statistical inferences, and optimal operational decisions** sealed with deterministic SHA-256 receipts in milliseconds.
 
+![conicfolio unified closed-loop decision architecture](assets/fig1-closed-loop-architecture.png)
+
 ---
 
 ## Core Architecture
@@ -31,6 +33,7 @@ Every request to `https://api.conicfolio.com` runs through four deterministic st
 
 ## Quick Links
 
+- [Real-Data API Visual Gallery (36 Verified Charts)](gallery/index.md) — 6 industry domains × 3 pillars × 2 distinct real-data charts with reproducible BYOD Python API code.
 - [30-Second Quickstart](quickstart.md) — Mint your free API key and execute your first call.
 - [18 Industry Verticals](api/verticals.md) — Complete Parama endpoint schemas and sample payloads across all 18 industries.
 - [Python SDK & CLI](sdk/python.md) — Install `pip install conicfolio` with typed sync/async clients.
