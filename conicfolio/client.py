@@ -1042,3 +1042,57 @@ class ConicFolioClient(BaseAPIClient):
         return self.optimize(
             model=model, returns_matrix=mat, expected_returns=y, parameters=params, idempotency_key=idempotency_key
         )
+
+    # ── Institutional Buy-Side FolioQuant Engines (AMCs, ETFs, Hedge Funds, PE, VC, Family Offices) ──
+
+    def _post_portfolio_endpoint(
+        self, path: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None
+    ) -> Dict[str, Any]:
+        res = self._request(
+            "POST",
+            f"{self.root}{path}",
+            json_payload=dict(payload),
+            idempotency_key=idempotency_key,
+        ).json()
+        self.last_result_ = res
+        return res
+
+    def portfolio_dcc_garch(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Estimate dynamic GJR-GARCH(1,1) + DCC(1,1) conditional covariance via POST /v1/portfolio:dcc_garch."""
+        return self._post_portfolio_endpoint("/v1/portfolio:dcc_garch", payload, idempotency_key=idempotency_key)
+
+    def portfolio_index_tracking(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Optimize AMC index tracking with buy-only SIP inflows & ADV caps via POST /v1/portfolio:index_tracking."""
+        return self._post_portfolio_endpoint("/v1/portfolio:index_tracking", payload, idempotency_key=idempotency_key)
+
+    def portfolio_fixed_income(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Optimize debt-fund & target-maturity bond ladders via POST /v1/portfolio:fixed_income."""
+        return self._post_portfolio_endpoint("/v1/portfolio:fixed_income", payload, idempotency_key=idempotency_key)
+
+    def portfolio_liquidity_stress(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Run SEBI-protocol redemption liquidity stress & swing pricing via POST /v1/portfolio:liquidity_stress."""
+        return self._post_portfolio_endpoint("/v1/portfolio:liquidity_stress", payload, idempotency_key=idempotency_key)
+
+    def portfolio_attribution(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Compute Carino-linked Brinson-Fachler attribution & factor MCTE via POST /v1/portfolio:attribution."""
+        return self._post_portfolio_endpoint("/v1/portfolio:attribution", payload, idempotency_key=idempotency_key)
+
+    def portfolio_pe_pacing(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Optimize PE & Private Credit J-curve pacing, desmoothing & waterfall via POST /v1/portfolio:pe_pacing."""
+        return self._post_portfolio_endpoint("/v1/portfolio:pe_pacing", payload, idempotency_key=idempotency_key)
+
+    def portfolio_vc_reserves(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Optimize VC power-law fund construction & pro-rata follow-on reserves via POST /v1/portfolio:vc_reserves."""
+        return self._post_portfolio_endpoint("/v1/portfolio:vc_reserves", payload, idempotency_key=idempotency_key)
+
+    def portfolio_family_office(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Optimize Family Office TPA, multi-entity asset location & survival via POST /v1/portfolio:family_office."""
+        return self._post_portfolio_endpoint("/v1/portfolio:family_office", payload, idempotency_key=idempotency_key)
+
+    def portfolio_multi_prime(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Optimize Hedge Fund multi-prime margin, borrow & cross-margin netting via POST /v1/portfolio:multi_prime."""
+        return self._post_portfolio_endpoint("/v1/portfolio:multi_prime", payload, idempotency_key=idempotency_key)
+
+    def portfolio_etf_basket(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Optimize AMC ETF custom creation/redemption baskets & tax-free heartbeats via POST /v1/portfolio:etf_basket."""
+        return self._post_portfolio_endpoint("/v1/portfolio:etf_basket", payload, idempotency_key=idempotency_key)
