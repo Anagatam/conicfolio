@@ -56,10 +56,10 @@ Point forecasts hide risk until it breaks operations. **Krama** replaces single-
   <img src="assets/fig2-krama-real-forecast.png" alt="Krama 24-month calibrated 9-decile forecast on real NOAA Mauna Loa CO2 data" width="100%">
 </p>
 
-*Real-world run 2 — Accelerating seasonal volatility (Aviation Demand): 18-month out-of-sample forecast on real monthly **International Airline Passengers** (Box & Jenkins benchmark, trained through Jun 1959, evaluated on Jul 1959–Dec 1960 actuals — capturing sharp summer peaks, holiday shoulders, and winter troughs with `94.4%` empirical coverage on the `80%` band, `4.45%` MAPE, and `0` crossings in `45 ms`).*
+*Real-world run 2 — Financial market volatility (through Dec 16, 2026): 21-trading-day out-of-sample calibrated 9-decile density cone on real daily **Nasdaq-100 ETF (`QQQ`)** closes (trained through Nov 16, 2026, evaluated on held-out Nov 17–Dec 16, 2026 actuals — `95.2%` empirical coverage (`20/21` days) on the `80%` calibrated risk band, `3.24%` MAPE, and `0` crossings in `174 ms`). Computation-only historical benchmark — not investment, financial, or trading advice.*
 
 <p align="center">
-  <img src="assets/fig2b-krama-aviation-demand.png" alt="Krama 18-month calibrated 9-decile forecast on real international aviation passenger demand" width="100%">
+  <img src="assets/fig2b-krama-market-cone.png" alt="Krama 21-trading-day calibrated density cone on real Nasdaq-100 ETF daily closes through Dec 16, 2026 (computation-only, not investment advice)" width="100%">
 </p>
 
 ---
