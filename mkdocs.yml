@@ -57,10 +57,16 @@ extra_javascript:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
-  - Solutions & Use Cases:
-      - Why conicfolio: solutions/why-conicfolio.md
+  - Core Products (API):
+      - Krama (Forecasting): api/krama.md
+      - Sankhya (Econometrics): api/sankhya.md
+      - Parama (Optimization): api/parama.md
+      - All 18 Industry Verticals: api/verticals.md
+      - Python SDK Reference: api_reference.md
+  - Industry Solutions:
+      - FolioQuant · Institutional Finance: solutions/institutional-finance.md
       - 18-Industry Outcomes: solutions/industry-outcomes.md
-      - Institutional Finance (Buy-Side): solutions/institutional-finance.md
+      - Why conicfolio: solutions/why-conicfolio.md
       - Enterprise & Technical FAQ: solutions/faq.md
   - Real-Data API Gallery:
       - Gallery Overview (36 Charts): gallery/index.md
@@ -70,12 +76,6 @@ nav:
       - "04 · Healthcare & Clinical": gallery/healthcare.md
       - "05 · Retail, Pricing & MMM": gallery/retail-pricing.md
       - "06 · Industrial & Macro": gallery/industrial-macro.md
-  - Three-Pillar APIs:
-      - Krama (Forecasting): api/krama.md
-      - Sankhya (Econometrics): api/sankhya.md
-      - Parama (Optimization): api/parama.md
-      - All 18 Industry Verticals: api/verticals.md
-      - Python SDK Reference: api_reference.md
   - Python SDK & CLI: sdk/python.md
   - Core Guarantees:
       - Certify Proofs: concepts/certify-kkt.md
