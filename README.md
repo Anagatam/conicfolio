@@ -50,10 +50,16 @@ Modern teams shatter that loop across disconnected tools. One pipeline outputs a
 
 Point forecasts hide risk until it breaks operations. **Krama** replaces single-number guesses with calibrated **9-decile non-crossing uncertainty bands** (`q10`–`q90`) across temporal series, exogenous tabular data, sparse/intermittent demand, hierarchical product trees, and structural regime shifts—independently checked by **`Certify-Forecast`** for monotonicity and empirical coverage.
 
-*Real-world run below: 24-month out-of-sample forecast on real monthly **NOAA Mauna Loa Observatory CO₂** observations (trained 1990–1999, evaluated on held-out 2000–2001 actuals).*
+*Real-world run 1 — Seasonal time-series: 24-month out-of-sample forecast on real monthly **NOAA Mauna Loa Observatory CO₂** observations (trained 1990–1999, evaluated on held-out 2000–2001 actuals).*
 
 <p align="center">
   <img src="assets/fig2-krama-real-forecast.png" alt="Krama 24-month calibrated 9-decile forecast on real NOAA Mauna Loa CO2 data" width="100%">
+</p>
+
+*Real-world run 2 — Macroeconomic shock regime: 15-quarter out-of-sample forecast on real **US Federal Reserve Quarterly Real GDP** trained through 2005 Q4 and evaluated directly across the 2007–2009 recession (`86.7%` empirical coverage on the `80%` calibrated band, `0` quantile crossings).*
+
+<p align="center">
+  <img src="assets/fig2b-krama-us-gdp-regime.png" alt="Krama multi-year calibrated 9-decile forecast on real US Federal Reserve Quarterly Real GDP across the 2007-2009 recession" width="100%">
 </p>
 
 ---
@@ -62,10 +68,16 @@ Point forecasts hide risk until it breaks operations. **Krama** replaces single-
 
 Acting on spurious correlations wastes capital and capacity. **Sankhya** separates true causal drivers from noise across 16 statistical domains—linear and generalized regression with robust/clustered standard errors, longitudinal & dynamic panel estimation, causal inference and policy evaluation, multivariate time-series, volatility and tail-risk modeling, survival analysis, and Bayesian inference—verified by **`Certify-Stat`**.
 
-*Real-world run below: heteroskedasticity-robust (`HC3`) multivariate inference on real clinical progression data (`n = 442` patients, 10 standardized biomarkers), isolating statistically significant risk drivers from non-significant noise in `5.22 ms`.*
+*Real-world run 1 — Clinical biomarker inference: heteroskedasticity-robust (`HC3`) multivariate regression on real clinical progression data (`n = 442` patients, 10 standardized biomarkers), isolating statistically significant risk drivers from non-significant noise in `5.22 ms`.*
 
 <p align="center">
   <img src="assets/fig3-sankhya-real-inference.png" alt="Sankhya HC3 robust inference forest plot on real clinical progression data (n=442)" width="100%">
+</p>
+
+*Real-world run 2 — Macroeconomic tail-risk inference: quantile regression (`q10`, `q50`, `q90`) across **50 years of real US Federal Reserve quarterly data** (`n = 202` quarters, 1959–2009), revealing how unemployment surges asymmetrically harder in contraction tails (`q90`) than average-case regressions capture.*
+
+<p align="center">
+  <img src="assets/fig3b-sankhya-okun-quantiles.png" alt="Sankhya tail-risk quantile regression on 50 years of real US Federal Reserve macro data" width="100%">
 </p>
 
 ---
@@ -74,10 +86,22 @@ Acting on spurious correlations wastes capital and capacity. **Sankhya** separat
 
 Knowing what might happen is only half the job—real operations must obey hard capacities, time windows, safety bounds, and physics simultaneously. **Parama** turns calibrated forecasts and proven elasticities into globally optimal operational plans verified by **`Certify-Parama`**. Whenever real-world rules contradict each other, **`Heal-IIS`** automatically pinpoints the minimal conflicting constraints instead of returning a silent failure.
 
-*Real-world run below: certified optimal AC power dispatch across 19 load regimes on the standard **IEEE 14-Bus Power System** (`19/19 OPTIMAL_VERIFIED`, `0.000%` max optimality gap, `0.80 ms` median solve), automatically transitioning from baseload to mid-merit and peaking units while accounting for nonlinear AC line losses.*
+*Real-world run 1 — Energy & Power Grids (`GridPulse`): certified optimal AC power dispatch across 19 load regimes on the standard **IEEE 14-Bus Power System** (`19/19 OPTIMAL_VERIFIED`, `0.000%` max optimality gap, `0.80 ms` median solve), transitioning cleanly from baseload to mid-merit and peaking units while accounting for nonlinear AC line losses.*
 
 <p align="center">
   <img src="assets/fig4-parama-real-optimization.png" alt="Parama certified optimal AC power dispatch across real IEEE 14-Bus load regimes" width="100%">
+</p>
+
+*Real-world run 2 — Last-Mile Fleet Routing (`SwiftRoute`): certified 5-vehicle capacitated dispatch across **25 real Manhattan NYC landmark GPS coordinates** from a Midtown hub (`49.1 km` total fleet distance — **`20.6%` shorter** than a greedy nearest-neighbor baseline in `55.2 ms`).*
+
+<p align="center">
+  <img src="assets/fig4b-parama-manhattan-routing.png" alt="Parama certified multi-vehicle fleet routing network across 25 real Manhattan landmarks" width="100%">
+</p>
+
+*Real-world run 3 — Industrial Material Yield (`PackCube`): exact optimal cutting-pattern blueprint fulfilling **1,713 industrial roll orders** across 5 widths from `1,000 mm` master rolls (`496` rolls matching the theoretical integer lower bound, **`0.00%` proven optimality gap**, **`98.41%` material utilization**, solved in `0.76 ms`).*
+
+<p align="center">
+  <img src="assets/fig4c-parama-cutting-stock-layout.png" alt="Parama certified optimal 1D roll cutting layout across 1,713 industrial orders" width="100%">
 </p>
 
 ---
