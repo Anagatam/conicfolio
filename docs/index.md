@@ -35,9 +35,9 @@ Every request to `https://api.conicfolio.com` runs through four deterministic st
 
 - [Real-Data API Visual Gallery (36 Verified Charts)](gallery/index.md) — 6 industry domains × 3 pillars × 2 distinct real-data charts with reproducible BYOD Python API code.
 - [30-Second Quickstart](quickstart.md) — Mint your free API key and execute your first call.
-- [18 Industry Verticals](api/verticals.md) — Complete Parama endpoint schemas and sample payloads across all 18 industries.
+- [Krama · Sankhya · Parama APIs](api/krama.md) — Explore all 44 live cloud endpoints across all three pillars.
+- [All 18 Industry Verticals](api/verticals.md) — Complete Parama endpoint directory across all 18 industries.
 - [Python SDK & CLI](sdk/python.md) — Install `pip install conicfolio` with typed sync/async clients.
-- [1-Line CVXPY & PuLP Drop-In](sdk/cvxpy-pulp.md) — Route existing Python optimization models to `conicfolio` in one line.
 - [Verified Benchmarks](benchmarks.md) — Live-measured cross-pillar and multi-industry benchmarks.
 - [Security & Zero-Retention Architecture](security.md) — Stateless cloud execution, TLS 1.3, and supply-chain verification.
 

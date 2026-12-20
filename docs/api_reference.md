@@ -1,81 +1,43 @@
-# API Reference
+# Python SDK Client Reference
 
-Complete Python API reference for the `conicfolio` public SDK, data connectors, CLI, and `conicfolio.cookbook`.
+Install the lightweight, Apache-2.0 thin-client SDK (`numpy`, `requests`, `pandas`):
+
+```bash
+pip install conicfolio
+```
 
 ---
 
-## Core Estimators (`conicfolio.client`)
+## `ConicfolioClient`
 
-### `conicfolio.RiskParity`
 ```python
-class RiskParity(api_key: Optional[str] = None, covariance_estimator: str = "sample", **params)
-```
-Equal Risk Contribution (ERC) portfolio solver using the Spinu Newton-Raphson convex engine.
+import os
+from conicfolio import ConicfolioClient
 
-### `conicfolio.HierarchicalRiskParity`
-```python
-class HierarchicalRiskParity(linkage: str = "ward", api_key: Optional[str] = None, **params)
+client = ConicfolioClient(
+    api_key=os.environ["CONICFOLIO_API_KEY"],
+    base_url="https://api.conicfolio.com",
+    timeout=30.0,
+)
 ```
-Hierarchical Risk Parity (HRP) using tree clustering and recursive bisection (`"ward"`, `"single"`, `"complete"`).
 
-### `conicfolio.HierarchicalEqualRiskContribution`
-```python
-class HierarchicalEqualRiskContribution(n_clusters: int = 3, api_key: Optional[str] = None, **params)
-```
-Hierarchical Equal Risk Contribution (HERC) balancing risk within and across asset clusters.
+### Core Pillar Methods
 
-### `conicfolio.NestedClusteredOptimization`
-```python
-class NestedClusteredOptimization(n_clusters: int = 3, api_key: Optional[str] = None, **params)
-```
-Nested Clustered Optimization (NCO) decomposing covariance into block-diagonal structures.
-
-### `conicfolio.ConicPortfolio`
-```python
-class ConicPortfolio(objective: str = "min_variance", api_key: Optional[str] = None, **params)
-```
-General conic portfolio estimator supporting `"min_variance"`, `"max_sharpe"`, `"cvar"`, `"mean_variance"`, `"target_return"`, `"target_risk"`, and `"turnover_constrained"`.
-
-### Additional Quantitative Estimators
-- `conicfolio.EntropicValueAtRiskPortfolio(alpha=0.05, ...)` — Exponential-cone EVaR allocation
-- `conicfolio.RelativisticValueAtRiskPortfolio(...)` — Relativistic tail risk allocation
-- `conicfolio.EntropicDrawdownAtRiskPortfolio(...)` — EDaR drawdown protection
-- `conicfolio.WassersteinDRO(epsilon=0.02, ...)` — Wasserstein-1 Distributionally Robust optimization
-- `conicfolio.EntropyPoolingPortfolio(...)` — Posterior scenario reweighting
-- `conicfolio.KellyPortfolio(...)`, `conicfolio.CriticalLineAlgorithm(...)`
-- `conicfolio.MaximumDiversification(...)`, `conicfolio.MaximumDecorrelation(...)`
-- `conicfolio.OnlinePortfolioSelection(...)`, `conicfolio.BenchmarkTracking(...)`
-- `conicfolio.BlackLittermanPortfolio(...)`, `conicfolio.NonConvexPortfolio(...)`
+| Method | Pillar | Description |
+| :--- | :--- | :--- |
+| `client.krama_forecast(series, horizon, mode="auto", ...)` | **Krama** | Returns calibrated 9-decile non-crossing forecasts (`.forecast`, `.quantiles`, `.certify_report`) |
+| `client.sankhya_fit(model, X, y, vcov="HC3", ...)` | **Sankhya** | Unified econometric & statistical estimation with robust/clustered standard errors and `Certify-Stat` |
+| `client.industries.solve(problem_type, **payload)` | **Parama** | Dispatches directly to any of the 18 industry optimization engines with `Certify-Parama` and `Heal-IIS` |
+| `client.portfolio_optimize(expected_returns, covariance_matrix, ...)` | **Parama** | Computation-only quantitative allocation, risk parity, and efficient frontier sweeps |
 
 ---
 
-## Unified REST, Async & Cross-Industry Clients
+## Direct HTTPS Endpoints
 
-### `conicfolio.ConicFolioClient` & `conicfolio.AsyncConicClient`
-Unified synchronous and `asyncio` resource-namespaced clients (`client.portfolio`, `client.industries`, `client.studies`, `client.catalog`, `client.telemetry`).
+Every SDK method wraps a stateless HTTPS endpoint under `https://api.conicfolio.com/v1/`:
 
-### `conicfolio.CrossIndustryClient`
-Solves operational optimization models (`"vrp_alns"`, `"astar_grid"`, `"bin_packing"`, `"scheduling_neh"`, `"linear_mpc"`, `"truss_sizing"`, `"economic_dispatch"`, etc.) and queries `recommend()`.
+- **Krama:** `POST /v1/krama/forecast`, `/v1/krama/backtest`, `/v1/krama/reconcile`, `/v1/krama/monitor`
+- **Sankhya:** `POST /v1/sankhya/fit`, `/v1/sankhya/diagnose`, `/v1/sankhya:describe`, `/v1/sankhya:predict`
+- **Parama:** `POST /v1/grid/acopf:dispatch`, `/v1/routing/last-mile:dispatch`, `/v1/packing/cutting-stock:solve`, `/v1/scheduling/surgical-or:solve`, `/v1/scheduling/workforce:solve`, `/v1/pricing/markdown:optimize`, `/v1/pricing/media-mix:optimize`, `/v1/manufacturing/job-shop:schedule`, `/v1/portfolio:optimize`
 
-### `conicfolio.OptimizationStudyClient`
-Ask/Tell Bayesian & black-box optimizer client supporting `"gp_ei"`, `"gp_ucb"`, `"tpe"`, and `"cmaes"`.
-
----
-
-## Data Connectors & Preparation (`conicfolio.data`)
-
-Third-party market feeds are never redistributed; use the connectors below to load synthetic benchmarks or your own licensed data:
-
-- `conicfolio.load_market_data(n_assets=15, n_sessions=1257, seed=42) -> pd.DataFrame` — Deterministic 5-factor synthetic institutional returns.
-- `conicfolio.prepare_market_inputs(df, is_prices=True, annualize_days=252)` — Converts price/return DataFrames to JSON-ready covariance & return payloads.
-- `conicfolio.load_from_sql(connection, query, ...)` — Pivots SQLite/PostgreSQL/DuckDB/SQLAlchemy results directly into API payloads.
-- `conicfolio.load_from_parquet(path, is_prices=True)` — Loads Parquet tables (requires optional `pyarrow`).
-- `conicfolio.load_from_csv(path, date_col="date", is_prices=True)` — Loads CSV tables.
-- `conicfolio.load_from_yfinance(tickers, start="2023-01-01", ...)` — Fetches user-initiated Yahoo Finance data on demand (requires optional `yfinance`).
-
----
-
-## Local Conic Cookbook & CLI
-
-- **Cookbook (`pip install "conicfolio[cookbook]"`):** Import 29 local recipes from `conicfolio.cookbook` (see [Conic Optimization Cookbook](cookbook.md)).
-- **CLI:** Run `conicfolio info`, `conicfolio doctor`, or `conicfolio cookbook`.
+See all 36 working end-to-end BYOD examples in the **[Real-Data API Visual Gallery](gallery/index.md)**.
