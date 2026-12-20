@@ -7,6 +7,7 @@ repo_url: https://github.com/Anagatam/conicfolio
 
 theme:
   name: material
+  custom_dir: docs/overrides
   logo: assets/conicfolio-wordmark-dark.png
   favicon: assets/conicfolio-github-avatar.png
   palette:
@@ -56,6 +57,10 @@ extra_javascript:
 nav:
   - Overview: index.md
   - Quickstart: quickstart.md
+  - Solutions & Use Cases:
+      - Why conicfolio: solutions/why-conicfolio.md
+      - 18-Industry Outcomes: solutions/industry-outcomes.md
+      - Enterprise & Technical FAQ: solutions/faq.md
   - Real-Data API Gallery:
       - Gallery Overview (36 Charts): gallery/index.md
       - "01 · Finance & Markets": gallery/finance.md
