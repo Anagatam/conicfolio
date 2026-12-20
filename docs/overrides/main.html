@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta property="og:site_name" content="conicfolio Documentation" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{% if page and page.title %}{{ page.title }} — conicfolio{% else %}conicfolio Documentation{% endif %}" />
+  <meta property="og:description" content="{% if page and page.meta and page.meta.description %}{{ page.meta.description }}{% else %}{{ config.site_description }}{% endif %}" />
+  <meta property="og:image" content="https://conicfolio.readthedocs.io/en/latest/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://conicfolio.readthedocs.io/en/latest/assets/og-card.png" />
+{% endblock %}
