@@ -56,10 +56,10 @@ Point forecasts hide risk until it breaks operations. **Krama** replaces single-
   <img src="assets/fig2-krama-real-forecast.png" alt="Krama 24-month calibrated 9-decile forecast on real NOAA Mauna Loa CO2 data" width="100%">
 </p>
 
-*Real-world run 2 — Exogenous macroeconomic forecasting: 16-quarter (4-year) out-of-sample forecast on real **US Federal Reserve Quarterly Real GDP** with real economic drivers (trained through 2003 Q4, evaluated on held-out 2004–2007 actuals — `0.23%` MAPE, `100.0%` coverage on the `80%` calibrated band, `0` quantile crossings in `144 ms`).*
+*Real-world run 2 — Accelerating seasonal volatility (Aviation Demand): 18-month out-of-sample forecast on real monthly **International Airline Passengers** (Box & Jenkins benchmark, trained through Jun 1959, evaluated on Jul 1959–Dec 1960 actuals — capturing sharp summer peaks, holiday shoulders, and winter troughs with `94.4%` empirical coverage on the `80%` band, `4.45%` MAPE, and `0` crossings in `45 ms`).*
 
 <p align="center">
-  <img src="assets/fig2b-krama-us-gdp-regime.png" alt="Krama 4-year exogenous calibrated 9-decile forecast on real US Federal Reserve Quarterly Real GDP" width="100%">
+  <img src="assets/fig2b-krama-aviation-demand.png" alt="Krama 18-month calibrated 9-decile forecast on real international aviation passenger demand" width="100%">
 </p>
 
 ---
