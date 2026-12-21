@@ -23,6 +23,8 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anagatam-conicfolio-d19f7fa5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anagatam-conicfolio-d19f7fa5)
+
 **Predict what comes next with Krama. Prove what is true with Sankhya. Lock the optimal move with Parama.**  
 *Built by **Anagatam Technologies** — 44 stateless cloud APIs where every answer carries an independent mathematical proof.*
 
