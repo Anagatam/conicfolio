@@ -54,57 +54,6 @@ plt.plot(q["q50"], color="#1D4ED8", lw=2.4); plt.ylabel("Temperature (°C)"); pl
 
 ---
 
-## 3. Sankhya · Harmonic Secular-Trend Regression & Climate Anomaly Residuals
-
-Separates secular quadratic drift and multi-harmonic seasonality (`R² = 0.99771`, residual `σ = 0.58 ppm`, `0.66 ms`) to pinpoint statistically significant `±2σ` anomaly excursions.
-
-![3. Sankhya · Harmonic Secular-Trend Regression & Climate Anomaly Residuals](../assets/gallery/eng_sankhya_01_co2_trend_resid.png)
-
-```python
-import os, requests, numpy as np, pandas as pd, matplotlib.pyplot as plt
-
-df = pd.read_csv("your_monthly_climate.csv")
-t = np.arange(len(df)) / 12.0
-X = np.column_stack([t, t**2, np.sin(2*np.pi*t), np.cos(2*np.pi*t), np.sin(4*np.pi*t), np.cos(4*np.pi*t)]).tolist()
-
-resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya/fit",
-    headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-    json={"model": "ols", "X": X, "y": df["value"].tolist(), "vcov": "HC3"},
-    timeout=30,
-).json()
-
-p = np.array(resp["params"])
-resid = df["value"].values - (p[0] + np.array(X) @ p[1:])
-plt.vlines(range(len(resid)), 0, resid, color="#6D28D9", alpha=0.6); plt.show()
-```
-
----
-
-## 4. Sankhya · Multivariate VAR(3) Dynamic Energy–Treasury Impulse Spillover
-
-Live vector autoregression across `n = 751` daily crude-oil and 20Y Treasury returns (`2.17 ms`), quantifying multi-day cumulative cross-market shock propagation.
-
-![4. Sankhya · Multivariate VAR(3) Dynamic Energy–Treasury Impulse Spillover](../assets/gallery/eng_sankhya_02_oil_rates_var.png)
-
-```python
-import os, requests, numpy as np, pandas as pd, matplotlib.pyplot as plt
-
-df = pd.read_csv("your_oil_and_rates.csv")  # columns: oil_ret_pct, rate_ret_pct
-resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya/fit",
-    headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-    json={"model": "var", "X": df[["oil_ret_pct", "rate_ret_pct"]].values.tolist(), "lags": 3, "irf_horizon": 15},
-    timeout=30,
-).json()
-
-irf = np.array(resp["extras"]["irf"])  # shape (16, 2, 2)
-plt.plot(np.cumsum(irf[:, 1, 0]), marker="s", label="Treasury response to +1σ oil shock")
-plt.legend(); plt.show()
-```
-
----
-
 ## 5. Parama · Certified Optimal AC Power Dispatch Across 19 Load Regimes (IEEE 14-Bus)
 
 Certified merit-order AC power dispatch across 19 demand levels (`19/19 OPTIMAL_VERIFIED`, `0.000%` max optimality gap, `0.80 ms` median solve) accounting for nonlinear AC line losses and voltage limits.

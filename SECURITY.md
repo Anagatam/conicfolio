@@ -1,6 +1,6 @@
 # Security & Data Handling Architecture
 
-`conicfolio` is designed around **data minimization**, **stateless cloud execution**, and **independently verifiable computation** across all three pillars — **Krama** (Forecasting), **Sankhya** (Econometrics & Statistics), and **Parama** (Mathematical Optimization across 18 industries).
+`conicfolio` is designed around **data minimization**, **stateless cloud execution**, and **independently verifiable computation** across both pillars — **Krama** (Forecasting & Sequence AI) and **Parama** (Mathematical Optimization across 18 industries).
 
 ---
 

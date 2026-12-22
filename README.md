@@ -23,8 +23,8 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 
-**Predict what comes next with Krama. Prove what is true with Sankhya. Lock the optimal move with Parama.**  
-*Built by **Anagatam Technologies** — 44 stateless cloud APIs where every answer carries an independent mathematical proof.*
+**Predict what comes next with Krama. Lock the optimal move with Parama.**  
+*Built by **Anagatam Technologies** — stateless cloud APIs where every answer carries an independent mathematical proof.*
 
 </div>
 
@@ -36,7 +36,7 @@ Every high-performing biological brain survives through a continuous three-step 
 
 Modern teams shatter that loop across disconnected tools. One pipeline outputs a single-number forecast with no uncertainty band. Another guesses which levers matter from noisy correlations. A third feeds those fragile numbers into spreadsheets or brittle rules—and only discovers the mistake after a stockout, thermal grid excursion, missed delivery window, or overtime cascade.
 
-**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It is built around **three core products**—**Krama** (Forecasting & Sequence Intelligence), **Sankhya** (Econometrics & Causal Proof), and **Parama** (Certified Mathematical Optimization)—powering **18+ industry solutions** (including **`FolioQuant`** for institutional buy-side finance, **`GridPulse`** for energy grids, **`FlowNet`/`SwiftRoute`** for supply chain & fleet, and **`SurgFlow`/`ShiftPulse`** for healthcare) so uncertainty, causal evidence, and operational constraints move together without loss. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
+**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It is built around **two core products**—**Krama** (Forecasting & Sequence Intelligence) and **Parama** (Certified Mathematical Optimization)—powering **18+ industry solutions** (including **`FolioQuant`** for institutional buy-side finance, **`GridPulse`** for energy grids, **`FlowNet`/`SwiftRoute`** for supply chain & fleet, and **`SurgFlow`/`ShiftPulse`** for healthcare) so uncertainty and operational constraints move together without loss. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
 
 <p align="center">
   <img src="assets/fig1-closed-loop-architecture.png" alt="Legacy fragmented pipelines versus the conicfolio unified closed-loop decision architecture" width="100%">
@@ -64,25 +64,7 @@ Point forecasts hide risk until it breaks operations. **Krama** replaces single-
 
 ---
 
-### 2. Sankhya · Econometrics & Statistical Inference (16 Cloud Engines)
-
-Acting on spurious correlations wastes capital and capacity. **Sankhya** separates true causal drivers from noise across 16 statistical domains—linear and generalized regression with robust/clustered standard errors, longitudinal & dynamic panel estimation, causal inference and policy evaluation, multivariate time-series, volatility and tail-risk modeling, survival analysis, and Bayesian inference—verified by **`Certify-Stat`**.
-
-*Real-world run 1 — Clinical biomarker inference: heteroskedasticity-robust (`HC3`) multivariate regression on real clinical progression data (`n = 442` patients, 10 standardized biomarkers), isolating statistically significant risk drivers from non-significant noise in `5.22 ms`.*
-
-<p align="center">
-  <img src="assets/fig3-sankhya-real-inference.png" alt="Sankhya HC3 robust inference forest plot on real clinical progression data (n=442)" width="100%">
-</p>
-
-*Real-world run 2 — Macroeconomic tail-risk inference: quantile regression (`q10`, `q50`, `q90`) across **50 years of real US Federal Reserve quarterly data** (`n = 202` quarters, 1959–2009), revealing how unemployment surges asymmetrically harder in contraction tails (`q90`) than average-case regressions capture.*
-
-<p align="center">
-  <img src="assets/fig3b-sankhya-okun-quantiles.png" alt="Sankhya tail-risk quantile regression on 50 years of real US Federal Reserve macro data" width="100%">
-</p>
-
----
-
-### 3. Parama · Mathematical Optimization Across 18 Industries (18 Cloud Engines)
+### 2. Parama · Mathematical Optimization Across 18 Industries (18 Cloud Engines)
 
 Knowing what might happen is only half the job—real operations must obey hard capacities, time windows, safety bounds, and physics simultaneously. **Parama** turns calibrated forecasts and proven elasticities into globally optimal operational plans verified by **`Certify-Parama`**. Whenever real-world rules contradict each other, **`Heal-IIS`** automatically pinpoints the minimal conflicting constraints instead of returning a silent failure.
 
@@ -108,7 +90,7 @@ Knowing what might happen is only half the job—real operations must obey hard 
 
 ## All 18 Production Industries Covered by Parama
 
-Every vertical below ships as a dedicated cloud endpoint with domain-native constraints, direct `Krama`/`Sankhya` uncertainty handoff, **`Certify-Parama`** optimality proofs, and **`Heal-IIS`** conflict diagnostics:
+Every vertical below ships as a dedicated cloud endpoint with domain-native constraints, direct `Krama` uncertainty handoff, **`Certify-Parama`** optimality proofs, and **`Heal-IIS`** conflict diagnostics:
 
 | # | Industry Vertical | Engine | Real-World Operational Scope |
 | :-: | :--- | :--- | :--- |
@@ -141,10 +123,8 @@ Measured live on a single-node **Apple Silicon ARM64 CPU**—reporting both sub-
 |---|---|---|---:|---|
 | **Parama** · Open-Pit Mine Closure (`RefinOpt`) | Mining | 100 blocks, precedence graph | **0.08 ms** | `0.00%` proven optimality gap |
 | **Parama** · 1D Roll Cutting Stock (`PackCube`) | Packaging & Metals | 1,713 roll demands, 5 widths | **0.49 ms** | `0.00%` proven optimality gap |
-| **Sankhya** · Robust Linear Regression (`OLS`) | Econometrics | `n=2,000, p=12` | **0.73 ms** | `Certify-Stat` standard-error parity `< 1e-10` |
 | **Parama** · IEEE 14-Bus AC Dispatch (`GridPulse`) | Energy Grids | 14-bus network, 19 load levels | **0.80 ms** | `0.000%` certified gap · `19/19 PASS` |
 | **Parama** · Factor Portfolio Allocation (`FolioQuant`) | Finance | `N=1,000`, box + sector | **0.99 ms** | **32.8×** vs. CVXPY baseline (`32.36 ms`) · KKT `4.66e-15` |
-| **Sankhya** · Clinical Progression Study (`OLS-HC3`) | Healthcare | `n=442`, 10 real biomarkers | **5.22 ms** | `Certify-Stat: PASS` · `R² = 0.518` |
 | **Parama** · Exact Cardinality Allocation (`FolioQuant`) | Finance | `N=500, K=25` | **5.68 ms** | **1,711×** vs. open-source reference (`9,712 ms`) · `0.0000%` gap |
 | **Parama** · Supply Chain Network Design (`FlowNet`) | Supply Chain | `12×30` network | **17.91 ms** | `0.00%` proven optimality gap |
 | **Parama** · Last-Mile Fleet Routing (`SwiftRoute`) | Fleet Logistics | 25 stops, 5 vehicles | **32.48 ms** | **40.5% shorter** routes vs. greedy · `Certify-Route` |
@@ -187,20 +167,14 @@ route = client.industries.solve(
 print("Certified route:", route)
 ```
 
-Or call **Krama**, **Sankhya**, and **Parama** directly over HTTPS (`https://api.conicfolio.com`)—or connect AI agents via the native **Model Context Protocol** endpoint at `https://api.conicfolio.com/mcp`:
+Or call **Krama** and **Parama** directly over HTTPS (`https://api.conicfolio.com`)—or connect AI agents via the native **Model Context Protocol** endpoint at `https://api.conicfolio.com/mcp`:
 
 ```bash
-# 1. Krama — 9-decile calibrated forecast
+# Krama — 9-decile calibrated forecast
 curl -sS https://api.conicfolio.com/v1/krama/forecast \
   -H "X-API-Key: $CONICFOLIO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"series":[412,438,465,492,510,498,471,445,421,408,430,459],"horizon":6,"mode":"deep"}'
-
-# 2. Sankhya — Econometric regression with robust standard errors
-curl -sS https://api.conicfolio.com/v1/sankhya/ols \
-  -H "X-API-Key: $CONICFOLIO_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"y":[1.2,2.1,2.9,4.2,5.0],"X":[[1,1],[1,2],[1,3],[1,4],[1,5]],"cov_type":"HC3"}'
 ```
 
 ---
@@ -224,4 +198,4 @@ curl -sS https://api.conicfolio.com/v1/sankhya/ols \
 
 ---
 
-*`conicfolio` is a cloud decision intelligence platform (Krama, Sankhya, and Parama) built and operated by Anagatam Technologies Private Limited. It is strictly a computational software service and does not provide investment, financial, legal, or trading advice.*
+*`conicfolio` is a cloud decision intelligence platform (Krama and Parama) built and operated by Anagatam Technologies Private Limited. It is strictly a computational software service and does not provide investment, financial, legal, or trading advice.*

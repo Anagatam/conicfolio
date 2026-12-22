@@ -17,7 +17,6 @@ import os, requests, pandas as pd, matplotlib.pyplot as plt
 
 df = pd.read_csv("your_clinical_cohort.csv")  # BYOD biomarkers + progression score
 resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya:predict",
     headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
     json={"X_train": X_tr.tolist(), "y_train": y_tr.tolist(), "X_test": X_te.tolist(), "interval": "conformal", "alpha": 0.20},
     timeout=30,
@@ -49,53 +48,6 @@ resp = requests.post(
 q = resp["quantiles"]
 plt.fill_between(range(12), q["q10"], q["q90"], alpha=0.28)
 plt.plot(q["q50"], color="#1D4ED8", lw=2.4); plt.show()
-```
-
----
-
-## 3. Sankhya · Heteroskedasticity-Robust (HC3) Biomarker Forest Plot (n = 442)
-
-Isolates statistically significant clinical biomarkers (`p < 0.001`) from non-significant collinear covariates across `n = 442` patients (`R² = 0.518`, `5.22 ms`, `Certify-Stat: PASS`).
-
-![3. Sankhya · Heteroskedasticity-Robust (HC3) Biomarker Forest Plot (n = 442)](../assets/gallery/hlt_sankhya_01_biomarker_forest.png)
-
-```python
-import os, requests, pandas as pd
-
-df = pd.read_csv("your_biomarkers.csv")
-resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya/fit",
-    headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-    json={"model": "ols", "X": df.drop(columns=["outcome"]).values.tolist(), "y": df["outcome"].tolist(), "vcov": "HC3"},
-    timeout=30,
-).json()
-
-for name, b, p in zip(df.columns[:-1], resp["params"][1:], resp["p_values"][1:]):
-    print(f"{name:18s} beta={b:+.3f}  p={p:.4f}")
-```
-
----
-
-## 4. Sankhya · Robust Logistic Classifier ROC Validation (n = 569 Diagnostic Study)
-
-Fits heteroskedasticity-robust (`HC1`) logistic regression in `3.51 ms`, achieving `AUC = 0.990` on the held-out validation cohort (`100.0%` sensitivity, `91.4%` specificity at the optimal threshold).
-
-![4. Sankhya · Robust Logistic Classifier ROC Validation (n = 569 Diagnostic Study)](../assets/gallery/hlt_sankhya_02_diagnostic_roc.png)
-
-```python
-import os, requests, numpy as np, pandas as pd
-
-df = pd.read_csv("your_diagnostic_features.csv")
-resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya/fit",
-    headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-    json={"model": "logit", "X": X_train.tolist(), "y": y_train.tolist(), "vcov": "HC1"},
-    timeout=30,
-).json()
-
-coef = np.array(resp["params"])
-probs = 1.0 / (1.0 + np.exp(-(coef[0] + X_test @ coef[1:])))
-print("Certify-Stat:", resp["certify_stat"]["status"])
 ```
 
 ---

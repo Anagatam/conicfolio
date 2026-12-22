@@ -2,8 +2,6 @@
 
 Accelerating seasonal demand volatility, multi-year capex cycles, bullwhip quantile elasticity, global trade correlation spillover, geospatial multi-vehicle routing, and distribution network design.
 
-> **End-to-End Uncertainty Handoff:** Feed Krama's calibrated `q10–q90` demand bands and Sankhya's demand elasticities directly into Parama's routing and network-design APIs.
-
 ---
 
 ## 1. Krama · 18-Month Accelerating Seasonal Capacity Forecast (Aviation Demand)
@@ -56,55 +54,6 @@ resp = requests.post(
 q = resp["quantiles"]
 plt.fill_between(range(19), q["q10"], q["q90"], alpha=0.26)
 plt.plot(q["q50"], color="#1D4ED8"); plt.show()
-```
-
----
-
-## 3. Sankhya · Bullwhip Demand-to-Inventory Amplification Quantiles
-
-Quantile regression (`q10`, `q50`, `q90`) across `n = 202` real quarterly observations (`7.2 ms`), proving that upstream inventory orders amplify consumer demand swings by `1.62×` at median and `2.36×` in upper surge tails.
-
-![3. Sankhya · Bullwhip Demand-to-Inventory Amplification Quantiles](../assets/gallery/scm_sankhya_01_freight_quantile.png)
-
-```python
-import os, requests, pandas as pd, matplotlib.pyplot as plt
-
-df = pd.read_csv("your_demand_and_orders.csv")
-X = df[["consumer_growth_pct"]].values.tolist()
-y = df["inventory_order_growth_pct"].tolist()
-
-for tau, col in [(0.10, "#0F766E"), (0.50, "#1B1464"), (0.90, "#6D28D9")]:
-    resp = requests.post(
-        "https://api.conicfolio.com/v1/sankhya/fit",
-        headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-        json={"model": "quantile", "tau": tau, "X": X, "y": y},
-        timeout=30,
-    ).json()
-    b0, b1 = resp["params"]
-    print(f"q{int(tau*100)} bullwhip slope = {b1:.2f}x")
-```
-
----
-
-## 4. Sankhya · Global Trade, Energy & Currency Spillover Correlation Matrix
-
-Verified positive semi-definite cross-corridor correlation matrix (`n = 751` trading days through Dec 16, 2026, minimum eigenvalue `0.035`), revealing currency-hedging and regional trade co-movement.
-
-![4. Sankhya · Global Trade, Energy & Currency Spillover Correlation Matrix](../assets/gallery/scm_sankhya_02_cross_region_corr.png)
-
-```python
-import os, requests, numpy as np, pandas as pd, matplotlib.pyplot as plt
-
-df = pd.read_csv("your_trade_corridor_returns.csv")
-resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya:describe",
-    headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-    json={"X": df.values.tolist(), "columns": list(df.columns), "include_correlation": True},
-    timeout=30,
-).json()
-
-plt.imshow(resp["correlation_matrix"], cmap="RdBu_r", vmin=-1, vmax=1)
-plt.colorbar(); plt.show()
 ```
 
 ---

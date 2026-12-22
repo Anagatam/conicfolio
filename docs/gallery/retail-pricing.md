@@ -2,8 +2,6 @@
 
 Calibrated CPI inflation and household demand forecasts, product attribute attribution, income-to-spending quantile elasticities, constrained SKU markdown ladders, and diminishing-return marketing budget allocation.
 
-> **Closed-Loop Revenue Intelligence:** Measure true price and channel elasticities with Sankhya, project seasonal demand bands with Krama, and lock optimal price ladders and ad budgets with Parama.
-
 ---
 
 ## 1. Krama · 16-Quarter Consumer Price Index (CPI) Calibrated Inflation Forecast
@@ -53,49 +51,6 @@ resp = requests.post(
     timeout=30,
 ).json()
 print("Median 16Q forecast:", resp["quantiles"]["q50"][-1])
-```
-
----
-
-## 3. Sankhya · Consumer Product Formulation Attribution (n = 178 Real Beverage Study)
-
-Heteroskedasticity-robust (`HC3`) attribute regression (`R² = 0.567`, `0.57 ms`), cleanly separating statistically significant product formulation drivers (`p < 0.01`) from non-significant noise.
-
-![3. Sankhya · Consumer Product Formulation Attribution (n = 178 Real Beverage Study)](../assets/gallery/ret_sankhya_01_wine_quality_drivers.png)
-
-```python
-import os, requests, pandas as pd
-
-df = pd.read_csv("your_product_attributes.csv")
-resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya/fit",
-    headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-    json={"model": "ols", "X": df.drop(columns=["score"]).values.tolist(), "y": df["score"].tolist(), "vcov": "HC3"},
-    timeout=30,
-).json()
-print("R2:", resp["fit_metrics"]["r2"], "Certify-Stat:", resp["certify_stat"]["status"])
-```
-
----
-
-## 4. Sankhya · Household Income-to-Spending Elasticity Quantiles (n = 202 Quarters)
-
-Estimates marginal propensity to consume across spending deciles (`q10`, `q50`, `q90`) in `7.8 ms` (`median MPC = 0.32`), revealing heterogeneous shopper sensitivity across economic regimes.
-
-![4. Sankhya · Household Income-to-Spending Elasticity Quantiles (n = 202 Quarters)](../assets/gallery/ret_sankhya_02_price_quantile.png)
-
-```python
-import os, requests, pandas as pd
-
-df = pd.read_csv("your_income_spending.csv")
-for tau in [0.10, 0.50, 0.90]:
-    resp = requests.post(
-        "https://api.conicfolio.com/v1/sankhya/fit",
-        headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-        json={"model": "quantile", "tau": tau, "X": df[["income_growth"]].values.tolist(), "y": df["spend_growth"].tolist()},
-        timeout=30,
-    ).json()
-    print(f"tau={tau:.2f} -> MPC={resp['params'][1]:.2f}")
 ```
 
 ---

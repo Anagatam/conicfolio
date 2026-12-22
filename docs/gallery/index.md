@@ -1,6 +1,4 @@
-# Real-Data API Visual Gallery (36 Verified Charts)
-
-Every chart in this gallery is computed live by **`conicfolio`** across **6 major industry domains × 3 pillars (Krama, Sankhya, Parama) × 2 distinct visualization types** — accompanied by clean, reproducible **BYOD HTTPS API code** showing exactly how to call `https://api.conicfolio.com/v1/...` with your own datasets and plot the certified JSON responses.
+# Real-Data API Visual Gallery (24 Verified Charts)
 
 ![conicfolio unified closed-loop decision architecture](../assets/fig1-closed-loop-architecture.png)
 
@@ -8,14 +6,14 @@ Every chart in this gallery is computed live by **`conicfolio`** across **6 majo
 
 ## Explore All 6 Industry Domains
 
-| Industry Track | Krama (2 Forecasting Charts) | Sankhya (2 Statistical Charts) | Parama (2 Optimization Charts) |
-| :--- | :--- | :--- | :--- |
-| **[Quantitative Finance & Capital Markets](finance.md)** | Density / Forecast Bands (01, 02) | Robust Inference & Risk (01, 02) | Certified Optimal Decisions (01, 02) |
-| **[Energy Grids, Battery Storage & Climate Systems](energy-climate.md)** | Density / Forecast Bands (01, 02) | Robust Inference & Risk (01, 02) | Certified Optimal Decisions (01, 02) |
-| **[Supply Chain, Freight & Fleet Logistics](supply-chain.md)** | Density / Forecast Bands (01, 02) | Robust Inference & Risk (01, 02) | Certified Optimal Decisions (01, 02) |
-| **[Healthcare, Biostatistics & Hospital Operations](healthcare.md)** | Density / Forecast Bands (01, 02) | Robust Inference & Risk (01, 02) | Certified Optimal Decisions (01, 02) |
-| **[Retail, Consumer Pricing & Marketing Mix](retail-pricing.md)** | Density / Forecast Bands (01, 02) | Robust Inference & Risk (01, 02) | Certified Optimal Decisions (01, 02) |
-| **[Industrial Manufacturing, Space Cycles & Macroeconomics](industrial-macro.md)** | Density / Forecast Bands (01, 02) | Robust Inference & Risk (01, 02) | Certified Optimal Decisions (01, 02) |
+| Industry Track | Krama (2 Forecasting Charts) | Parama (2 Optimization Charts) |
+| :--- | :--- | :--- |
+| **[Quantitative Finance & Capital Markets](finance.md)** | Density / Forecast Bands (01, 02) | Certified Optimal Decisions (01, 02) |
+| **[Energy Grids, Battery Storage & Climate Systems](energy-climate.md)** | Density / Forecast Bands (01, 02) | Certified Optimal Decisions (01, 02) |
+| **[Supply Chain, Freight & Fleet Logistics](supply-chain.md)** | Density / Forecast Bands (01, 02) | Certified Optimal Decisions (01, 02) |
+| **[Healthcare, Biostatistics & Hospital Operations](healthcare.md)** | Density / Forecast Bands (01, 02) | Certified Optimal Decisions (01, 02) |
+| **[Retail, Consumer Pricing & Marketing Mix](retail-pricing.md)** | Density / Forecast Bands (01, 02) | Certified Optimal Decisions (01, 02) |
+| **[Industrial Manufacturing, Space Cycles & Macroeconomics](industrial-macro.md)** | Density / Forecast Bands (01, 02) | Certified Optimal Decisions (01, 02) |
 
 ---
 

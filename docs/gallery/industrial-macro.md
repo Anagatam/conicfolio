@@ -1,6 +1,6 @@
 # Industrial Manufacturing, Space Cycles & Macroeconomics — Live API Visual Gallery
 
-Multi-decade solar radiation cycles, 4-year exogenous macroeconomic forecasts, 50-year Okun's Law & Phillips Curve structural econometrics, exact 1D roll cutting-stock blueprints, and shop-floor job scheduling.
+Multi-decade solar radiation cycles, 4-year exogenous macroeconomic forecasts, exact 1D roll cutting-stock blueprints, and shop-floor job scheduling.
 
 > **Industrial Precision & Macroeconomic Rigor:** From sub-millisecond factory cutting patterns (`0.00%` proven optimality gap) to 50-year structural policy inference and multi-machine shop-floor scheduling.
 
@@ -53,51 +53,6 @@ resp = requests.post(
     timeout=30,
 ).json()
 print("Certify-Forecast:", resp["certify_report"]["status"])
-```
-
----
-
-## 3. Sankhya · 50-Year US Okun's Law Tail-Risk Quantile Regression (n = 202 Quarters)
-
-Joint `q10 / q50 / q90` estimation across 50 years of Federal Reserve quarterly data (`11.4 ms`, all slopes `p < 1e-6`), exposing asymmetric unemployment surges in contraction tails.
-
-![3. Sankhya · 50-Year US Okun's Law Tail-Risk Quantile Regression (n = 202 Quarters)](../assets/gallery/ind_sankhya_01_okun_quantiles.png)
-
-```python
-import os, requests, pandas as pd
-
-df = pd.read_csv("your_macro_okun.csv")
-for tau in [0.10, 0.50, 0.90]:
-    resp = requests.post(
-        "https://api.conicfolio.com/v1/sankhya/fit",
-        headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-        json={"model": "quantile", "tau": tau, "X": df[["gdp_growth"]].values.tolist(), "y": df["d_unemp"].tolist()},
-        timeout=30,
-    ).json()
-    print(f"q{int(tau*100)} slope={resp['params'][1]:.4f} p={resp['p_values'][1]:.2e}")
-```
-
----
-
-## 4. Sankhya · Structural Flattening of the US Phillips Curve Across Monetary Regimes
-
-Two-regime `HC3` nonlinear regression (`n = 203` quarters, `0.90 ms`), contrasting the steep 1959–1983 inflation regime against the anchored 1984–2009 regime.
-
-![4. Sankhya · Structural Flattening of the US Phillips Curve Across Monetary Regimes](../assets/gallery/ind_sankhya_02_phillips_curve.png)
-
-```python
-import os, requests, numpy as np, pandas as pd
-
-df = pd.read_csv("your_unemp_inflation.csv")
-u = df["unemp"].values
-X = np.column_stack([u, 1.0 / u]).tolist()
-resp = requests.post(
-    "https://api.conicfolio.com/v1/sankhya/fit",
-    headers={"X-API-Key": os.environ["CONICFOLIO_API_KEY"]},
-    json={"model": "ols", "X": X, "y": df["infl"].tolist(), "vcov": "HC3"},
-    timeout=30,
-).json()
-print("Phillips curve params:", resp["params"], "SE:", resp["se"])
 ```
 
 ---

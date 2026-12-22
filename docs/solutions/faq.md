@@ -1,5 +1,5 @@
 ---
-description: "Straight, verified answers to the most common engineering, security, compliance, and pricing questions about conicfolio's Krama, Sankhya, and Parama cloud APIs."
+description: "Straight, verified answers to the most common engineering, security, compliance, and pricing questions about conicfolio's Krama and Parama cloud APIs."
 ---
 
 # Enterprise & Technical FAQ
@@ -11,21 +11,17 @@ Straight, verifiable answers for engineering leaders, quants, operations teams, 
 ## General & Capabilities
 
 ### What does `conicfolio` actually do?
-`conicfolio` is a stateless HTTPS Cloud API built by **Anagatam Technologies** around **three core products** behind one API key and lightweight Python SDK (`pip install conicfolio`):
-- **Krama (Product · 10 engines):** Calibrated 9-decile time-series & exogenous tabular forecasting, hierarchical reconciliation, and drift monitoring.
-- **Sankhya (Product · 16 domains):** Robust econometrics & statistical inference (`HC0`–`HC3`, clustered/HAC SEs, quantile regression, volatility clustering, `VAR`, causal inference, survival analysis).
-- **Parama (Product · 18 industries):** Deterministic mathematical optimization across conic LP/QP/SOCP/SDP, exact MIQP/MISOCP, SDDP, routing, and scheduling.
-
-Together, these three core products power **18+ vertical Industry Solutions**—including **`FolioQuant`** (Institutional Buy-Side Finance for AMCs, ETFs, Hedge Funds, PE, VC, and Family Offices), **`GridPulse`** (Energy), **`FlowNet`/`SwiftRoute`** (Supply Chain & Fleet), **`SurgFlow`/`ShiftPulse`** (Healthcare), and **`PriceCurve`/`MediaCone`** (Retail & Pricing).
+`conicfolio` is a stateless HTTPS Cloud API built by **Anagatam Technologies** that unifies two mathematical pillars behind one API key and lightweight Python SDK (`pip install conicfolio`):
+- **Krama (10 engines):** Calibrated 9-decile time-series & exogenous tabular forecasting, hierarchical reconciliation, and drift monitoring.
+- **Parama (18 industries):** Deterministic mathematical optimization across finance, energy grids, supply chain, fleet & EV routing, cold-chain, cutting stock, mining/blending, workforce rostering, manufacturing, surgical OR, transit, cloud placement, pricing, marketing mix, aviation, SatCom, and 5G slicing.
 
 ### How does `conicfolio` verify every result?
 Every response passes an independent verification gate and returns sealed with a deterministic **`SHA-256` receipt**:
 - **`Certify-Forecast`** checks quantile monotonicity (`0` crossings), finiteness, and calibration metadata.
-- **`Certify-Stat`** verifies numerical convergence, standard-error finiteness, and statistical diagnostics.
 - **`Certify-Parama`** checks primal constraint satisfaction and certified optimality gaps (`0.00%` proven gap on exact discrete benchmarks). Whenever an operational model has contradictory constraints, **`Heal-IIS`** automatically pinpoints the minimal conflicting constraint group instead of returning a silent `"INFEASIBLE"` error.
 
 ### Can AI agents call `conicfolio` directly?
-Yes. `conicfolio` exposes a native **Model Context Protocol (`/mcp`)** endpoint at `https://api.conicfolio.com/mcp` so autonomous AI agents can delegate forecasting, statistical hypothesis testing, and constrained optimization to deterministic, proof-checked engines rather than hallucinating arithmetic.
+Yes. `conicfolio` exposes a native **Model Context Protocol (`/mcp`)** endpoint at `https://api.conicfolio.com/mcp` so autonomous AI agents can delegate forecasting and constrained optimization to deterministic, proof-checked engines rather than hallucinating arithmetic.
 
 ---
 
@@ -45,7 +41,7 @@ No. The public Apache-2.0 repository (`Anagatam/conicfolio`) contains strictly t
 ## Getting Started & Pricing
 
 ### Can I test `conicfolio` for free before upgrading?
-Yes. You can test Krama, Sankhya, and Parama immediately using the interactive browser sandbox at **[conicfolio.com](https://conicfolio.com)** or mint a free sandbox API key (no credit card required). Verified `.edu` and global university researchers also receive a dedicated **Free Academic Tier**.
+Yes. You can test Krama and Parama immediately using the interactive browser sandbox at **[conicfolio.com](https://conicfolio.com)** or mint a free sandbox API key (no credit card required). Verified `.edu` and global university researchers also receive a dedicated **Free Academic Tier**.
 
 ### How do I contact the team for enterprise SLAs or technical support?
 - **General & Enterprise Inquiries:** [contact@conicfolio.com](mailto:contact@conicfolio.com)

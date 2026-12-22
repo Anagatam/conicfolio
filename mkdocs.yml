@@ -1,5 +1,5 @@
 site_name: Documentation
-site_description: Official developer documentation for conicfolio — certified decision intelligence across Krama (forecasting), Sankhya (econometrics), and Parama (18-industry optimization).
+site_description: Official developer documentation for conicfolio — certified decision intelligence across Krama (forecasting & sequence AI) and Parama (18-industry optimization).
 site_author: Anagatam Technologies
 site_url: https://conicfolio.readthedocs.io
 repo_name: Anagatam/conicfolio
@@ -59,7 +59,6 @@ nav:
   - Quickstart: quickstart.md
   - Core Products (API):
       - Krama (Forecasting): api/krama.md
-      - Sankhya (Econometrics): api/sankhya.md
       - Parama (Optimization): api/parama.md
       - All 18 Industry Verticals: api/verticals.md
       - Python SDK Reference: api_reference.md

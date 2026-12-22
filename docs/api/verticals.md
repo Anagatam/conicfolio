@@ -1,6 +1,6 @@
 # All 18 Production Industry Verticals
 
-Send structured domain JSON directly to any of `conicfolio`'s **18 specialized Parama industry endpoints** over HTTPS (`https://api.conicfolio.com`)—with direct uncertainty handoff from **Krama** (Forecasting) and **Sankhya** (Econometrics), independent **`Certify-Parama`** optimality verification, and automatic **`Heal-IIS`** conflict diagnostics.
+Send structured domain JSON directly to any of `conicfolio`'s **18 specialized Parama industry endpoints** over HTTPS (`https://api.conicfolio.com`)—with direct uncertainty handoff from **Krama** (Forecasting & Sequence AI), independent **`Certify-Parama`** optimality verification, and automatic **`Heal-IIS`** conflict diagnostics.
 
 > **BYOD & Zero-Retention Policy:** Bring your own numerical arrays per request over TLS 1.3. Request payloads execute strictly in isolated volatile memory and clear immediately upon response. `conicfolio` does not redistribute licensed market data and does not provide investment, financial, legal, medical, or trading advice.
 
