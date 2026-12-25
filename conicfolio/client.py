@@ -339,6 +339,11 @@ _RECOGNIZED_STATUSES = frozenset(
         "VALUATION_CERTIFIED",
         "FIREWALL_CERTIFIED",
         "PIPELINE_CERTIFIED",
+        "CATALOG_READY",
+        "BACKTEST_VERIFIED",
+        "AUDIT_VERIFIED",
+        "CAPACITY_VERIFIED",
+        "STRESS_VERIFIED",
         "MANDATE_INFEASIBLE",
         "REPAIR_UNVERIFIED",
         "READY",
@@ -1340,6 +1345,48 @@ class _FactorsResource:
         return self._post("/v1/factors:pipeline", params, idempotency_key=idempotency_key)
 
 
+class _BacktestResource:
+    """Stripe-style namespace for ``client.backtest`` safe-Rust event-driven backtesting, 5-stage Algorithm Framework, CPCV, capacity & stress replay."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def _post(self, path: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        clean_payload = {k: _to_json_param(v) for k, v in payload.items() if v is not None}
+        raw = self._client._request(
+            "POST",
+            f"{self._client.root}{path}",
+            json_payload=clean_payload,
+            idempotency_key=idempotency_key,
+        ).json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def presets(self) -> Dict[str, Any]:
+        """Inspect institutional brokerage presets (Prime US, IBKR, India NSE, AMC Cash), Algorithm Framework modules, and stress regimes."""
+        raw = self._client._request("GET", f"{self._client.root}/v1/backtest/presets").json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def run(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run safe-Rust event-driven OHLCV backtest with corporate actions, T+N settlement, POV partial fills, gap-through stops, FIFO tax lots, MFE/MAE & block bootstrap."""
+        return self._post("/v1/backtest:run", params, idempotency_key=idempotency_key)
+
+    def framework(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run 5-stage modular Algorithm Framework (Universe -> Alpha/Factor Library -> KKT Convex Construction -> Risk -> Safe-Rust Execution) with Merkle proof."""
+        return self._post("/v1/backtest:framework", params, idempotency_key=idempotency_key)
+
+    def cpcv(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run Combinatorial Purged Cross-Validation (CPCV) to compute Probability of Backtest Overfitting (PBO) and Deflated Sharpe Ratio (DSR)."""
+        return self._post("/v1/backtest:cpcv", params, idempotency_key=idempotency_key)
+
+    def capacity(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Sweep AUM ($1M-$1B+) under Almgren-Chriss 3/2 nonlinear market impact and POV partial fills to solve half-Sharpe strategy capacity."""
+        return self._post("/v1/backtest:capacity", params, idempotency_key=idempotency_key)
+
+    def stress(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Replay strategy across Liquidity Freeze, Vol/Gap Shock, Borrow Squeeze, and Execution Latency institutional stress regimes."""
+        return self._post("/v1/backtest:stress", params, idempotency_key=idempotency_key)
+
+
 class ConicFolioClient(BaseAPIClient):
     """
     Unified Stripe-style SDK Client for the ConicFolio Optimization Platform:
@@ -1373,6 +1420,7 @@ class ConicFolioClient(BaseAPIClient):
         self.portfolio = _PortfolioResource(self)
         self.valuation = _ValuationResource(self)
         self.factors = _FactorsResource(self)
+        self.backtest = _BacktestResource(self)
         self.agents = _AgentsResource(self)
         self.industries = _IndustriesResource(self)
         self.cookbook = _CookbookResource(self)

@@ -206,6 +206,20 @@ Generate **3,480 addressable global equity factor items** across **12 institutio
 
 See [`examples/global_factor_library_cookbook.py`](examples/global_factor_library_cookbook.py) for the complete runnable script.
 
+### Institutional Event-Driven Backtest OS, 5-Stage KKT Framework & CPCV Overfitting Proof (`client.backtest`)
+
+A compiled safe-Rust (`#![deny(unsafe_code)]`) event-driven backtest & research verification suite built for Hedge Funds, AMCs, Prop Desks, and Family Offices — combining modular 5-stage Algorithm Framework workflows with institutional math guarantees:
+
+- **`client.backtest.run(...)`**: Strict zero-look-ahead OHLCV simulator with corporate actions (splits, dividends with WHT, delistings), T+N cash settlement, cash vs. Reg-T/Portfolio margin auto-deleveraging, ADV/POV partial fills with residual carryover, gap-through stops, 5-component friction (half-spread, Almgren–Chriss 3/2 nonlinear impact, broker commission + min ticket, exchange/STT tax, daily short borrow & margin interest), FIFO STCG/LTCG tax lots, MFE/MAE round-trip trade builder, and 2,000-path Politis–Romano stationary block-bootstrap 95% CIs.
+- **`client.backtest.framework(...)`**: Modular 5-stage `Universe → Alpha/Factor Library → KKT Convex Portfolio Construction → Vol-Targeting & Drawdown Risk → Safe-Rust Execution` sealed with a chained Merkle SHA-256 proof.
+- **`client.backtest.cpcv(...)`, `.capacity(...)` & `.stress(...)`**: Purged & embargoed Combinatorial Cross-Validation (CPCV) computing Probability of Backtest Overfitting (PBO) and Deflated Sharpe Ratio (DSR), exact AUM capacity decay sweeps ($1M → $1B+), and 5-regime institutional stress survival scorecards.
+
+<p align="center">
+  <img src="assets/folioquant_backtest_engine.png" alt="FolioQuant Institutional Backtest OS: 5-Stage KKT Framework, CPCV Overfitting Proof, and Strategy Capacity Decay" width="100%">
+</p>
+
+See [`examples/institutional_backtest_cookbook.py`](examples/institutional_backtest_cookbook.py) for the complete runnable script.
+
 ---
 
 ## Quickstart

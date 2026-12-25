@@ -42,6 +42,8 @@ client = ConicfolioClient(
 | `client.factors.catalog(...)` / `.scores(...)` | **Parama (Factor Library)** | 12-group, 72-base-factor, 3,480 addressable global equity items + safe AST DSL across all 8 representations (rankings, deciles, Barra exposures, joint country+sector neutral, Rank-Gauss) & Symmetric Löwdin orthogonalization |
 | `client.factors.risk_model(...)` / `.alpha(...)` / `.screen(...)` | **Parama (Factor Library)** | Barra-style WLS + EWMA + Newey–West HAC + Eigenfactor-Adjusted + Hybrid Residual PCA risk models, multi-horizon IC decay, and Benjamini–Hochberg FDR + Deflated Sharpe Ratio (DSR) screening |
 | `client.factors.monitor(...)` / `.index(...)` / `.pipeline(...)` | **Parama (Factor Library)** | Live Factor Crowding Index (0–100) & regime radar, KKT-certified Smart-Beta indices, and closed-loop Merkle-certified Factor-to-Portfolio optimization |
+| `client.backtest.presets()` / `.run(...)` / `.framework(...)` | **Parama (Backtest OS)** | Safe-Rust event-driven OHLCV backtest (corporate actions, T+N settlement, POV partial fills, gap stops, FIFO tax lots, MFE/MAE, block bootstrap) and 5-stage KKT Algorithm Framework |
+| `client.backtest.cpcv(...)` / `.capacity(...)` / `.stress(...)` | **Parama (Backtest OS)** | Purged & embargoed CPCV overfitting firewall (PBO & DSR), exact Almgren–Chriss AUM capacity sweep ($1M–$1B+), and 5-regime institutional stress replay |
 
 ---
 
@@ -53,7 +55,8 @@ Every SDK method wraps a stateless HTTPS endpoint under `https://api.conicfolio.
 - **Parama (FolioQuant v7 Core & Diagnostics):** `POST /v1/portfolio:solveFast` (JSON & CFPB v2 binary), `DELETE /v1/portfolio:workspace/{workspace_id}`, `POST /v1/portfolio:diagnostics`, `GET /v1/portfolio/observability`, `POST /v1/portfolio:optimize`, `/v1/portfolio:xray`, `/v1/portfolio:risk_parity:optimize`
 - **Parama (Corporate & Asset Valuation Suite — 13 Models):** `POST /v1/valuation:cost_of_capital`, `/v1/valuation:intrinsic`, `/v1/valuation:real_options`, `/v1/valuation:relative`, `/v1/valuation:monte_carlo`, `/v1/valuation:reverse_dcf`
 - **Parama (Global Quant Factor Library — 12 Groups, 3,480 Items + Safe AST DSL):** `GET /v1/factors/catalog`, `POST /v1/factors:scores`, `/v1/factors:risk_model`, `/v1/factors:alpha`, `/v1/factors:screen`, `/v1/factors:monitor`, `/v1/factors:index`, `/v1/factors:pipeline`
-- **Parama & Krama (Universal AI-Agent Firewall & Tool Registry):** `GET /v1/agents/tools`, `POST /v1/portfolio:verify_and_repair`, `POST /v1/portfolio:valuation_to_portfolio`, `POST /mcp` (20 MCP tools)
+- **Parama & Krama (Universal AI-Agent Firewall & Tool Registry):** `GET /v1/agents/tools`, `POST /v1/portfolio:verify_and_repair`, `POST /v1/portfolio:valuation_to_portfolio`, `POST /mcp` (22 MCP tools)
+- **Parama (Institutional Event-Driven Backtest OS & CPCV):** `GET /v1/backtest/presets`, `POST /v1/backtest:run`, `/v1/backtest:framework`, `/v1/backtest:cpcv`, `/v1/backtest:capacity`, `/v1/backtest:stress`
 - **Parama (Institutional Buy-Side & Wealth OS):** `POST /v1/portfolio:hedge_pod_os`, `/v1/portfolio:pe_credit_waterfall`, `/v1/portfolio:vc_preference_os`, `/v1/portfolio:amc_redemption_os`, `/v1/portfolio:wealth_entity_os`
 - **Parama (18 Industry Verticals):** `POST /v1/grid/acopf:dispatch`, `/v1/routing/last-mile:dispatch`, `/v1/packing/cutting-stock:solve`, `/v1/scheduling/surgical-or:solve`, `/v1/scheduling/workforce:solve`, `/v1/pricing/markdown:optimize`, `/v1/pricing/media-mix:optimize`, `/v1/manufacturing/job-shop:schedule`
 

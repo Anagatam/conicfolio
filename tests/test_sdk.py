@@ -338,3 +338,36 @@ def test_public_sdk_factor_library_resource(mock_req):
         ("POST", "https://api.conicfolio.com/v1/factors:index"),
         ("POST", "https://api.conicfolio.com/v1/factors:pipeline"),
     ]
+
+
+@patch("requests.request")
+def test_public_sdk_backtest_resource(mock_req):
+    """Verify all client.backtest.* methods route to the exact FolioQuant Backtest REST endpoints."""
+    seen = []
+
+    def _side_effect(method, url, json=None, headers=None, timeout=15.0):
+        seen.append((method, url))
+        resp = MagicMock()
+        resp.status_code = 200
+        resp.headers = {"content-type": "application/json"}
+        resp.json.return_value = {"status": "BACKTEST_VERIFIED"}
+        return resp
+
+    mock_req.side_effect = _side_effect
+    client = sdk.ConicFolioClient(api_key="cf_test_key", base_url="https://api.conicfolio.com")
+
+    assert client.backtest.presets()["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.run(close=[[100.0], [101.0], [102.0]], target_weights=[[1.0], [1.0], [1.0]])["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.framework(close=[[100.0, 50.0]] * 30)["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.cpcv(strategy_returns=[[0.01, -0.01]] * 30)["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.capacity(close=[[100.0]] * 5, target_weights=[[1.0]] * 5, volume=[[1e6]] * 5)["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.stress(close=[[100.0]] * 5, target_weights=[[1.0]] * 5)["status"] == "BACKTEST_VERIFIED"
+
+    assert seen == [
+        ("GET", "https://api.conicfolio.com/v1/backtest/presets"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:run"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:framework"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:cpcv"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:capacity"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:stress"),
+    ]
