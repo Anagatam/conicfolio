@@ -68,7 +68,7 @@ nav:
       - Why conicfolio: solutions/why-conicfolio.md
       - Enterprise & Technical FAQ: solutions/faq.md
   - Real-Data API Gallery:
-      - Gallery Overview (36 Charts): gallery/index.md
+      - Gallery Overview (24 Charts): gallery/index.md
       - "01 · Finance & Markets": gallery/finance.md
       - "02 · Energy & Climate": gallery/energy-climate.md
       - "03 · Supply Chain & Fleet": gallery/supply-chain.md

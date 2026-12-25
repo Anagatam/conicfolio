@@ -21,4 +21,4 @@ Measured live on a single-node **Apple Silicon ARM64 CPU**—reporting both sub-
 
 ## Visual Verification Gallery
 
-Inspect live-computed charts and reproducible BYOD Python API snippets for every benchmark above in the **[Real-Data API Visual Gallery (36 Charts)](gallery/index.md)**.
+Inspect live-computed charts and reproducible BYOD Python API snippets for every benchmark above in the **[Real-Data API Visual Gallery (24 Charts)](gallery/index.md)**.

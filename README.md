@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h3 align="center">Certified Decision Intelligence Cloud API — Forecasting, Econometrics &amp; Optimization Across 18 Industries</h3>
+<h3 align="center">Certified Decision Intelligence Cloud API — Forecasting &amp; Optimization Across 18 Industries</h3>
 
 <div align="center">
 
@@ -32,9 +32,9 @@
 
 ## What is `conicfolio`?
 
-Every high-performing biological brain survives through a continuous three-step loop known in neuroscience as **predictive coding**: anticipate what is about to happen, verify which signals truly drive the outcome, and commit to the best feasible move within physical limits.
+Every high-performing biological brain survives through a continuous closed loop known in neuroscience as **predictive coding**: anticipate what is about to happen under uncertainty, and commit to the best feasible move within physical limits.
 
-Modern teams shatter that loop across disconnected tools. One pipeline outputs a single-number forecast with no uncertainty band. Another guesses which levers matter from noisy correlations. A third feeds those fragile numbers into spreadsheets or brittle rules—and only discovers the mistake after a stockout, thermal grid excursion, missed delivery window, or overtime cascade.
+Modern teams shatter that loop across disconnected tools. One pipeline outputs a single-number forecast with no uncertainty band. Another feeds those fragile point averages into spreadsheets or brittle rules—and only discovers the mistake after a stockout, thermal grid excursion, missed delivery window, or overtime cascade.
 
 **`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It is built around **two core products**—**Krama** (Forecasting & Sequence Intelligence) and **Parama** (Certified Mathematical Optimization)—powering **18+ industry solutions** (including **`FolioQuant`** for institutional buy-side finance, **`GridPulse`** for energy grids, **`FlowNet`/`SwiftRoute`** for supply chain & fleet, and **`SurgFlow`/`ShiftPulse`** for healthcare) so uncertainty and operational constraints move together without loss. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
 
@@ -44,7 +44,7 @@ Modern teams shatter that loop across disconnected tools. One pipeline outputs a
 
 ---
 
-## The Three Core Products — Demonstrated on Real-World Data
+## The Two Core Products — Demonstrated on Real-World Data
 
 ### 1. Krama · Calibrated Forecasting (10 Cloud Engines)
 
@@ -66,7 +66,7 @@ Point forecasts hide risk until it breaks operations. **Krama** replaces single-
 
 ### 2. Parama · Mathematical Optimization Across 18 Industries (18 Cloud Engines)
 
-Knowing what might happen is only half the job—real operations must obey hard capacities, time windows, safety bounds, and physics simultaneously. **Parama** turns calibrated forecasts and proven elasticities into globally optimal operational plans verified by **`Certify-Parama`**. Whenever real-world rules contradict each other, **`Heal-IIS`** automatically pinpoints the minimal conflicting constraints instead of returning a silent failure.
+Knowing what might happen is only half the job—real operations must obey hard capacities, time windows, safety bounds, and physics simultaneously. **Parama** turns calibrated forecasts into globally optimal operational plans verified by **`Certify-Parama`**. Whenever real-world rules contradict each other, **`Heal-IIS`** automatically pinpoints the minimal conflicting constraints instead of returning a silent failure.
 
 *Real-world run 1 — Energy & Power Grids (`GridPulse`): certified optimal AC power dispatch across 19 load regimes on the standard **IEEE 14-Bus Power System** (`19/19 OPTIMAL_VERIFIED`, `0.000%` max optimality gap, `0.80 ms` median solve), transitioning cleanly from baseload to mid-merit and peaking units while accounting for nonlinear AC line losses.*
 

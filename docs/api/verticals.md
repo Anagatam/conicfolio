@@ -33,4 +33,4 @@ Send structured domain JSON directly to any of `conicfolio`'s **18 specialized P
 
 ## Live Real-Data Visual Examples
 
-Explore reproducible BYOD Python API code and live-computed charts across all 6 industry domains in the **[Real-Data API Visual Gallery (36 Charts)](../gallery/index.md)**.
+Explore reproducible BYOD Python API code and live-computed charts across all 6 industry domains in the **[Real-Data API Visual Gallery (24 Charts)](../gallery/index.md)**.

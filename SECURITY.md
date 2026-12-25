@@ -12,7 +12,7 @@ Every request flows through four deterministic stages:
 
 1. **Gateway Validation:** TLS 1.3 transport enforcement, strict schema and dimension validation, finiteness checks (`NaN` / `Inf` rejection), and scoped API key quota enforcement.
 2. **Isolated Compute:** Payloads compile directly in volatile RAM and execute inside isolated OS worker processes.
-3. **Independent Proof Gate:** Every output passes an independent verification gate (`Certify-Forecast`, `Certify-Stat`, or `Certify-Parama` + `Heal-IIS`) sealed with a deterministic SHA-256 audit digest.
+3. **Independent Proof Gate:** Every output passes an independent verification gate (`Certify-Forecast` or `Certify-Parama` + `Heal-IIS`) sealed with a deterministic SHA-256 audit digest.
 4. **Immediate Memory Release:** Responses return over HTTPS while request matrices, time series, and intermediate buffers are released immediately from volatile memory.
 
 ---
