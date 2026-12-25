@@ -688,6 +688,65 @@ class _PortfolioResource:
     ) -> np.ndarray:
         return self._client.fit_predict(X, y=y, model=model, idempotency_key=idempotency_key, **params)
 
+    def solve_fast(
+        self,
+        *,
+        expected_returns: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        factor_loadings: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        factor_covariance: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        specific_variances: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        w_min: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        w_max: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        current_weights: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        risk_aversion: float = 2.0,
+        leverage: float = 1.0,
+        mode: str = "markowitz_qp",
+        workspace_id: Optional[str] = None,
+        retain_workspace: bool = False,
+        use_warm_start: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Submit a low-latency portfolio solve or incremental rebalance against ``/v1/portfolio:solveFast``."""
+        payload: Dict[str, Any] = {
+            "mode": mode,
+            "risk_aversion": float(risk_aversion),
+            "leverage": float(leverage),
+            "retain_workspace": bool(retain_workspace),
+            "use_warm_start": bool(use_warm_start),
+        }
+        if workspace_id is not None:
+            payload["workspace_id"] = str(workspace_id)
+        for key, arr in (
+            ("expected_returns", expected_returns),
+            ("factor_loadings", factor_loadings),
+            ("factor_covariance", factor_covariance),
+            ("specific_variances", specific_variances),
+            ("w_min", w_min),
+            ("w_max", w_max),
+            ("current_weights", current_weights),
+        ):
+            if arr is not None:
+                np_arr = np.asarray(arr, dtype=np.float64)
+                if not np.isfinite(np_arr).all():
+                    raise ValueError(f"Non-finite values in '{key}'.")
+                payload[key] = np_arr.tolist()
+        url = f"{self._client.root}/v1/portfolio:solveFast"
+        res = self._client._request(
+            "POST", url, json_payload=payload, idempotency_key=idempotency_key
+        ).json()
+        cert = res.get("certify_kkt") if isinstance(res, dict) else None
+        if str(res.get("status", "")).upper().startswith("OPTIMAL") and isinstance(cert, dict):
+            if not cert.get("verified", False):
+                raise ConicFolioAPIError(
+                    "Backend returned OPTIMAL status without independent KKT verification."
+                )
+        return res
+
+    def release_workspace(self, workspace_id: str) -> Dict[str, Any]:
+        """Explicitly release a retained structural portfolio workspace on the backend."""
+        url = f"{self._client.root}/v1/portfolio:workspace/{workspace_id}"
+        return self._client._request("DELETE", url).json()
+
     def solve_dataframe(
         self,
         df: Any,
