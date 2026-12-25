@@ -1277,6 +1277,69 @@ class _AgentsResource:
         return _validate_api_response(raw, require_certificate=False)
 
 
+class _FactorsResource:
+    """Stripe-style namespace for ``client.factors`` global quantitative factor library, custom risk models, alpha & index construction."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def _post(self, path: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        clean_payload = {k: _to_json_param(v) for k, v in payload.items() if v is not None}
+        raw = self._client._request(
+            "POST",
+            f"{self._client.root}{path}",
+            json_payload=clean_payload,
+            idempotency_key=idempotency_key,
+        ).json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def catalog(
+        self,
+        group: Optional[str] = None,
+        search: Optional[str] = None,
+        include_item_codes_sample: bool = False,
+    ) -> Dict[str, Any]:
+        """Inspect FolioQuant's 12-group, 72-base-factor, 3,480-item global equity factor catalog & safe AST DSL."""
+        q_parts = []
+        if group:
+            q_parts.append(f"group={group}")
+        if search:
+            q_parts.append(f"search={search}")
+        if include_item_codes_sample:
+            q_parts.append("include_item_codes_sample=true")
+        q = ("?" + "&".join(q_parts)) if q_parts else ""
+        raw = self._client._request("GET", f"{self._client.root}/v1/factors/catalog{q}").json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def scores(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Compute standardized global equity factor scores, rankings, deciles, Barra exposures, group composites & Löwdin orthogonalization."""
+        return self._post("/v1/factors:scores", params, idempotency_key=idempotency_key)
+
+    def risk_model(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Build custom Barra-style WLS + EWMA + Newey-West + Hybrid Residual PCA factor risk model (B, F, D)."""
+        return self._post("/v1/factors:risk_model", params, idempotency_key=idempotency_key)
+
+    def alpha(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Evaluate multi-horizon IC/Rank-IC decay, optimal ICIR blend, Deflated Sharpe audit & Grinold-Kahn expected returns."""
+        return self._post("/v1/factors:alpha", params, idempotency_key=idempotency_key)
+
+    def screen(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Screen factor library with Benjamini-Hochberg FDR + DSR multiple-testing firewall, cost drag & collinearity pruning."""
+        return self._post("/v1/factors:screen", params, idempotency_key=idempotency_key)
+
+    def monitor(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Monitor broad-market factor performance, rolling volatility, crowding index (0-100) & regime matrix."""
+        return self._post("/v1/factors:monitor", params, idempotency_key=idempotency_key)
+
+    def index(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Construct KKT-certified Smart-Beta & Pure Factor Indices via FolioQuantSolver."""
+        return self._post("/v1/factors:index", params, idempotency_key=idempotency_key)
+
+    def pipeline(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run closed-loop Merkle-certified Factor-to-Portfolio pipeline (Raw Data -> Factors -> WLS Risk Model -> DSR Alpha -> KKT Portfolio)."""
+        return self._post("/v1/factors:pipeline", params, idempotency_key=idempotency_key)
+
+
 class ConicFolioClient(BaseAPIClient):
     """
     Unified Stripe-style SDK Client for the ConicFolio Optimization Platform:
@@ -1309,6 +1372,7 @@ class ConicFolioClient(BaseAPIClient):
         )
         self.portfolio = _PortfolioResource(self)
         self.valuation = _ValuationResource(self)
+        self.factors = _FactorsResource(self)
         self.agents = _AgentsResource(self)
         self.industries = _IndustriesResource(self)
         self.cookbook = _CookbookResource(self)

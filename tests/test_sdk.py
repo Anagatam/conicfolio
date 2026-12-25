@@ -301,3 +301,40 @@ def test_public_sdk_institutional_folioquant_10_engines(mock_req):
         assert out["status"] == "OPTIMAL_VERIFIED"
 
     assert seen_urls == [f"https://api.conicfolio.com{path}" for _, path in methods]
+
+
+@patch("requests.request")
+def test_public_sdk_factor_library_resource(mock_req):
+    """Verify all client.factors.* methods route to the exact FolioQuant Factor Library REST endpoints."""
+    seen = []
+
+    def _side_effect(method, url, json=None, headers=None, timeout=15.0):
+        seen.append((method, url))
+        resp = MagicMock()
+        resp.status_code = 200
+        resp.headers = {"content-type": "application/json"}
+        resp.json.return_value = {"status": "OPTIMAL_VERIFIED", "total_addressable_global_equity_items": 3480}
+        return resp
+
+    mock_req.side_effect = _side_effect
+    client = sdk.ConicFolioClient(api_key="cf_test_key", base_url="https://api.conicfolio.com")
+
+    assert client.factors.catalog(group="value")["total_addressable_global_equity_items"] == 3480
+    assert client.factors.scores(close=np.array([[100.0, 200.0], [102.0, 198.0]]))["status"] == "OPTIMAL_VERIFIED"
+    assert client.factors.risk_model(returns=[[0.01, -0.01]], factor_exposures=[[1.0], [-1.0]])["status"] == "OPTIMAL_VERIFIED"
+    assert client.factors.alpha(factor_panels={"v": [[1.0, -1.0]]}, returns=[[0.01, -0.01]])["status"] == "OPTIMAL_VERIFIED"
+    assert client.factors.screen(close=[[100.0, 200.0], [102.0, 198.0]])["status"] == "OPTIMAL_VERIFIED"
+    assert client.factors.monitor(factor_returns=[[0.01]], factor_names=["val"])["status"] == "OPTIMAL_VERIFIED"
+    assert client.factors.index(tickers=["A", "B"], factor_exposures=[[1.0], [-1.0]], factor_names=["v"], target_factor_tilts={"v": 1.0}, factor_covariance=[[0.04]], specific_variances=[0.02, 0.02])["status"] == "OPTIMAL_VERIFIED"
+    assert client.factors.pipeline(close=[[100.0, 200.0], [102.0, 198.0]])["status"] == "OPTIMAL_VERIFIED"
+
+    assert seen == [
+        ("GET", "https://api.conicfolio.com/v1/factors/catalog?group=value"),
+        ("POST", "https://api.conicfolio.com/v1/factors:scores"),
+        ("POST", "https://api.conicfolio.com/v1/factors:risk_model"),
+        ("POST", "https://api.conicfolio.com/v1/factors:alpha"),
+        ("POST", "https://api.conicfolio.com/v1/factors:screen"),
+        ("POST", "https://api.conicfolio.com/v1/factors:monitor"),
+        ("POST", "https://api.conicfolio.com/v1/factors:index"),
+        ("POST", "https://api.conicfolio.com/v1/factors:pipeline"),
+    ]

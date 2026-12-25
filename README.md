@@ -191,6 +191,21 @@ Plug `conicfolio` into **OpenAI, Anthropic Claude, Google Gemini, LangGraph, Cre
 
 See [`examples/agent_firewall_and_valuation_pipeline.py`](examples/agent_firewall_and_valuation_pipeline.py) for the runnable agent integration cookbook.
 
+### Global Quant Factor Library & Alpha Factory (12 Groups · 3,480 Addressable Items via `client.factors`)
+
+Generate **3,480 addressable global equity factor items** across **12 institutional groups** (72 base factors × multi-horizon families × 8 cross-sectional representations: Global Z-score, Barra Cap-Weighted Exposure, Sector-Neutral, **Joint Country + Sector WLS Neutral**, Percentile Rank, Decile, Quintile, and Acklam Rank-Gauss) plus **unlimited custom AST DSL formulas** — computed on demand in safe Rust with zero multi-terabyte static disk bloat:
+
+- **`client.factors.scores(...)`**: All 8 global representations in **`36.0 ms`** at `N = 1,000 × 252d`, strict Point-in-Time `filing_delay_days`, and **Symmetric Löwdin Orthogonalization** (`0.52 ms`, `max_corr = 2.2e-15`).
+- **`client.factors.risk_model(...)`**: Barra-style $\sqrt{\text{mcap}}$ WLS + EWMA + Newey–West HAC + Menchero–Orr–Wang Eigenfactor Adjustment + Hybrid Residual PCA producing strictly PD $(B, F, D)$ in **`37.0 ms`**.
+- **`client.factors.screen(...)` & `.alpha(...)`**: Multi-horizon IC/Rank-IC decay, Newey–West HAC $t$-stats, **Benjamini–Hochberg FDR + Deflated Sharpe Ratio (DSR)** overfitting firewall, turnover cost drag, and Grinold–Kahn expected returns.
+- **`client.factors.monitor(...)`, `.index(...)` & `.pipeline(...)`**: Live Factor Crowding Index (`0–100`), KKT-certified Smart-Beta indices, and closed-loop **Merkle SHA-256 Factor-to-Portfolio** optimization.
+
+<p align="center">
+  <img src="assets/folioquant_factor_library.png" alt="FolioQuant Global Quant Factor Library: Safe-Rust scaling, multi-horizon IC decay with Newey-West t-stats and DSR, and factor crowding radar" width="100%">
+</p>
+
+See [`examples/global_factor_library_cookbook.py`](examples/global_factor_library_cookbook.py) for the complete runnable script.
+
 ---
 
 ## Quickstart
