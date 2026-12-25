@@ -57,27 +57,71 @@ def load_market_data(n_assets: int = 15, n_sessions: int = 1257, seed: int = 42)
 def prepare_market_inputs(
     df: pd.DataFrame,
     is_prices: bool = True,
-    annualize_days: int = 252,
+    annualize_days: float = 252,
     dropna_how: Literal["any", "all"] = "any",
 ) -> Dict[str, Any]:
-    """
+    r"""
     Convert a Pandas DataFrame (prices OR returns, columns=tickers, index=dates) into
     clean JSON-ready ConicFolio API matrices & ticker metadata.
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Wide market panel with observation timestamps in the index and unique asset
+        identifiers in the columns.
+    is_prices : bool, default True
+        When True, computes arithmetic period returns via ``pct_change(fill_method=None)``
+        after validating strict price positivity.
+    annualize_days : float, default 252
+        Strictly positive finite scaling factor $A > 0$ applied consistently to both
+        sample covariance ($A \Sigma_{\text{period}}$) and annualized expected returns
+        ($A \mu_{\text{period}}$).
+    dropna_how : {"any", "all"}, default "any"
+        Row-dropping policy applied to non-finite observations; residual NaNs after
+        filtering raise ``ValueError`` rather than silently producing NaN covariance.
     """
+    if isinstance(annualize_days, bool) or not np.isfinite(float(annualize_days)) or float(annualize_days) <= 0.0:
+        raise ValueError("annualize_days must be a strictly positive finite number.")
+    if dropna_how not in ("any", "all"):
+        raise ValueError("dropna_how must be 'any' or 'all'.")
+    if not isinstance(df, pd.DataFrame) or df.shape[1] < 1:
+        raise ValueError("DataFrame must contain at least 1 asset column.")
+    tickers = [str(column) for column in df.columns]
+    if len(set(tickers)) != len(tickers):
+        raise ValueError("Ticker column names must be unique after string conversion.")
+    if not df.index.is_unique:
+        raise ValueError("Observation index timestamps must be unique.")
+
     clean = df.sort_index().apply(pd.to_numeric, errors="coerce")
     if is_prices:
-        clean = clean.pct_change()
+        finite_prices = clean.to_numpy(dtype=np.float64)
+        valid_mask = np.isfinite(finite_prices)
+        if np.any(valid_mask) and np.any(finite_prices[valid_mask] <= 0.0):
+            raise ValueError("Price observations must be strictly positive.")
+        # Forward-filling a missing close invents a zero return and shifts a
+        # multi-session jump into a single-session tail observation.
+        clean = clean.pct_change(fill_method=None)
+
     clean = clean.replace([np.inf, -np.inf], np.nan).dropna(how=dropna_how)
     if len(clean) < 2 or clean.shape[1] < 1:
         raise ValueError("DataFrame must produce at least 2 valid return observations and 1 asset column.")
+
     returns = clean.to_numpy(dtype=np.float64)
-    cov = np.cov(returns, rowvar=False, ddof=1) * float(annualize_days)
+    if not np.isfinite(returns).all():
+        raise ValueError("Missing or non-finite asset observations remain after cleaning.")
+
+    scale = float(annualize_days)
+    cov = np.cov(returns, rowvar=False, ddof=1) * scale
     if cov.ndim == 0:
         cov = np.array([[float(cov)]], dtype=np.float64)
     mu_daily = np.mean(returns, axis=0)
-    mu_ann = mu_daily * float(annualize_days)
+    mu_ann = mu_daily * scale
+    if not (np.isfinite(cov).all() and np.isfinite(mu_daily).all() and np.isfinite(mu_ann).all()):
+        raise ValueError("Computed sample moments contain non-finite values.")
+
     return {
-        "tickers": [str(c) for c in clean.columns],
+        "tickers": tickers,
+        "annualize_days": scale,
         "returns_df": clean,
         "returns_matrix": returns.tolist(),
         "covariance_matrix": cov.tolist(),

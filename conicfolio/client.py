@@ -291,6 +291,139 @@ class BaseAPIClient(BaseEstimator):
         self.close()
 
 
+_SCENARIO_MODELS = frozenset(
+    {
+        "cvar",
+        "meancvar",
+        "cdar",
+        "meancdar",
+        "evar",
+        "meanevar",
+        "rlvar",
+        "edar",
+        "mad",
+        "meanmad",
+        "semivariance",
+        "meansemivariance",
+        "maxdrawdown",
+        "minimax",
+        "wassersteincvar",
+        "wassersteindro",
+        "drcvar",
+        "dro",
+        "distributionallyrobustcvar",
+        "distributionallyrobustmean",
+        "kelly",
+        "entropypooling",
+        "owa",
+    }
+)
+
+_SAMPLE_MOMENT_MODELS = frozenset(
+    {
+        "minvariance",
+        "meanvariance",
+        "maxsharpe",
+        "targetreturn",
+        "targetrisk",
+    }
+)
+
+_RECOGNIZED_STATUSES = frozenset(
+    {
+        "OPTIMAL",
+        "OPTIMAL_VERIFIED",
+        "OPTIMAL_CERTIFIED",
+        "OPTIMAL_INACCURATE",
+        "CERTIFIED_DECISION",
+        "SUCCESS",
+        "ANALYSIS_COMPLETE",
+        "FEASIBLE",
+        "INFEASIBLE",
+        "UNBOUNDED",
+        "TIME_LIMIT",
+        "ITERATION_LIMIT",
+        "NUMERICAL_FAILURE",
+        "INVALID_INPUT",
+        "UNVERIFIED",
+        "ERROR",
+        "FAILED",
+        "COMPLETED",
+    }
+)
+
+
+def _normalize_model_name(model: Optional[str]) -> str:
+    return "".join(ch for ch in (model or "").lower() if ch.isalnum())
+
+
+def _uses_covariance(matrix: np.ndarray, model: Optional[str]) -> bool:
+    """
+    Determine whether a 2-D input matrix should be dispatched as a covariance matrix
+    or as a T x n scenario return panel.
+
+    A square T = n scenario panel for tail-risk models (e.g. Rockafellar-Uryasev
+    CVaR) must never be misclassified as a covariance matrix solely from shape.
+    """
+    name = _normalize_model_name(model)
+    return matrix.ndim == 2 and matrix.shape[0] == matrix.shape[1] and name not in _SCENARIO_MODELS
+
+
+def _validate_api_response(
+    raw: Any,
+    *,
+    expected_assets: Optional[int] = None,
+    require_certificate: bool = False,
+) -> Dict[str, Any]:
+    """Validate structural response contract, status, certificate, and weights."""
+    if not isinstance(raw, dict):
+        raise ConicFolioAPIError("Backend returned a non-object JSON payload.")
+
+    status_raw = raw.get("status")
+    if status_raw is not None:
+        if not isinstance(status_raw, str) or not status_raw.strip():
+            raise ConicFolioAPIError("Backend returned a malformed status field.")
+        status = status_raw.strip().upper()
+        if status not in _RECOGNIZED_STATUSES:
+            raise ConicFolioAPIError(f"Backend returned unrecognized solver status: {status_raw!r}.")
+    else:
+        status = ""
+
+    if require_certificate:
+        if not status:
+            raise ConicFolioAPIError("Backend response omitted required solver status.")
+        if status.startswith("OPTIMAL") or status == "CERTIFIED_DECISION":
+            cert = raw.get("certify_kkt")
+            if not isinstance(cert, dict):
+                raise ConicFolioAPIError(
+                    "Backend returned OPTIMAL status without a structured KKT certificate object."
+                )
+            if cert.get("verified") is not True:
+                raise ConicFolioAPIError(
+                    "Backend returned OPTIMAL status without literal boolean verified=True in certify_kkt."
+                )
+            for key, val in cert.items():
+                if isinstance(val, (int, float)) and not isinstance(val, bool):
+                    if not np.isfinite(float(val)):
+                        raise ConicFolioAPIError(f"Non-finite certificate metric '{key}': {val!r}.")
+
+    if "weights" in raw and raw["weights"] is not None:
+        try:
+            weights = np.asarray(raw["weights"], dtype=np.float64)
+        except Exception as exc:
+            raise ConicFolioAPIError(f"Malformed weights vector in response: {exc}") from exc
+        if weights.ndim != 1 or not np.all(np.isfinite(weights)):
+            raise ConicFolioAPIError("Response weights must be a finite 1-D vector.")
+        if expected_assets is not None and weights.shape[0] != expected_assets:
+            raise ConicFolioAPIError(
+                f"Response weight dimension mismatch: expected {expected_assets}, got {weights.shape[0]}."
+            )
+    elif require_certificate and (status.startswith("OPTIMAL") or status == "CERTIFIED_DECISION"):
+        raise ConicFolioAPIError("Backend returned OPTIMAL status without a weights vector.")
+
+    return dict(raw)
+
+
 class BaseConicClient(BaseAPIClient):
     """Synchronous REST estimator sending portfolio optimization tasks to ConicFolio API."""
 
@@ -314,7 +447,7 @@ class BaseConicClient(BaseAPIClient):
         self.validate(X, y)
         mat = np.asarray(X, dtype=np.float64)
         payload: Dict[str, Any] = {"model": self.model_name, "parameters": self.parameters}
-        if mat.ndim == 2 and mat.shape[0] == mat.shape[1]:
+        if _uses_covariance(mat, self.model_name):
             payload["covariance_matrix"] = mat.tolist()
         else:
             payload["returns_matrix"] = mat.tolist()
@@ -326,13 +459,18 @@ class BaseConicClient(BaseAPIClient):
         self, X: np.ndarray, y: Optional[np.ndarray] = None, idempotency_key: Optional[str] = None
     ) -> Dict[str, Any]:
         """Execute portfolio optimization and return full JSON result & gateway telemetry."""
+        self.weights_ = None
+        payload = self._build_payload(X, y)
+        n_assets = int(np.asarray(X, dtype=np.float64).shape[1])
         resp = self._request(
             "POST",
             self.endpoint_url,
-            json_payload=self._build_payload(X, y),
+            json_payload=payload,
             idempotency_key=idempotency_key,
         )
-        res = resp.json()
+        res = _validate_api_response(resp.json(), expected_assets=n_assets, require_certificate=False)
+        if "weights" not in res or res["weights"] is None:
+            raise ConicFolioAPIError("Backend response did not include portfolio weights.")
         self.weights_ = np.asarray(res["weights"], dtype=np.float64)
         self.solve_time_ms_ = res.get("solve_time_ms")
         self.effective_assets_ = res.get("effective_assets")
@@ -369,10 +507,11 @@ class AsyncConicClient(BaseAPIClient):
     ) -> Dict[str, Any]:
         import httpx
 
+        self.weights_ = None
         self.validate(X, y)
         mat = np.asarray(X, dtype=np.float64)
         payload: Dict[str, Any] = {"model": self.model_name, "parameters": self.parameters}
-        if mat.ndim == 2 and mat.shape[0] == mat.shape[1]:
+        if _uses_covariance(mat, self.model_name):
             payload["covariance_matrix"] = mat.tolist()
         else:
             payload["returns_matrix"] = mat.tolist()
@@ -390,7 +529,9 @@ class AsyncConicClient(BaseAPIClient):
             raise ValidationError(resp.text)
         if resp.status_code != 200:
             raise ConicFolioAPIError(f"Async API Error ({resp.status_code}): {resp.text}")
-        res = resp.json()
+        res = _validate_api_response(resp.json(), expected_assets=int(mat.shape[1]), require_certificate=False)
+        if "weights" not in res or res["weights"] is None:
+            raise ConicFolioAPIError("Backend response did not include portfolio weights.")
         self.weights_ = np.asarray(res["weights"], dtype=np.float64)
         self.last_result_ = res
         return res
@@ -695,84 +836,161 @@ class _PortfolioResource:
         factor_loadings: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
         factor_covariance: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
         specific_variances: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        covariance_matrix: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
         w_min: Optional[Union[np.ndarray, Sequence[float]]] = None,
         w_max: Optional[Union[np.ndarray, Sequence[float]]] = None,
         current_weights: Optional[Union[np.ndarray, Sequence[float]]] = None,
-        risk_aversion: float = 2.0,
-        leverage: float = 1.0,
-        mode: str = "markowitz_qp",
+        sector_matrix: Optional[Union[np.ndarray, Sequence[Sequence[float]]]] = None,
+        sector_caps: Optional[Union[np.ndarray, Sequence[float]]] = None,
+        universe: Optional[Sequence[str]] = None,
+        risk_aversion: Optional[float] = None,
+        leverage: Optional[float] = None,
+        max_turnover: Optional[float] = None,
+        turnover_penalty: Optional[float] = None,
+        mode: Optional[str] = None,
         workspace_id: Optional[str] = None,
         retain_workspace: bool = False,
         use_warm_start: bool = True,
+        auto_recover_workspace: bool = False,
         idempotency_key: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Submit a low-latency portfolio solve or incremental rebalance against ``/v1/portfolio:solveFast``."""
+        """
+        Submit a low-latency portfolio solve or incremental rebalance against
+        ``/v1/portfolio:solveFast``.
+
+        Omitted scalar parameters (``risk_aversion``, ``leverage``, ``mode``,
+        ``max_turnover``, ``turnover_penalty``) are not injected on incremental
+        workspace updates so retained book mandates are never overwritten.
+        """
         payload: Dict[str, Any] = {
-            "mode": mode,
-            "risk_aversion": float(risk_aversion),
-            "leverage": float(leverage),
             "retain_workspace": bool(retain_workspace),
             "use_warm_start": bool(use_warm_start),
         }
         if workspace_id is not None:
             payload["workspace_id"] = str(workspace_id)
+        if mode is not None:
+            payload["mode"] = str(mode)
+        elif workspace_id is None:
+            payload["mode"] = "markowitz_qp"
+
+        for scalar_key, scalar_val, default_when_fresh in (
+            ("risk_aversion", risk_aversion, 2.0),
+            ("leverage", leverage, 1.0),
+            ("max_turnover", max_turnover, None),
+            ("turnover_penalty", turnover_penalty, None),
+        ):
+            val = scalar_val if scalar_val is not None else (default_when_fresh if workspace_id is None else None)
+            if val is not None:
+                if isinstance(val, bool) or not np.isfinite(float(val)):
+                    raise ValidationError(f"Non-finite scalar value for '{scalar_key}'.")
+                payload[scalar_key] = float(val)
+
+        if universe is not None:
+            tickers = [str(t) for t in universe]
+            if len(set(tickers)) != len(tickers):
+                raise ValidationError("Universe ticker labels must be unique.")
+            payload["universe"] = tickers
+
+        expected_assets: Optional[int] = len(universe) if universe is not None else None
         for key, arr in (
             ("expected_returns", expected_returns),
             ("factor_loadings", factor_loadings),
             ("factor_covariance", factor_covariance),
             ("specific_variances", specific_variances),
+            ("covariance_matrix", covariance_matrix),
             ("w_min", w_min),
             ("w_max", w_max),
             ("current_weights", current_weights),
+            ("sector_matrix", sector_matrix),
+            ("sector_caps", sector_caps),
         ):
             if arr is not None:
                 np_arr = np.asarray(arr, dtype=np.float64)
                 if not np.isfinite(np_arr).all():
-                    raise ValueError(f"Non-finite values in '{key}'.")
+                    raise ValidationError(f"Non-finite values in '{key}'.")
+                if key in ("expected_returns", "specific_variances", "w_min", "w_max", "current_weights") and np_arr.ndim == 1:
+                    expected_assets = expected_assets or int(np_arr.shape[0])
+                elif key in ("factor_loadings", "covariance_matrix") and np_arr.ndim == 2:
+                    expected_assets = expected_assets or int(np_arr.shape[0])
                 payload[key] = np_arr.tolist()
+
         url = f"{self._client.root}/v1/portfolio:solveFast"
-        res = self._client._request(
-            "POST", url, json_payload=payload, idempotency_key=idempotency_key
-        ).json()
-        cert = res.get("certify_kkt") if isinstance(res, dict) else None
-        if str(res.get("status", "")).upper().startswith("OPTIMAL") and isinstance(cert, dict):
-            if not cert.get("verified", False):
-                raise ConicFolioAPIError(
-                    "Backend returned OPTIMAL status without independent KKT verification."
-                )
-        return res
+        try:
+            raw = self._client._request(
+                "POST", url, json_payload=payload, idempotency_key=idempotency_key
+            ).json()
+        except ConicFolioAPIError as exc:
+            has_structural = (
+                factor_loadings is not None and factor_covariance is not None and specific_variances is not None
+            ) or (covariance_matrix is not None)
+            if (
+                auto_recover_workspace
+                and workspace_id is not None
+                and has_structural
+                and "404" in str(exc)
+                and "WORKSPACE_NOT_FOUND" in str(exc).upper()
+            ):
+                replay_payload = dict(payload)
+                replay_payload.pop("workspace_id", None)
+                replay_payload["retain_workspace"] = True
+                replay_payload.setdefault("mode", "markowitz_qp")
+                replay_payload.setdefault("risk_aversion", 2.0)
+                replay_payload.setdefault("leverage", 1.0)
+                raw = self._client._request(
+                    "POST", url, json_payload=replay_payload, idempotency_key=idempotency_key
+                ).json()
+            else:
+                raise
+
+        return _validate_api_response(raw, expected_assets=expected_assets, require_certificate=True)
 
     def release_workspace(self, workspace_id: str) -> Dict[str, Any]:
         """Explicitly release a retained structural portfolio workspace on the backend."""
         url = f"{self._client.root}/v1/portfolio:workspace/{workspace_id}"
-        return self._client._request("DELETE", url).json()
+        raw = self._client._request("DELETE", url).json()
+        if not isinstance(raw, dict):
+            raise ConicFolioAPIError("Backend returned a non-object JSON payload on workspace release.")
+        return dict(raw)
 
     def solve_dataframe(
         self,
         df: Any,
         model: Optional[str] = None,
         is_prices: bool = True,
+        annualize_days: float = 252,
         parameters: Optional[Dict[str, Any]] = None,
         idempotency_key: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
-        End-to-end Pandas/SQL DataFrame helper: cleans NaNs, computes returns & covariance,
-        calls ``/v1/optimize/solve``, and returns ``allocation: {ticker: weight}``.
+        End-to-end Pandas DataFrame helper preserving column order and horizon consistency.
+
+        Sample-moment models pair annualized covariance with annualized expected returns
+        (both scaled by ``annualize_days``). Historical scenario models and non-sample
+        covariance estimators receive the observation-horizon return panel and means.
         """
         from .data import prepare_market_inputs
 
-        prep = prepare_market_inputs(df, is_prices=is_prices)
+        prep = prepare_market_inputs(df, is_prices=is_prices, annualize_days=annualize_days)
         tickers = prep["tickers"]
+        name = _normalize_model_name(model or self._client.model_name or "min_variance")
+        settings = {**self._client.parameters, **(parameters or {})}
+        use_annual_moments = (
+            name in _SAMPLE_MOMENT_MODELS
+            and str(settings.get("covariance_estimator", "sample")).lower() == "sample"
+        )
         res = self.solve(
             model=model,
-            covariance_matrix=prep["covariance_matrix"],
-            returns_matrix=prep["returns_matrix"],
-            expected_returns=prep["expected_returns_daily"],
+            covariance_matrix=prep["covariance_matrix"] if use_annual_moments else None,
+            returns_matrix=None if use_annual_moments else prep["returns_matrix"],
+            expected_returns=prep["expected_returns_annualized" if use_annual_moments else "expected_returns_daily"],
             parameters=parameters,
             idempotency_key=idempotency_key,
         )
+        weights = np.asarray(res["weights"], dtype=np.float64)
+        if weights.ndim != 1 or weights.shape[0] != len(tickers) or not np.all(np.isfinite(weights)):
+            raise ValidationError("Allocation must contain exactly one finite weight per ticker.")
         res["tickers"] = tickers
-        res["allocation"] = {t: float(w) for t, w in zip(tickers, res["weights"])}
+        res["allocation"] = {t: float(w) for t, w in zip(tickers, weights.tolist())}
         return res
 
 
@@ -992,30 +1210,43 @@ class ConicFolioClient(BaseAPIClient):
         parameters: Optional[Dict[str, Any]] = None,
         idempotency_key: Optional[str] = None,
     ) -> Dict[str, Any]:
+        self.weights_ = None
         payload: Dict[str, Any] = {
             "model": model or self.model_name or "min_variance",
             "parameters": {**self.parameters, **(parameters or {})},
         }
         exp_arr = np.asarray(expected_returns, dtype=np.float64) if expected_returns is not None else None
+        expected_assets: Optional[int] = None
         if covariance_matrix is not None:
             mat = np.asarray(covariance_matrix, dtype=np.float64)
             self.validate(mat, exp_arr)
+            if mat.shape[0] != mat.shape[1]:
+                raise ValidationError("Covariance must be a square matrix.")
             payload["covariance_matrix"] = mat.tolist()
-        elif returns_matrix is not None:
+            expected_assets = int(mat.shape[1])
+        if returns_matrix is not None:
             mat = np.asarray(returns_matrix, dtype=np.float64)
             self.validate(mat, exp_arr)
+            if mat.shape[0] < 2:
+                raise ValidationError("Scenario data requires at least two observations.")
+            if expected_assets is not None and int(mat.shape[1]) != expected_assets:
+                raise ValidationError("Covariance and scenarios must cover the same assets.")
             payload["returns_matrix"] = mat.tolist()
-        else:
+            expected_assets = int(mat.shape[1])
+        elif covariance_matrix is None:
             raise ValidationError("Either covariance_matrix or returns_matrix must be provided.")
         if exp_arr is not None:
             payload["expected_returns"] = exp_arr.tolist()
 
-        res = self._request(
+        raw = self._request(
             "POST",
             self.endpoint_url,
             json_payload=payload,
             idempotency_key=idempotency_key,
         ).json()
+        res = _validate_api_response(raw, expected_assets=expected_assets, require_certificate=False)
+        if "weights" not in res or res["weights"] is None:
+            raise ConicFolioAPIError("Backend response did not include portfolio weights.")
         self.weights_ = np.asarray(res["weights"], dtype=np.float64)
         self.solve_time_ms_ = res.get("solve_time_ms")
         self.effective_assets_ = res.get("effective_assets")
@@ -1061,7 +1292,7 @@ class ConicFolioClient(BaseAPIClient):
         **params: Any,
     ):
         mat = np.asarray(X, dtype=np.float64)
-        if mat.ndim == 2 and mat.shape[0] == mat.shape[1]:
+        if _uses_covariance(mat, model or self.model_name):
             self.optimize(model=model, covariance_matrix=mat, expected_returns=y, parameters=params, idempotency_key=idempotency_key)
         else:
             self.optimize(model=model, returns_matrix=mat, expected_returns=y, parameters=params, idempotency_key=idempotency_key)
