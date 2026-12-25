@@ -4,6 +4,13 @@ All notable changes to the `conicfolio` public SDK & Cookbook will be documented
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.2.0] - 2026-12-25
+
+### Added
+- **Corporate & Asset Valuation Suite (`client.valuation` — 13 Certified Models):** Added `cost_of_capital` (WACC, Hamada re-levering, synthetic credit rating, country risk premium, R&D & lease capitalization), `intrinsic` (`fcff_dcf`, `fcfe_dcf`, `dividend_discount`, `excess_return_financial`, `apv`, `sum_of_the_parts`, `reverse_dcf`, `corporate_lifecycle`), `real_options` (Black–Scholes–Merton with Greeks), `relative` (fundamental multiples & OLS peer regression), `monte_carlo` (safe-Rust Cholesky DCF up to 100k paths), `implied_erp`, `reverse_dcf`, and `lifecycle`.
+- **Universal AI-Agent Verification Firewall & Pipeline (`client.agents`):** Added `get_tool_schemas(provider="openai" | "anthropic" | "gemini" | "mcp")`, `verify_and_repair(...)` (independent constraint/hallucination audit + KKT-certified repair), and `valuation_to_portfolio(...)` (closed-loop DCF + Monte Carlo uncertainty-shrunk alpha → KKT-certified portfolio with chained Merkle SHA-256 receipt).
+- **Runnable Cookbooks & Tests:** Added `examples/corporate_valuation_cookbook.py`, `examples/agent_firewall_and_valuation_pipeline.py`, `tests/test_valuation_client.py`, and live benchmark charts.
+
 ## [6.1.0] - 2026-12-25
 
 ### Added
