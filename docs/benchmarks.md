@@ -19,6 +19,24 @@ Measured live on a single-node **Apple Silicon ARM64 CPU**—reporting both sub-
 
 ---
 
+## FolioQuant v7 — Low-Latency API, CFPB v2 Binary Transport & Institutional OS
+
+Measured live on **Apple M4 (1 thread, `CONICFOLIO_FACTOR_NEWTON_MODE=auto`)** with full authentication, bounded timeout isolation, atomic SQLite WAL metering, and independent KKT verification enabled on every call:
+
+| Workload | Path | Median (p50) | Wire Payload | Speedup / Reduction |
+|---|---|---:|---:|---|
+| **1,000 × 16 Factor QP** (25 paired trials) | Legacy JSON (`POST /v1/portfolio:optimize`) | 23.70 ms | 404.3 KB | Baseline |
+| **1,000 × 16 Factor QP** (25 paired trials) | Fast JSON (`POST /v1/portfolio:solveFast`) | 18.39 ms | 404.3 KB | **1.29×** |
+| **1,000 × 16 Factor QP** (25 paired trials) | CFPB v2 Full Binary (`POST /v1/portfolio:solveFast`) | **3.80 ms** | 162.3 KB | **6.24×** · `-59.8%` bytes |
+| **1,000 × 16 Factor QP** (25 paired trials) | CFPB v2 Retained Workspace (incremental) | **3.40 ms** | **8.1 KB** | **6.97×** · **`-98.0%` bytes** |
+| **Warm Factor Engine Scaling** (`k=16`, auto router) | `N = 100 / 500 / 1,000 / 2,500 / 5,000` | **0.18 / 0.34 / 0.56 / 1.20 / 2.31 ms** | In-memory | KKT verified (`≤ 1e-8`) |
+
+![FolioQuant v7 verified performance benchmark](assets/folioquant_v7_benchmark.png)
+
+![FolioQuant v7 Euler risk attribution and Institutional OS live runs](assets/folioquant_v7_intelligence_and_os.png)
+
+---
+
 ## Visual Verification Gallery
 
 Inspect live-computed charts and reproducible BYOD Python API snippets for every benchmark above in the **[Real-Data API Visual Gallery (24 Charts)](gallery/index.md)**.
