@@ -167,6 +167,30 @@ client.portfolio.release_workspace(initial["workspace_id"])
 
 See the complete runnable script in [`examples/folioquant_v7_solve_fast_and_workspaces.py`](examples/folioquant_v7_solve_fast_and_workspaces.py).
 
+### Corporate & Asset Valuation Suite (13 Certified Models via `client.valuation`)
+
+Compute bottom-up WACC (Hamada beta, synthetic rating, country risk premium, R&D & lease capitalization), multi-stage **FCFF / FCFE / DDM / Bank Excess Return / LBO APV / Conglomerate SOTP**, **Real Options** with exact Greeks, **Fundamental & Peer-Regression Multiples**, **Safe-Rust Correlated Monte Carlo DCF** (`100,000` paths in `9.17 ms`), **Reverse DCF Market-Implied Growth** (`< 1e-12` error in `9 µs`), **Corporate Lifecycle Consistency Auditor**, and **Forward-Looking Implied ERP** — all independently certified with accounting reconciliation proofs:
+
+<p align="center">
+  <img src="assets/folioquant_valuation_suite.png" alt="FolioQuant Corporate & Asset Valuation Suite: Correlated Monte Carlo DCF, WACC vs Terminal Growth Sensitivity Grid, and Distressed Equity Real Option" width="100%">
+</p>
+
+See [`examples/corporate_valuation_cookbook.py`](examples/corporate_valuation_cookbook.py) for end-to-end usage across REST, Python SDK, and MCP.
+
+### Universal AI-Agent Verification Firewall & Valuation-to-Portfolio Pipeline (`client.agents`)
+
+Plug `conicfolio` into **OpenAI, Anthropic Claude, Google Gemini, LangGraph, CrewAI, AutoGen, or MCP** as the deterministic mathematical proof layer that no probabilistic LLM can replace:
+
+- **`client.agents.get_tool_schemas(provider="openai" | "anthropic" | "gemini" | "mcp")`**: Native function-calling tool schemas for all 8 institutional engines (`GET /v1/agents/tools`).
+- **`client.agents.verify_and_repair(...)`**: Safe-Rust AI-Agent Hallucination Firewall (`0.038 ms` audit at `1,000 × 16`) that catches budget, position-cap, sector, hard-turnover, and `NaN` breaches, quantifies utility loss in bps/yr, and returns the KKT-certified repaired portfolio (`POST /v1/portfolio:verify_and_repair`).
+- **`client.agents.valuation_to_portfolio(...)`**: Closed-loop certified FCFF DCF + Rust Monte Carlo DCF → uncertainty-shrunk annualized alpha → KKT-certified portfolio sealed with a chained **Merkle SHA-256 proof** (`POST /v1/portfolio:valuation_to_portfolio`).
+
+<p align="center">
+  <img src="assets/folioquant_agent_firewall.png" alt="FolioQuant Safe-Rust Monte Carlo DCF scaling, AI-Agent Hallucination Firewall catches and KKT repairs, and Merkle Valuation-to-Portfolio Pipeline" width="100%">
+</p>
+
+See [`examples/agent_firewall_and_valuation_pipeline.py`](examples/agent_firewall_and_valuation_pipeline.py) for the runnable agent integration cookbook.
+
 ---
 
 ## Quickstart

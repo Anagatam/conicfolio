@@ -32,6 +32,13 @@ client = ConicfolioClient(
 | `client.portfolio.solve_fast(expected_returns=..., factor_loadings=..., retain_workspace=True, ...)` | **Parama (FolioQuant v7)** | Low-latency factor QP solver with tenant-isolated retained workspaces, hard turnover mandates, and strict literal KKT verification |
 | `client.portfolio.release_workspace(workspace_id)` | **Parama (FolioQuant v7)** | Explicitly release a tenant-owned retained structural workspace and reclaim memory |
 | `client.portfolio.solve_dataframe(df, model="mean_variance" \| "cvar", ...)` | **Parama (FolioQuant v7)** | Horizon-consistent DataFrame ingestion preserving column order, annualized moments for MVO, and observation-horizon scenarios for CVaR |
+| `client.valuation.cost_of_capital(...)` | **Parama (Valuation Suite)** | Bottom-up WACC, Hamada levered beta, synthetic credit rating, country risk premium, R&D & operating-lease capitalization |
+| `client.valuation.intrinsic(model=..., ...)` | **Parama (Valuation Suite)** | Certified `fcff_dcf`, `fcfe_dcf`, `dividend_discount`, `excess_return_financial`, `apv`, and `sum_of_the_parts` intrinsic valuation |
+| `client.valuation.real_options(...)` / `.relative(...)` / `.monte_carlo(...)` / `.implied_erp(...)` | **Parama (Valuation Suite)** | Black-Scholes real options with Greeks, fundamental & peer-regression multiples, safe-Rust correlated Monte Carlo DCF (up to 100k paths), and Implied ERP |
+| `client.valuation.reverse_dcf(...)` / `.lifecycle(...)` | **Parama (Valuation Suite)** | Expectations-investing Reverse DCF market-implied revenue CAGR solver (`< 1e-12` price error) and corporate lifecycle stage & consistency auditor |
+| `client.agents.get_tool_schemas(provider="openai" \| "anthropic" \| "gemini" \| "mcp")` | **Parama & Krama (AI Agents)** | Export native function-calling tool schemas + endpoint dispatch map for any autonomous AI agent framework |
+| `client.agents.verify_and_repair(...)` | **Parama (AI-Agent Firewall)** | Sub-millisecond safe-Rust audit of any AI-proposed weights against budget, bounds, sectors, and hard turnover + KKT-certified optimal repair |
+| `client.agents.valuation_to_portfolio(...)` | **Parama (Merkle Pipeline)** | Closed-loop certified FCFF DCF + Rust Monte Carlo DCF → uncertainty-shrunk alpha → KKT-certified portfolio with chained Merkle SHA-256 proof |
 
 ---
 
@@ -41,6 +48,8 @@ Every SDK method wraps a stateless HTTPS endpoint under `https://api.conicfolio.
 
 - **Krama:** `POST /v1/krama/forecast`, `/v1/krama/backtest`, `/v1/krama/reconcile`, `/v1/krama/monitor`
 - **Parama (FolioQuant v7 Core & Diagnostics):** `POST /v1/portfolio:solveFast` (JSON & CFPB v2 binary), `DELETE /v1/portfolio:workspace/{workspace_id}`, `POST /v1/portfolio:diagnostics`, `GET /v1/portfolio/observability`, `POST /v1/portfolio:optimize`, `/v1/portfolio:xray`, `/v1/portfolio:risk_parity:optimize`
+- **Parama (Corporate & Asset Valuation Suite — 13 Models):** `POST /v1/valuation:cost_of_capital`, `/v1/valuation:intrinsic`, `/v1/valuation:real_options`, `/v1/valuation:relative`, `/v1/valuation:monte_carlo`, `/v1/valuation:reverse_dcf`
+- **Parama & Krama (Universal AI-Agent Firewall & Tool Registry):** `GET /v1/agents/tools`, `POST /v1/portfolio:verify_and_repair`, `POST /v1/portfolio:valuation_to_portfolio`, `POST /mcp` (18 MCP tools)
 - **Parama (Institutional Buy-Side & Wealth OS):** `POST /v1/portfolio:hedge_pod_os`, `/v1/portfolio:pe_credit_waterfall`, `/v1/portfolio:vc_preference_os`, `/v1/portfolio:amc_redemption_os`, `/v1/portfolio:wealth_entity_os`
 - **Parama (18 Industry Verticals):** `POST /v1/grid/acopf:dispatch`, `/v1/routing/last-mile:dispatch`, `/v1/packing/cutting-stock:solve`, `/v1/scheduling/surgical-or:solve`, `/v1/scheduling/workforce:solve`, `/v1/pricing/markdown:optimize`, `/v1/pricing/media-mix:optimize`, `/v1/manufacturing/job-shop:schedule`
 

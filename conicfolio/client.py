@@ -336,6 +336,12 @@ _RECOGNIZED_STATUSES = frozenset(
         "OPTIMAL_CERTIFIED",
         "OPTIMAL_INACCURATE",
         "CERTIFIED_DECISION",
+        "VALUATION_CERTIFIED",
+        "FIREWALL_CERTIFIED",
+        "PIPELINE_CERTIFIED",
+        "MANDATE_INFEASIBLE",
+        "REPAIR_UNVERIFIED",
+        "READY",
         "SUCCESS",
         "ANALYSIS_COMPLETE",
         "FEASIBLE",
@@ -1162,6 +1168,115 @@ class _AdminResource:
         ).json()
 
 
+class _ValuationResource:
+    """Stripe-style namespace for ``client.valuation`` certified corporate & asset valuation models."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def _call(self, path: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        raw = self._client._request(
+            "POST",
+            f"{self._client.root}{path}",
+            json_payload=payload,
+            idempotency_key=idempotency_key,
+        ).json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def cost_of_capital(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Compute bottom-up WACC, Hamada levered beta, synthetic credit rating, CRP, R&D & lease adjustments."""
+        return self._call("/v1/valuation:cost_of_capital", params, idempotency_key=idempotency_key)
+
+    def intrinsic(
+        self, model: str = "fcff_dcf", idempotency_key: Optional[str] = None, **params: Any
+    ) -> Dict[str, Any]:
+        """Run certified intrinsic valuation (fcff_dcf, fcfe_dcf, dividend_discount, excess_return_financial, apv, sum_of_the_parts)."""
+        return self._call("/v1/valuation:intrinsic", {"model": model, **params}, idempotency_key=idempotency_key)
+
+    def real_options(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Price contingent claims & real options (distressed equity call, patents, natural resources, expansion) with Greeks."""
+        return self._call("/v1/valuation:real_options", params, idempotency_key=idempotency_key)
+
+    def relative(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Compute fundamental justified multiples (P/E, P/B, EV/EBITDA, EV/Sales, PEG) and OLS peer regression."""
+        return self._call("/v1/valuation:relative", params, idempotency_key=idempotency_key)
+
+    def monte_carlo(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run Cholesky-correlated Monte Carlo DCF valuation distribution."""
+        return self._call(
+            "/v1/valuation:monte_carlo",
+            {"model": "monte_carlo_dcf", **params},
+            idempotency_key=idempotency_key,
+        )
+
+    def implied_erp(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Solve forward-looking Implied Equity Risk Premium via bracketed Brent root-finding."""
+        return self._call(
+            "/v1/valuation:monte_carlo",
+            {"model": "implied_erp", **params},
+            idempotency_key=idempotency_key,
+        )
+
+    def reverse_dcf(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Solve exact market-implied revenue CAGR matching an observed share price (Expectations Investing)."""
+        return self._call("/v1/valuation:reverse_dcf", params, idempotency_key=idempotency_key)
+
+    def lifecycle(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Classify corporate lifecycle stage and audit story-number consistency warnings."""
+        return self._call(
+            "/v1/valuation:intrinsic",
+            {"model": "corporate_lifecycle", **params},
+            idempotency_key=idempotency_key,
+        )
+
+
+class _AgentsResource:
+    """Stripe-style namespace for ``client.agents`` universal AI-agent integration & proposal firewall."""
+
+    def __init__(self, parent: "ConicFolioClient") -> None:
+        self._client = parent
+
+    def get_tool_schemas(
+        self,
+        provider: str = "openai",
+        base_url: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Fetch native function-calling tool schemas for OpenAI, Anthropic, Google Gemini, or MCP agents."""
+        url = f"{self._client.root}/v1/agents/tools?provider={provider}"
+        if base_url:
+            url += f"&base_url={base_url}"
+        raw = self._client._request("GET", url).json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def verify_and_repair(
+        self,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ) -> Dict[str, Any]:
+        """Audit an AI-agent portfolio proposal for constraint breaches/hallucinations and return KKT-certified repair."""
+        raw = self._client._request(
+            "POST",
+            f"{self._client.root}/v1/portfolio:verify_and_repair",
+            json_payload=params,
+            idempotency_key=idempotency_key,
+        ).json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def valuation_to_portfolio(
+        self,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ) -> Dict[str, Any]:
+        """Closed-loop certified DCF + Rust Monte Carlo valuation -> uncertainty-shrunk alpha -> KKT portfolio."""
+        raw = self._client._request(
+            "POST",
+            f"{self._client.root}/v1/portfolio:valuation_to_portfolio",
+            json_payload=params,
+            idempotency_key=idempotency_key,
+        ).json()
+        return _validate_api_response(raw, require_certificate=False)
+
+
 class ConicFolioClient(BaseAPIClient):
     """
     Unified Stripe-style SDK Client for the ConicFolio Optimization Platform:
@@ -1193,6 +1308,8 @@ class ConicFolioClient(BaseAPIClient):
             **parameters,
         )
         self.portfolio = _PortfolioResource(self)
+        self.valuation = _ValuationResource(self)
+        self.agents = _AgentsResource(self)
         self.industries = _IndustriesResource(self)
         self.cookbook = _CookbookResource(self)
         self.keys = _KeysResource(self)
