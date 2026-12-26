@@ -334,13 +334,20 @@ _RECOGNIZED_STATUSES = frozenset(
         "OPTIMAL",
         "OPTIMAL_VERIFIED",
         "OPTIMAL_CERTIFIED",
+        "OPTIMAL_BOX_CONSTRAINED",
         "OPTIMAL_INACCURATE",
         "CERTIFIED_DECISION",
         "VALUATION_CERTIFIED",
+        "VALUATION_MODEL_CERTIFIED",
+        "PLAN_CERTIFIED",
         "FIREWALL_CERTIFIED",
         "PIPELINE_CERTIFIED",
         "CATALOG_READY",
         "BACKTEST_VERIFIED",
+        "DERIVATIVES_VERIFIED",
+        "MICROSTRUCTURE_VERIFIED",
+        "TAX_FX_LEDGER_VERIFIED",
+        "OPTIMIZATION_AUDITED",
         "AUDIT_VERIFIED",
         "CAPACITY_VERIFIED",
         "STRESS_VERIFIED",
@@ -1233,6 +1240,57 @@ class _ValuationResource:
             {"model": "corporate_lifecycle", **params},
             idempotency_key=idempotency_key,
         )
+
+    def full_model(
+        self,
+        output_path: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ) -> Dict[str, Any]:
+        """Run full multi-model institutional valuation & generate a 9-tab live-formula Excel (.xlsx) model.
+
+        If ``output_path`` is provided, decodes and writes the returned ``.xlsx`` workbook directly to disk
+        and stores the resolved path in ``result["excel_workbook"]["saved_path"]``.
+        """
+        import base64
+        from pathlib import Path
+
+        res = self._call("/v1/valuation:full_model", params, idempotency_key=idempotency_key)
+        if output_path is not None:
+            wb_meta = res.get("excel_workbook") or {}
+            b64 = wb_meta.get("workbook_base64")
+            if b64:
+                out_p = Path(output_path)
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                out_p.write_bytes(base64.b64decode(b64.encode("ascii")))
+                wb_meta["saved_path"] = str(out_p.resolve())
+        return res
+
+    def download_excel(
+        self,
+        output_path: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        **params: Any,
+    ) -> Union[bytes, str]:
+        """Download the direct binary 9-tab live-formula Wall Street Excel (.xlsx) valuation model.
+
+        Returns the saved file path (``str``) when ``output_path`` is provided, or raw ``bytes`` otherwise.
+        """
+        from pathlib import Path
+
+        resp = self._client._request(
+            "POST",
+            f"{self._client.root}/v1/valuation:excel",
+            json_payload=params,
+            idempotency_key=idempotency_key,
+        )
+        raw_bytes = resp.content
+        if output_path is not None:
+            out_p = Path(output_path)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_bytes(raw_bytes)
+            return str(out_p.resolve())
+        return raw_bytes
 
 
 class _AgentsResource:

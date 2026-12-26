@@ -407,3 +407,64 @@ def test_folioquant_discovery_autopilot_and_goal_plan_sdk(mock_req: MagicMock) -
         ("POST", "https://api.conicfolio.com/v1/folioquant:autopilot"),
         ("POST", "https://api.conicfolio.com/v1/folioquant:goal_plan"),
     ]
+
+
+@patch("conicfolio.client.BaseAPIClient._request")
+def test_valuation_full_model_and_excel_download_sdk(mock_req: MagicMock, tmp_path) -> None:
+    import base64
+
+    seen: list[tuple[str, str]] = []
+    fake_xlsx = b"PK\x03\x04FAKE_XLSX_WORKBOOK_BYTES"
+
+    def _side_effect(method: str, url: str, **_kwargs):
+        seen.append((method, url))
+        resp = MagicMock()
+        resp.status_code = 200
+        if url.endswith("/v1/valuation:excel"):
+            resp.headers = {"content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+            resp.content = fake_xlsx
+        else:
+            resp.headers = {"content-type": "application/json"}
+            resp.json.return_value = {
+                "status": "VALUATION_MODEL_CERTIFIED",
+                "excel_workbook": {
+                    "filename": "ACME_Conicfolio_Valuation_Model.xlsx",
+                    "workbook_base64": base64.b64encode(fake_xlsx).decode("ascii"),
+                },
+            }
+        return resp
+
+    mock_req.side_effect = _side_effect
+    client = sdk.ConicFolioClient(api_key="cf_test_key", base_url="https://api.conicfolio.com")
+
+    out_json_xlsx = tmp_path / "full_model.xlsx"
+    res = client.valuation.full_model(
+        output_path=str(out_json_xlsx),
+        company_name="Acme Corp",
+        ticker="ACME",
+        base_revenue=5000.0,
+        shares_outstanding=100.0,
+        current_share_price=80.0,
+    )
+    assert res["status"] == "VALUATION_MODEL_CERTIFIED"
+    assert out_json_xlsx.read_bytes() == fake_xlsx
+    assert res["excel_workbook"]["saved_path"] == str(out_json_xlsx.resolve())
+
+    out_bin_xlsx = tmp_path / "direct.xlsx"
+    saved = client.valuation.download_excel(
+        output_path=str(out_bin_xlsx),
+        company_name="Acme Corp",
+        ticker="ACME",
+        base_revenue=5000.0,
+        shares_outstanding=100.0,
+        current_share_price=80.0,
+    )
+    assert saved == str(out_bin_xlsx.resolve())
+    assert out_bin_xlsx.read_bytes() == fake_xlsx
+    assert client.valuation.download_excel(company_name="Acme Corp", base_revenue=5000.0, shares_outstanding=100.0, current_share_price=80.0) == fake_xlsx
+
+    assert seen == [
+        ("POST", "https://api.conicfolio.com/v1/valuation:full_model"),
+        ("POST", "https://api.conicfolio.com/v1/valuation:excel"),
+        ("POST", "https://api.conicfolio.com/v1/valuation:excel"),
+    ]
