@@ -348,6 +348,11 @@ _RECOGNIZED_STATUSES = frozenset(
         "OPTION_CERTIFIED",
         "SURFACE_CERTIFIED",
         "DASHBOARD_CERTIFIED",
+        "STRATEGY_CERTIFIED",
+        "CHAIN_CERTIFIED",
+        "OPTIMIZER_CERTIFIED",
+        "HEDGE_CERTIFIED",
+        "INSTITUTION_CERTIFIED",
         "ARBITRAGE_WARNING",
         "OK",
         "PLAN_CERTIFIED",
@@ -1473,13 +1478,38 @@ class _BacktestResource:
 
 
 class _OptionsResource:
-    """Thin-client wrapper for conicfolio Institutional Option Valuation (`/v1/options:*`, 19 models)."""
+    """Thin-client wrapper for conicfolio Institutional Options OS (`/v1/options:*`: 19 models, Strategy Builder, Dealer GEX Chain, Optimizer & Hedger)."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
 
+    @staticmethod
+    def _save_and_show_b64_png(b64_str: Optional[str], *, save_path: Optional[str], show: bool) -> None:
+        if not isinstance(b64_str, str) or not b64_str:
+            return
+        import base64 as _b64
+        import io as _io
+
+        png_bytes = _b64.b64decode(b64_str.encode("ascii"))
+        if save_path:
+            with open(save_path, "wb") as fh:
+                fh.write(png_bytes)
+        if show:
+            try:
+                import matplotlib.image as _mpimg
+                import matplotlib.pyplot as _plt
+
+                img = _mpimg.imread(_io.BytesIO(png_bytes), format="png")
+                fig, ax = _plt.subplots(figsize=(16, 10))
+                ax.imshow(img)
+                ax.axis("off")
+                _plt.tight_layout(pad=0.1)
+                _plt.show()
+            except Exception:
+                pass
+
     def models(self) -> Dict[str, Any]:
-        """List all 19 supported option valuation models via GET /v1/options/models."""
+        """List all 19 supported option valuation models and strategy/chain endpoints via GET /v1/options/models."""
         raw = self._client._request("GET", f"{self._client.root}/v1/options/models").json()
         return _validate_api_response(raw, require_certificate=False)
 
@@ -1508,29 +1538,125 @@ class _OptionsResource:
         idempotency_key: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Default convenience function: fetches the 6-panel institutional option dashboard PNG + analytics, optionally saves to `save_path`, and displays it."""
-        import base64 as _b64
-        import io as _io
-
         res = self.dashboard({**payload, "include_charts_base64": True}, idempotency_key=idempotency_key)
-        b64_str = (res.get("dashboard_image") or {}).get("master_dashboard_png_base64")
-        if isinstance(b64_str, str) and b64_str:
-            png_bytes = _b64.b64decode(b64_str.encode("ascii"))
-            if save_path:
-                with open(save_path, "wb") as fh:
-                    fh.write(png_bytes)
-            if show:
-                try:
-                    import matplotlib.image as _mpimg
-                    import matplotlib.pyplot as _plt
+        self._save_and_show_b64_png(
+            (res.get("dashboard_image") or {}).get("master_dashboard_png_base64"),
+            save_path=save_path,
+            show=show,
+        )
+        return res
 
-                    img = _mpimg.imread(_io.BytesIO(png_bytes), format="png")
-                    fig, ax = _plt.subplots(figsize=(16, 10))
-                    ax.imshow(img)
-                    ax.axis("off")
-                    _plt.tight_layout(pad=0.1)
-                    _plt.show()
-                except Exception:
-                    pass
+    def strategy(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Build & analyze a multi-leg options strategy with Dual-Distribution (BSM vs Bates SVJ) PoP/CVaR95, SPAN margin & 6-panel PNG via POST /v1/options:strategy."""
+        return self._client._post_portfolio_endpoint("/v1/options:strategy", payload, idempotency_key=idempotency_key)
+
+    def show_strategy_charts(
+        self,
+        payload: Dict[str, Any],
+        *,
+        save_path: Optional[str] = None,
+        show: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Fetches the 6-panel Multi-Leg Options Strategy Dashboard PNG + analytics, optionally saves to `save_path`, and displays it."""
+        res = self.strategy({**payload, "include_charts_base64": True}, idempotency_key=idempotency_key)
+        self._save_and_show_b64_png(
+            (res.get("dashboard_image") or {}).get("strategy_dashboard_png_base64"),
+            save_path=save_path,
+            show=show,
+        )
+        return res
+
+    def chain_analytics(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Analyze an option chain for Max Pain, Call/Put OI walls, Dealer Net GEX & Zero-Gamma Flip, Vanna/Charm, 25D Skew, IVP/VRP & Parity Arbs via POST /v1/options:chain_analytics."""
+        return self._client._post_portfolio_endpoint("/v1/options:chain_analytics", payload, idempotency_key=idempotency_key)
+
+    def show_chain_charts(
+        self,
+        payload: Dict[str, Any],
+        *,
+        save_path: Optional[str] = None,
+        show: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Fetches the 6-panel Option Chain & Dealer GEX Microstructure Dashboard PNG + analytics, optionally saves to `save_path`, and displays it."""
+        res = self.chain_analytics({**payload, "include_charts_base64": True}, idempotency_key=idempotency_key)
+        self._save_and_show_b64_png(
+            (res.get("dashboard_image") or {}).get("chain_dashboard_png_base64"),
+            save_path=save_path,
+            show=show,
+        )
+        return res
+
+    def optimize_strategy(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Rank 12+ multi-leg option structures by Fat-Tail Bates SVJ EV/CVaR95, PoP & Theta/Margin carry via POST /v1/options:optimize_strategy."""
+        return self._client._post_portfolio_endpoint("/v1/options:optimize_strategy", payload, idempotency_key=idempotency_key)
+
+    def hedge_adjust(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Solve a convex QP for minimum-cost Delta-Gamma-Vega hedge adjustments via POST /v1/options:hedge_adjust."""
+        return self._client._post_portfolio_endpoint("/v1/options:hedge_adjust", payload, idempotency_key=idempotency_key)
+
+
+class _InstitutionsResource:
+    """Thin-client wrapper for conicfolio 8-Vertical Institutional OS (`/v1/institutions:*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def catalog(self) -> Dict[str, Any]:
+        """Discover all 8 Institutional Verticals OS engines via GET /v1/institutions/catalog."""
+        raw = self._client._request("GET", f"{self._client.root}/v1/institutions/catalog").json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def asset_manager_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Asset Managers OS: Core-Satellite Alpha Budgeting & TE-Constrained Convex Optimizer via POST /v1/institutions:asset_manager_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:asset_manager_os", payload, idempotency_key=idempotency_key)
+
+    def asset_servicer_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Asset Servicers OS: CTD Collateral LP, Securities Lending, NAV Break Triage & CSDR Fails via POST /v1/institutions:asset_servicer_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:asset_servicer_os", payload, idempotency_key=idempotency_key)
+
+    def bank_broker_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Banks & Brokers OS: Basel III RAROC, LCR/NSFR, FRTB 97.5% ES & Bilateral CVA/WWR via POST /v1/institutions:bank_broker_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:bank_broker_os", payload, idempotency_key=idempotency_key)
+
+    def corporate_treasury_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Corporates Treasury OS: Multi-Currency FX/Commodity CFaR95 Hedge, Debt Wall & Liquidity Tiering via POST /v1/institutions:corporate_treasury_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:corporate_treasury_os", payload, idempotency_key=idempotency_key)
+
+    def insurer_alm_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Insurers ALM OS: Solvency II SCR SAA (RoSCR), KRD Immunization, Mass-Lapse & Cat XL via POST /v1/institutions:insurer_alm_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:insurer_alm_os", payload, idempotency_key=idempotency_key)
+
+    def pension_ldi_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Pension Funds LDI OS: DB Surplus Optimizer, Dynamic De-Risking Glidepath & Actuarial Stress via POST /v1/institutions:pension_ldi_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:pension_ldi_os", payload, idempotency_key=idempotency_key)
+
+    def private_markets_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Private Markets OS: Commitment Pacing, Denominator Stress, LP Secondary Pricing & Vasicek Credit via POST /v1/institutions:private_markets_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:private_markets_os", payload, idempotency_key=idempotency_key)
+
+    def wealth_manager_os(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Wealth Managers OS: Direct Indexing TLH + Wash-Sale Guard, Household Asset Location LP & Zero-Cost Collar via POST /v1/institutions:wealth_manager_os."""
+        return self._client._post_portfolio_endpoint("/v1/institutions:wealth_manager_os", payload, idempotency_key=idempotency_key)
+
+    def show_charts(
+        self,
+        vertical_endpoint: str,
+        payload: Dict[str, Any],
+        *,
+        save_path: Optional[str] = None,
+        show: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Invoke any institutional vertical with `include_charts_base64=True`, optionally save PNG to `save_path`, and display it."""
+        path = vertical_endpoint if vertical_endpoint.startswith("/v1/institutions:") else f"/v1/institutions:{vertical_endpoint}"
+        res = self._client._post_portfolio_endpoint(path, {**payload, "include_charts_base64": True}, idempotency_key=idempotency_key)
+        _OptionsResource._save_and_show_b64_png(
+            (res.get("dashboard_image") or {}).get("dashboard_png_base64"),
+            save_path=save_path,
+            show=show,
+        )
         return res
 
 
@@ -1567,6 +1693,7 @@ class ConicFolioClient(BaseAPIClient):
         self.portfolio = _PortfolioResource(self)
         self.valuation = _ValuationResource(self)
         self.options = _OptionsResource(self)
+        self.institutions = _InstitutionsResource(self)
         self.factors = _FactorsResource(self)
         self.backtest = _BacktestResource(self)
         self.agents = _AgentsResource(self)

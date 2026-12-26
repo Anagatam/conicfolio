@@ -127,6 +127,24 @@ def test_options_resource_routes_and_show_charts(monkeypatch: pytest.MonkeyPatch
             )
         if url.endswith("/v1/options:implied_vol_surface"):
             return _mock_resp({"status": "SURFACE_CERTIFIED", "butterfly_arbitrage_free": True})
+        if url.endswith("/v1/options:strategy"):
+            return _mock_resp(
+                {
+                    "status": "STRATEGY_CERTIFIED",
+                    "dashboard_image": {"panel_count": 6, "strategy_dashboard_png_base64": fake_png_b64},
+                }
+            )
+        if url.endswith("/v1/options:chain_analytics"):
+            return _mock_resp(
+                {
+                    "status": "CHAIN_CERTIFIED",
+                    "dashboard_image": {"panel_count": 6, "chain_dashboard_png_base64": fake_png_b64},
+                }
+            )
+        if url.endswith("/v1/options:optimize_strategy"):
+            return _mock_resp({"status": "OPTIMIZER_CERTIFIED", "recommended_strategies": []})
+        if url.endswith("/v1/options:hedge_adjust"):
+            return _mock_resp({"status": "HEDGE_CERTIFIED", "delta_reduction_pct": 99.5})
         return _mock_resp({"status": "OPTION_CERTIFIED", "price": 12.34})
 
     monkeypatch.setattr(client, "_request", fake_request)
@@ -139,4 +157,59 @@ def test_options_resource_routes_and_show_charts(monkeypatch: pytest.MonkeyPatch
     out_png = tmp_path / "dash.png"
     res = client.options.show_charts({"spot": 100.0, "strike": 100.0, "maturity": 1.0}, save_path=str(out_png), show=False)
     assert res["status"] == "DASHBOARD_CERTIFIED"
+    assert out_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+    strat_png = tmp_path / "strat.png"
+    res_s = client.options.show_strategy_charts({"spot": 24500.0, "strategy_template": "iron_condor"}, save_path=str(strat_png), show=False)
+    assert res_s["status"] == "STRATEGY_CERTIFIED"
+    assert strat_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+    chain_png = tmp_path / "chain.png"
+    res_c = client.options.show_chain_charts({"spot": 24500.0, "maturity": 0.06, "chain": []}, save_path=str(chain_png), show=False)
+    assert res_c["status"] == "CHAIN_CERTIFIED"
+    assert chain_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+    assert client.options.optimize_strategy({"spot": 24500.0, "market_view": "neutral_income"})["status"] == "OPTIMIZER_CERTIFIED"
+    assert client.options.hedge_adjust({"spot": 24500.0, "current_legs": [], "hedge_instruments": []})["status"] == "HEDGE_CERTIFIED"
+
+
+def test_institutions_resource_all_eight_verticals(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    import base64
+
+    client = ConicFolioClient(
+        api_key="cf_test_key",
+        endpoint_url="https://api.conicfolio.com/v1/optimize/solve",
+    )
+    fake_png_b64 = base64.b64encode(b"\x89PNG\r\n\x1a\ninst").decode("ascii")
+
+    def fake_request(method: str, url: str, json_payload=None, params=None, idempotency_key=None):
+        if url.endswith("/v1/institutions/catalog"):
+            return _mock_resp({"status": "OK", "total_verticals": 8, "verticals": []})
+        return _mock_resp(
+            {
+                "status": "INSTITUTION_CERTIFIED",
+                "vertical": url.split(":")[-1],
+                "dashboard_image": {"dashboard_png_base64": fake_png_b64},
+            }
+        )
+
+    monkeypatch.setattr(client, "_request", fake_request)
+
+    assert client.institutions.catalog()["total_verticals"] == 8
+    for method_name in (
+        "asset_manager_os",
+        "asset_servicer_os",
+        "bank_broker_os",
+        "corporate_treasury_os",
+        "insurer_alm_os",
+        "pension_ldi_os",
+        "private_markets_os",
+        "wealth_manager_os",
+    ):
+        res = getattr(client.institutions, method_name)({"dummy": 1})
+        assert res["status"] == "INSTITUTION_CERTIFIED"
+
+    out_png = tmp_path / "inst.png"
+    res_p = client.institutions.show_charts("insurer_alm_os", {"dummy": 1}, save_path=str(out_png), show=False)
+    assert res_p["status"] == "INSTITUTION_CERTIFIED"
     assert out_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

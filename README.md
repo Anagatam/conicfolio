@@ -177,6 +177,26 @@ Compute bottom-up WACC (Hamada beta, synthetic rating, country risk premium, R&D
 
 See [`examples/corporate_valuation_cookbook.py`](examples/corporate_valuation_cookbook.py) for end-to-end usage across REST, Python SDK, and MCP.
 
+### Institutional Options OS & Dealer Microstructure Suite (`client.options`)
+
+19 certified derivatives pricing engines (`/v1/options:price`, `/v1/options:compare_models`, `/v1/options:implied_vol_surface`, `/v1/options:dashboard`) plus institutional multi-leg Strategy Builder with **Fat-Tailed Bates SVJ CVaR95 & SPAN stress** (`client.options.show_strategy_charts`), **Option Chain & Dealer Net GEX / Zero-Gamma Flip / Max Pain / Parity Arbitrage Scanner** (`client.options.show_chain_charts`), **Multi-Archetype Strategy Optimizer** (`client.options.optimize_strategy`), and **Convex QP Delta-Gamma-Vega Hedger** (`client.options.hedge_adjust`):
+
+<p align="center">
+  <img src="assets/folioquant_options_strategy.png" alt="conicfolio Options Strategy OS 6-panel dashboard" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/folioquant_options_chain_gex.png" alt="conicfolio Option Chain and Dealer GEX Microstructure OS 6-panel dashboard" width="100%">
+</p>
+
+### Complete 8-Vertical Institutional OS (`client.institutions`)
+
+Certified quantitative optimization & risk engines covering all 8 institutional verticals: **Asset Managers** (`asset_manager_os`), **Asset Servicers** (`asset_servicer_os`), **Banks & Brokers** (`bank_broker_os`), **Corporates** (`corporate_treasury_os`), **Insurers** (`insurer_alm_os`), **Pension Funds** (`pension_ldi_os`), **Private Markets** (`private_markets_os`), and **Wealth Managers** (`wealth_manager_os`) — each with strict Pydantic v2 schemas, SHA-256 receipts, MCP tools, and one-click PNG dashboards (`client.institutions.show_charts(...)`):
+
+<p align="center">
+  <img src="assets/folioquant_institutions_suite.png" alt="conicfolio 8-Vertical Institutional OS 6-panel dashboard" width="100%">
+</p>
+
 ### Universal AI-Agent Verification Firewall & Valuation-to-Portfolio Pipeline (`client.agents`)
 
 Plug `conicfolio` into **OpenAI, Anthropic Claude, Google Gemini, LangGraph, CrewAI, AutoGen, or MCP** as the deterministic mathematical proof layer that no probabilistic LLM can replace:
