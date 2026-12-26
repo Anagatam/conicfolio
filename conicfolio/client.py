@@ -87,14 +87,18 @@ def _request_with_retry(
     url: str,
     headers: Dict[str, str],
     json_payload: Optional[Dict[str, Any]] = None,
+    params: Optional[Dict[str, Any]] = None,
     timeout: float = 15.0,
     max_retries: int = 2,
     retry_on_429: bool = False,
 ) -> requests.Response:
     last_exc: Optional[Exception] = None
+    req_kwargs: Dict[str, Any] = {"json": json_payload, "headers": headers, "timeout": timeout}
+    if params is not None:
+        req_kwargs["params"] = params
     for attempt in range(max_retries + 1):
         try:
-            resp = requests.request(method, url, json=json_payload, headers=headers, timeout=timeout)
+            resp = requests.request(method, url, **req_kwargs)
         except requests.exceptions.RequestException as exc:
             last_exc = exc
             if attempt < max_retries:
@@ -190,6 +194,7 @@ class BaseAPIClient(BaseEstimator):
         method: str,
         url: str,
         json_payload: Optional[Dict[str, Any]] = None,
+        params: Optional[Dict[str, Any]] = None,
         idempotency_key: Optional[str] = None,
     ) -> requests.Response:
         resp = _request_with_retry(
@@ -197,6 +202,7 @@ class BaseAPIClient(BaseEstimator):
             url,
             headers=self._build_headers(idempotency_key=idempotency_key),
             json_payload=json_payload,
+            params=params,
             timeout=self.timeout,
             max_retries=self.max_retries,
             retry_on_429=self.retry_on_429,
