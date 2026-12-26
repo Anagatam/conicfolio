@@ -371,3 +371,31 @@ def test_public_sdk_backtest_resource(mock_req):
         ("POST", "https://api.conicfolio.com/v1/backtest:capacity"),
         ("POST", "https://api.conicfolio.com/v1/backtest:stress"),
     ]
+
+
+@patch("conicfolio.client.BaseAPIClient._request")
+def test_folioquant_discovery_autopilot_and_goal_plan_sdk(mock_req: MagicMock) -> None:
+    seen: list[tuple[str, str]] = []
+
+    def _side_effect(method: str, url: str, **_kwargs):
+        seen.append((method, url))
+        resp = MagicMock()
+        resp.status_code = 200
+        resp.headers = {"content-type": "application/json"}
+        resp.json.return_value = {"status": "OPTIMAL_VERIFIED"}
+        return resp
+
+    mock_req.side_effect = _side_effect
+    client = sdk.ConicFolioClient(api_key="cf_test_key", base_url="https://api.conicfolio.com")
+
+    assert client.folioquant_catalog(persona="amc_and_mutual_fund", audience="non_tech")["status"] == "OPTIMAL_VERIFIED"
+    assert client.folioquant_recommend("SEBI 25% redemption stress")["status"] == "OPTIMAL_VERIFIED"
+    assert client.folioquant_autopilot({"goal": "balanced_growth", "expected_returns": [0.1, 0.12], "covariance_matrix": [[0.04, 0.01], [0.01, 0.05]]})["status"] == "OPTIMAL_VERIFIED"
+    assert client.folioquant_goal_plan({"initial_corpus": 5e6, "target_corpus": 3e7, "horizon_years": 12})["status"] == "OPTIMAL_VERIFIED"
+
+    assert seen == [
+        ("GET", "https://api.conicfolio.com/v1/folioquant/catalog"),
+        ("POST", "https://api.conicfolio.com/v1/folioquant:recommend"),
+        ("POST", "https://api.conicfolio.com/v1/folioquant:autopilot"),
+        ("POST", "https://api.conicfolio.com/v1/folioquant:goal_plan"),
+    ]

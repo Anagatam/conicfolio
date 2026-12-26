@@ -1615,3 +1615,52 @@ class ConicFolioClient(BaseAPIClient):
     def portfolio_etf_basket(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
         """Optimize AMC ETF custom creation/redemption baskets & tax-free heartbeats via POST /v1/portfolio:etf_basket."""
         return self._post_portfolio_endpoint("/v1/portfolio:etf_basket", payload, idempotency_key=idempotency_key)
+
+    def folioquant_catalog(
+        self,
+        *,
+        persona: Optional[str] = None,
+        pillar: Optional[str] = None,
+        audience: str = "all",
+        query: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Discover all FolioQuant features grouped by persona & pillar via GET /v1/folioquant/catalog."""
+        params: Dict[str, Any] = {"audience": audience}
+        if persona is not None:
+            params["persona"] = persona
+        if pillar is not None:
+            params["pillar"] = pillar
+        if query is not None:
+            params["q"] = query
+        raw = self._request("GET", f"{self.root}/v1/folioquant/catalog", params=params).json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def folioquant_recommend(
+        self,
+        query: str,
+        *,
+        persona: Optional[str] = None,
+        audience: str = "all",
+        top_k: int = 4,
+    ) -> Dict[str, Any]:
+        """Describe a financial goal in plain English to get matched FolioQuant endpoints & starter payloads."""
+        body: Dict[str, Any] = {"query": query, "audience": audience, "top_k": int(top_k)}
+        if persona is not None:
+            body["persona"] = persona
+        return self._post_portfolio_endpoint("/v1/folioquant:recommend", body)
+
+    def folioquant_autopilot(
+        self,
+        payload: Dict[str, Any],
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Run dual-audience FolioQuant Autopilot (CVaR-DRO + Risk Parity + MVO + stress tests + plain-English summary)."""
+        return self._post_portfolio_endpoint("/v1/folioquant:autopilot", payload, idempotency_key=idempotency_key)
+
+    def folioquant_goal_plan(
+        self,
+        payload: Dict[str, Any],
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Run heavy-tailed Student-t Monte Carlo wealth, SIP & safe-withdrawal-rate planner via POST /v1/folioquant:goal_plan."""
+        return self._post_portfolio_endpoint("/v1/folioquant:goal_plan", payload, idempotency_key=idempotency_key)
