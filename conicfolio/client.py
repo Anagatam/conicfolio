@@ -345,6 +345,11 @@ _RECOGNIZED_STATUSES = frozenset(
         "CERTIFIED_DECISION",
         "VALUATION_CERTIFIED",
         "VALUATION_MODEL_CERTIFIED",
+        "OPTION_CERTIFIED",
+        "SURFACE_CERTIFIED",
+        "DASHBOARD_CERTIFIED",
+        "ARBITRAGE_WARNING",
+        "OK",
         "PLAN_CERTIFIED",
         "FIREWALL_CERTIFIED",
         "PIPELINE_CERTIFIED",
@@ -1467,6 +1472,68 @@ class _BacktestResource:
         return self._post("/v1/backtest:optimize_params", params, idempotency_key=idempotency_key)
 
 
+class _OptionsResource:
+    """Thin-client wrapper for conicfolio Institutional Option Valuation (`/v1/options:*`, 19 models)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def models(self) -> Dict[str, Any]:
+        """List all 19 supported option valuation models via GET /v1/options/models."""
+        raw = self._client._request("GET", f"{self._client.root}/v1/options/models").json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def price(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Price an option across any of the 19 analytical, PDE, lattice, Fourier-COS, or MC models via POST /v1/options:price."""
+        return self._client._post_portfolio_endpoint("/v1/options:price", payload, idempotency_key=idempotency_key)
+
+    def compare_models(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Triangulate option value across 8 models (BSM, CRR, PDE, Heston, Bates, Merton, VG, SABR) via POST /v1/options:compare_models."""
+        return self._client._post_portfolio_endpoint("/v1/options:compare_models", payload, idempotency_key=idempotency_key)
+
+    def implied_vol_surface(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Calibrate SABR/SVI volatility surfaces, audit Durrleman/calendar no-arbitrage, and extract Dupire local vol via POST /v1/options:implied_vol_surface."""
+        return self._client._post_portfolio_endpoint("/v1/options:implied_vol_surface", payload, idempotency_key=idempotency_key)
+
+    def dashboard(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """Default all-in-one 6-panel institutional option analytics & chart dashboard via POST /v1/options:dashboard."""
+        return self._client._post_portfolio_endpoint("/v1/options:dashboard", payload, idempotency_key=idempotency_key)
+
+    def show_charts(
+        self,
+        payload: Dict[str, Any],
+        *,
+        save_path: Optional[str] = None,
+        show: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Default convenience function: fetches the 6-panel institutional option dashboard PNG + analytics, optionally saves to `save_path`, and displays it."""
+        import base64 as _b64
+        import io as _io
+
+        res = self.dashboard({**payload, "include_charts_base64": True}, idempotency_key=idempotency_key)
+        b64_str = (res.get("dashboard_image") or {}).get("master_dashboard_png_base64")
+        if isinstance(b64_str, str) and b64_str:
+            png_bytes = _b64.b64decode(b64_str.encode("ascii"))
+            if save_path:
+                with open(save_path, "wb") as fh:
+                    fh.write(png_bytes)
+            if show:
+                try:
+                    import matplotlib.image as _mpimg
+                    import matplotlib.pyplot as _plt
+
+                    img = _mpimg.imread(_io.BytesIO(png_bytes), format="png")
+                    fig, ax = _plt.subplots(figsize=(16, 10))
+                    ax.imshow(img)
+                    ax.axis("off")
+                    _plt.tight_layout(pad=0.1)
+                    _plt.show()
+                except Exception:
+                    pass
+        return res
+
+
 class ConicFolioClient(BaseAPIClient):
     """
     Unified Stripe-style SDK Client for the ConicFolio Optimization Platform:
@@ -1499,6 +1566,7 @@ class ConicFolioClient(BaseAPIClient):
         )
         self.portfolio = _PortfolioResource(self)
         self.valuation = _ValuationResource(self)
+        self.options = _OptionsResource(self)
         self.factors = _FactorsResource(self)
         self.backtest = _BacktestResource(self)
         self.agents = _AgentsResource(self)

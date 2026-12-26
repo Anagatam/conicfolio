@@ -102,3 +102,41 @@ def test_agents_resource_routes_tools_firewall_and_pipeline(monkeypatch: pytest.
     )
     assert pipe["status"] == "PIPELINE_CERTIFIED"
     assert calls[2][1].endswith("/v1/portfolio:valuation_to_portfolio")
+
+
+def test_options_resource_routes_and_show_charts(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    import base64
+
+    client = ConicFolioClient(
+        api_key="cf_test_key",
+        endpoint_url="https://api.conicfolio.com/v1/optimize/solve",
+    )
+    calls: list[tuple[str, str, dict]] = []
+    fake_png_b64 = base64.b64encode(b"\x89PNG\r\n\x1a\nfake").decode("ascii")
+
+    def fake_request(method: str, url: str, json_payload=None, params=None, idempotency_key=None):
+        calls.append((method, url, dict(json_payload or {})))
+        if url.endswith("/v1/options/models"):
+            return _mock_resp({"status": "OK", "total_models": 19, "models": []})
+        if url.endswith("/v1/options:dashboard"):
+            return _mock_resp(
+                {
+                    "status": "DASHBOARD_CERTIFIED",
+                    "dashboard_image": {"panel_count": 6, "master_dashboard_png_base64": fake_png_b64},
+                }
+            )
+        if url.endswith("/v1/options:implied_vol_surface"):
+            return _mock_resp({"status": "SURFACE_CERTIFIED", "butterfly_arbitrage_free": True})
+        return _mock_resp({"status": "OPTION_CERTIFIED", "price": 12.34})
+
+    monkeypatch.setattr(client, "_request", fake_request)
+
+    assert client.options.models()["total_models"] == 19
+    assert client.options.price({"model": "heston", "spot": 100.0, "strike": 100.0})["status"] == "OPTION_CERTIFIED"
+    assert client.options.compare_models({"spot": 100.0, "strike": 100.0, "maturity": 1.0})["status"] == "OPTION_CERTIFIED"
+    assert client.options.implied_vol_surface({"spot": 100.0, "slices": []})["status"] == "SURFACE_CERTIFIED"
+
+    out_png = tmp_path / "dash.png"
+    res = client.options.show_charts({"spot": 100.0, "strike": 100.0, "maturity": 1.0}, save_path=str(out_png), show=False)
+    assert res["status"] == "DASHBOARD_CERTIFIED"
+    assert out_png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

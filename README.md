@@ -220,6 +220,18 @@ A compiled safe-Rust (`#![deny(unsafe_code)]`) event-driven backtest & research 
 
 See [`examples/institutional_backtest_cookbook.py`](examples/institutional_backtest_cookbook.py) for the complete runnable script.
 
+### Institutional Derivatives, Advanced Option Valuation & 6-Panel Chart Dashboard (`client.options`)
+
+Cleanly separated from corporate DCF, `client.options` provides 19 deterministic & stochastic-process option valuation engines plus a default one-line 6-panel chart dashboard:
+
+- **`client.options.price(...)`**: Black–Scholes–Merton (1st/2nd/3rd-order Greeks: Vanna, Volga, Charm, Speed, Zomma, Color), Bachelier Normal (negative rates/spreads), Black-76, Garman–Kohlhagen FX, CRR/Trinomial lattices, Crank–Nicolson + Rannacher PDE (PSOR American), Heston Stochastic Vol & Bates SVJ (cancellation-free COS Fourier), Merton Jump-Diffusion, Variance Gamma Lévy, SABR, Dupire Local Vol PDE, Longstaff–Schwartz LSM, Reiner–Rubinstein Barriers (In–Out Parity), Arithmetic Asian (Kemna–Vorst Control Variate), Lookbacks, Digitals, and Multi-Asset Basket/Rainbow/Autocallable Notes.
+- **`client.options.implied_vol_surface(...)` & `.compare_models(...)`**: Machine-precision `1e-13` IV inversion, SABR & Gatheral SVI calibration, Durrleman butterfly & calendar no-arbitrage audits, Dupire local volatility grids, and 8-model cross-valuation triangulation.
+- **`client.options.show_charts(...)` / `.dashboard(...)`**: Default one-call function returning all 6 institutional charts (Payoff/P&L, Higher-Order Greeks, 8-Model Spread, SABR/SVI/Dupire Smile, 7×7 Spot × Vol P&L Heatmap, and Breeden–Litzenberger Fat-Tail Terminal Density).
+
+<p align="center">
+  <img src="assets/folioquant_options_suite.png" alt="conicfolio Derivatives OS: 6-Panel Option Analytics Dashboard (Payoff/P&L, Higher-Order Greeks, 8-Model Cross-Valuation, SABR/SVI/Dupire Smile, Spot x Vol Heatmap, and Breeden-Litzenberger Terminal Density)" width="100%">
+</p>
+
 ---
 
 ## Quickstart
