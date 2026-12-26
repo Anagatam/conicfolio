@@ -362,6 +362,10 @@ def test_public_sdk_backtest_resource(mock_req):
     assert client.backtest.cpcv(strategy_returns=[[0.01, -0.01]] * 30)["status"] == "BACKTEST_VERIFIED"
     assert client.backtest.capacity(close=[[100.0]] * 5, target_weights=[[1.0]] * 5, volume=[[1e6]] * 5)["status"] == "BACKTEST_VERIFIED"
     assert client.backtest.stress(close=[[100.0]] * 5, target_weights=[[1.0]] * 5)["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.derivatives(n_bars=10)["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.microstructure(open_prices=[100.0, 101.0], high_prices=[102.0, 102.0], low_prices=[99.0, 100.0], close_prices=[101.0, 101.5], volumes=[1e5, 1e5], orders=[{"quantity": 100}])["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.tax_fx_ledger(close=[[100.0]] * 3, target_weights=[[1.0]] * 3)["status"] == "BACKTEST_VERIFIED"
+    assert client.backtest.optimize_params(close=[[100.0, 50.0]] * 60)["status"] == "BACKTEST_VERIFIED"
 
     assert seen == [
         ("GET", "https://api.conicfolio.com/v1/backtest/presets"),
@@ -370,6 +374,10 @@ def test_public_sdk_backtest_resource(mock_req):
         ("POST", "https://api.conicfolio.com/v1/backtest:cpcv"),
         ("POST", "https://api.conicfolio.com/v1/backtest:capacity"),
         ("POST", "https://api.conicfolio.com/v1/backtest:stress"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:derivatives"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:microstructure"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:tax_fx_ledger"),
+        ("POST", "https://api.conicfolio.com/v1/backtest:optimize_params"),
     ]
 
 

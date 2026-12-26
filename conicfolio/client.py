@@ -1386,6 +1386,22 @@ class _BacktestResource:
         """Replay strategy across Liquidity Freeze, Vol/Gap Shock, Borrow Squeeze, and Execution Latency institutional stress regimes."""
         return self._post("/v1/backtest:stress", params, idempotency_key=idempotency_key)
 
+    def derivatives(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run multi-asset options (BS/Bachelier + delta-hedge + expiry), futures rolls/variation-margin & bond coupon backtest."""
+        return self._post("/v1/backtest:derivatives", params, idempotency_key=idempotency_key)
+
+    def microstructure(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Simulate market/limit/stop-limit/MOO/MOC/TWAP/VWAP/Almgren-Chriss orders with Implementation Shortfall attribution."""
+        return self._post("/v1/backtest:microstructure", params, idempotency_key=idempotency_key)
+
+    def tax_fx_ledger(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run multi-currency cashbook, FX translation P&L & statutory India (STCG/LTCG/STT) / US (wash-sale) FIFO tax ledger."""
+        return self._post("/v1/backtest:tax_fx_ledger", params, idempotency_key=idempotency_key)
+
+    def optimize_params(self, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
+        """Run CPCV-guarded walk-forward hyperparameter sweep gated by PBO & Deflated Sharpe Ratio."""
+        return self._post("/v1/backtest:optimize_params", params, idempotency_key=idempotency_key)
+
 
 class ConicFolioClient(BaseAPIClient):
     """
