@@ -1660,6 +1660,344 @@ class _InstitutionsResource:
         return res
 
 
+class _VerticalsResource:
+    """Thin-client discovery & charting helper across all 12 non-FolioQuant industry verticals."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def catalog(self) -> Dict[str, Any]:
+        """Discover all 12 ConicFolio industry verticals, 33 endpoints & MCP tools via GET /v1/verticals/catalog."""
+        raw = self._client._request("GET", f"{self._client.root}/v1/verticals/catalog").json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def show_charts(
+        self,
+        endpoint_path: str,
+        payload: Dict[str, Any],
+        *,
+        save_path: Optional[str] = None,
+        show: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Call any vertical POST endpoint with `include_charts_base64=True`, optionally save & show its executive PNG."""
+        path = endpoint_path if endpoint_path.startswith("/") else f"/{endpoint_path}"
+        res = self._client._post_portfolio_endpoint(path, {**payload, "include_charts_base64": True}, idempotency_key=idempotency_key)
+        _OptionsResource._save_and_show_b64_png(
+            (res.get("dashboard_image") or {}).get("dashboard_png_base64"),
+            save_path=save_path,
+            show=show,
+        )
+        return res
+
+
+class _FoodResource:
+    """Thin-client wrapper for Food, Beverage, Cold-Chain & India Q-Commerce Dark-Store OS (`/v1/food/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def coldchain(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/coldchain:optimize", payload, idempotency_key=idempotency_key)
+
+    def recipe_blend(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/recipe:blend", payload, idempotency_key=idempotency_key)
+
+    def route(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/route:optimize", payload, idempotency_key=idempotency_key)
+
+    def schedule(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/schedule:optimize", payload, idempotency_key=idempotency_key)
+
+    def network(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/network:optimize", payload, idempotency_key=idempotency_key)
+
+    def xray(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/xray", payload, idempotency_key=idempotency_key)
+
+    def india_darkstore_mesh(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/india:darkstore-mesh", payload, idempotency_key=idempotency_key)
+
+    def india_intraday_waves(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/india:intraday-waves", payload, idempotency_key=idempotency_key)
+
+    def india_dispatch_batch(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/india:dispatch-batch", payload, idempotency_key=idempotency_key)
+
+    def india_siting(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/india:siting", payload, idempotency_key=idempotency_key)
+
+    def india_xray(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/food/india:xray", payload, idempotency_key=idempotency_key)
+
+
+class _RoutingResource:
+    """Thin-client wrapper for SwiftRoute Logistics, CVRPTW, PDPTW & EV Fleet OS (`/v1/routing/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def vrptw(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/routing/vrptw:optimize", payload, idempotency_key=idempotency_key)
+
+    def pdptw(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/routing/pdptw:optimize", payload, idempotency_key=idempotency_key)
+
+    def ev(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/routing/ev:optimize", payload, idempotency_key=idempotency_key)
+
+    def last_mile(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/routing/last-mile:dispatch", payload, idempotency_key=idempotency_key)
+
+    def fleet(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/routing/fleet:optimize", payload, idempotency_key=idempotency_key)
+
+    def ev_fleet(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/routing/ev-fleet:optimize", payload, idempotency_key=idempotency_key)
+
+
+class _GridResource:
+    """Thin-client wrapper for GridPulse Energy AC-OPF & BESS OS (`/v1/grid/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def acopf(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/grid/acopf:dispatch", payload, idempotency_key=idempotency_key)
+
+
+class _SupplyChainResource:
+    """Thin-client wrapper for FlowNet Supply Chain MEIO & Cold-Chain OS (`/v1/supply-chain/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def inventory(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/supply-chain/inventory:optimize", payload, idempotency_key=idempotency_key)
+
+    def cold_chain(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/supply-chain/cold-chain:optimize", payload, idempotency_key=idempotency_key)
+
+
+class _PackingResource:
+    """Thin-client wrapper for PackForge 3D Container & 2D Cutting-Stock OS (`/v1/packing/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def container_3d(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/packing/container-3d:solve", payload, idempotency_key=idempotency_key)
+
+    def cutting_stock(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/packing/cutting-stock:solve", payload, idempotency_key=idempotency_key)
+
+
+class _ComputeResource:
+    """Thin-client wrapper for PackForge AI/Compute GPU Cluster Packing OS (`/v1/compute/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def gpu_packing(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/compute/gpu-packing:solve", payload, idempotency_key=idempotency_key)
+
+
+class _ManufacturingResource:
+    """Thin-client wrapper for FabFlow Manufacturing Flexible Job-Shop OS (`/v1/manufacturing/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def job_shop(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/manufacturing/job-shop:schedule", payload, idempotency_key=idempotency_key)
+
+
+class _PricingResource:
+    """Thin-client wrapper for PriceCurve Markdown & Media-Mix (MMM) OS (`/v1/pricing/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def markdown(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/pricing/markdown:optimize", payload, idempotency_key=idempotency_key)
+
+    def media_mix(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/pricing/media-mix:optimize", payload, idempotency_key=idempotency_key)
+
+
+class _SchedulingResource:
+    """Thin-client wrapper for RosterCraft Workforce, Surgical OR & Transit OS (`/v1/scheduling/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def workforce(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/scheduling/workforce:solve", payload, idempotency_key=idempotency_key)
+
+    def surgical_or(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/scheduling/surgical-or:solve", payload, idempotency_key=idempotency_key)
+
+    def transit(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/scheduling/transit:solve", payload, idempotency_key=idempotency_key)
+
+
+class _ProcessResource:
+    """Thin-client wrapper for RefinOpt Chemical & Refinery Blending OS (`/v1/process/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def blending(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/process/blending:solve", payload, idempotency_key=idempotency_key)
+
+
+class _NetworksResource:
+    """Thin-client wrapper for AeroLink Telecom, Cloud & Satellite Networks OS (`/v1/networks/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def allocate(self, mode: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint(f"/v1/networks/{mode}:allocate", payload, idempotency_key=idempotency_key)
+
+
+class _CreditResource:
+    """Thin-client wrapper for Parama Credit & Lending RAROC Book OS (`/v1/credit:*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def optimize_book(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/credit:optimize_book", payload, idempotency_key=idempotency_key)
+
+    def underwrite_and_allocate(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        return self._client._post_portfolio_endpoint("/v1/credit:underwrite_and_allocate", payload, idempotency_key=idempotency_key)
+
+
+class _OrbitSatResource:
+    """Thin-client wrapper for OrbitSat Space, Constellations, Powered-Descent & SatCom (`/v1/orbitsat:*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def catalog(self) -> Dict[str, Any]:
+        """Discover all OrbitSat Space & Satellite engines via GET /v1/orbitsat/catalog."""
+        raw = self._client._request("GET", f"{self._client.root}/v1/orbitsat/catalog").json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def constellation_tasking(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Multi-satellite AEOS imaging & downlink scheduler via POST /v1/orbitsat:constellation_tasking."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:constellation_tasking", payload, idempotency_key=idempotency_key)
+
+    def powered_descent(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Lossless Convexification (LCvx) rocket powered-descent guidance via POST /v1/orbitsat:powered_descent."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:powered_descent", payload, idempotency_key=idempotency_key)
+
+    def conjunction_avoidance(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Orbital conjunction & debris Collision Avoidance Maneuver (CAM) via POST /v1/orbitsat:conjunction_avoidance."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:conjunction_avoidance", payload, idempotency_key=idempotency_key)
+
+    def rf_satcom_beam(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Anti-jam multi-beam SatCom & tactical RF link-budget optimizer via POST /v1/orbitsat:rf_satcom_beam."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:rf_satcom_beam", payload, idempotency_key=idempotency_key)
+
+    def rendezvous_rpo(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Autonomous 6-state CWH Spacecraft Rendezvous & Docking (RPO) via POST /v1/orbitsat:rendezvous_rpo."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:rendezvous_rpo", payload, idempotency_key=idempotency_key)
+
+    def station_keeping(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Low-Thrust Electric Propulsion Station-Keeping MPC via POST /v1/orbitsat:station_keeping."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:station_keeping", payload, idempotency_key=idempotency_key)
+
+    def oisl_routing(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Optical Inter-Satellite Link (OISL) Mega-Constellation Routing via POST /v1/orbitsat:oisl_routing."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:oisl_routing", payload, idempotency_key=idempotency_key)
+
+    def launch_rideshare(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Launch Vehicle Rideshare Manifest & Orbital Phasing via POST /v1/orbitsat:launch_rideshare."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:launch_rideshare", payload, idempotency_key=idempotency_key)
+
+    def walker_constellation(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Walker-Delta Constellation Design & Ground-Station Siting via POST /v1/orbitsat:walker_constellation."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:walker_constellation", payload, idempotency_key=idempotency_key)
+
+    def orbital_transfer(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """OrbitSat: Multi-Impulse Hohmann, Split-Inclination, Bi-Elliptic & Phasing Transfer via POST /v1/orbitsat:orbital_transfer."""
+        return self._client._post_portfolio_endpoint("/v1/orbitsat:orbital_transfer", payload, idempotency_key=idempotency_key)
+
+    def show_charts(
+        self,
+        engine_endpoint: str,
+        payload: Dict[str, Any],
+        *,
+        save_path: Optional[str] = None,
+        show: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Fetch executive 2-panel PNG dashboard + analytics from any `/v1/orbitsat:*` endpoint."""
+        return self._client.verticals.show_charts(engine_endpoint, payload, save_path=save_path, show=show, idempotency_key=idempotency_key)
+
+
+class _AeroLinkResource:
+    """Thin-client wrapper for AeroLink Aviation, Fleet Readiness, Airlift & Resilient Networks (`/v1/aerolink:*`, `/v1/networks/*`)."""
+
+    def __init__(self, client: "ConicFolioClient"):
+        self._client = client
+
+    def catalog(self) -> Dict[str, Any]:
+        """Discover all AeroLink Aviation, Fleet & Network engines via GET /v1/aerolink/catalog."""
+        raw = self._client._request("GET", f"{self._client.root}/v1/aerolink/catalog").json()
+        return _validate_api_response(raw, require_certificate=False)
+
+    def fleet_readiness(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: RAND METRIC fleet maintenance & multi-echelon LRU spares optimizer via POST /v1/aerolink:fleet_readiness."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:fleet_readiness", payload, idempotency_key=idempotency_key)
+
+    def airlift_mission(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: Strategic airlift mission routing & aircraft CG balance optimizer via POST /v1/aerolink:airlift_mission."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:airlift_mission", payload, idempotency_key=idempotency_key)
+
+    def tanker_refueling(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: Aerial Refueling Tanker & Receiver Co-Optimization (KARMA/AROE) via POST /v1/aerolink:tanker_refueling."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:tanker_refueling", payload, idempotency_key=idempotency_key)
+
+    def tail_mro_recovery(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: Integrated Tail Assignment, MRO Checks & IROPS Disruption Recovery via POST /v1/aerolink:tail_mro_recovery."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:tail_mro_recovery", payload, idempotency_key=idempotency_key)
+
+    def atfm_ground_delay(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: Air Traffic Flow Management (ATFM) & Ground Delay Program (GDP) via POST /v1/aerolink:atfm_ground_delay."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:atfm_ground_delay", payload, idempotency_key=idempotency_key)
+
+    def contrail_trajectory(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: 4D Fuel & Contrail-Avoidance Eco-Trajectory Optimizer via POST /v1/aerolink:contrail_trajectory."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:contrail_trajectory", payload, idempotency_key=idempotency_key)
+
+    def crew_pairing(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: Airline Crew Pairing & FAR 117 / DGCA FDTL Legality Set-Covering via POST /v1/aerolink:crew_pairing."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:crew_pairing", payload, idempotency_key=idempotency_key)
+
+    def utm_evtol_corridor(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: Urban Air Mobility (eVTOL) & UTM 4D Drone Corridor Deconfliction via POST /v1/aerolink:utm_evtol_corridor."""
+        return self._client._post_portfolio_endpoint("/v1/aerolink:utm_evtol_corridor", payload, idempotency_key=idempotency_key)
+
+    def allocate_network(self, mode: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
+        """AeroLink: Resilient N-1 aviation/telecom/satellite flow allocation via POST /v1/networks/{mode}:allocate."""
+        return self._client._post_portfolio_endpoint(f"/v1/networks/{mode}:allocate", payload, idempotency_key=idempotency_key)
+
+    def show_charts(
+        self,
+        engine_endpoint: str,
+        payload: Dict[str, Any],
+        *,
+        save_path: Optional[str] = None,
+        show: bool = True,
+        idempotency_key: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Fetch executive 2-panel PNG dashboard + analytics from any `/v1/aerolink:*` endpoint."""
+        return self._client.verticals.show_charts(engine_endpoint, payload, save_path=save_path, show=show, idempotency_key=idempotency_key)
+
+
 class ConicFolioClient(BaseAPIClient):
     """
     Unified Stripe-style SDK Client for the ConicFolio Optimization Platform:
@@ -1694,6 +2032,21 @@ class ConicFolioClient(BaseAPIClient):
         self.valuation = _ValuationResource(self)
         self.options = _OptionsResource(self)
         self.institutions = _InstitutionsResource(self)
+        self.verticals = _VerticalsResource(self)
+        self.food = _FoodResource(self)
+        self.routing = _RoutingResource(self)
+        self.grid = _GridResource(self)
+        self.supply_chain = _SupplyChainResource(self)
+        self.packing = _PackingResource(self)
+        self.compute = _ComputeResource(self)
+        self.manufacturing = _ManufacturingResource(self)
+        self.pricing = _PricingResource(self)
+        self.scheduling = _SchedulingResource(self)
+        self.process = _ProcessResource(self)
+        self.networks = _NetworksResource(self)
+        self.credit = _CreditResource(self)
+        self.orbitsat = _OrbitSatResource(self)
+        self.aerolink = _AeroLinkResource(self)
         self.factors = _FactorsResource(self)
         self.backtest = _BacktestResource(self)
         self.agents = _AgentsResource(self)
