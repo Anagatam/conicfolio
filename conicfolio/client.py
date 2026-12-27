@@ -1661,13 +1661,13 @@ class _InstitutionsResource:
 
 
 class _VerticalsResource:
-    """Thin-client discovery & charting helper across all 12 non-FolioQuant industry verticals."""
+    """Thin-client discovery & charting helper across all 18 canonical conicfolio Parama industry verticals."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
 
     def catalog(self) -> Dict[str, Any]:
-        """Discover all 12 ConicFolio industry verticals, 33 endpoints & MCP tools via GET /v1/verticals/catalog."""
+        """Discover all 18 canonical conicfolio Parama industry verticals, endpoints & MCP tools via GET /v1/verticals/catalog."""
         raw = self._client._request("GET", f"{self._client.root}/v1/verticals/catalog").json()
         return _validate_api_response(raw, require_certificate=False)
 
@@ -1767,7 +1767,7 @@ class _GridResource:
 
 
 class _SupplyChainResource:
-    """Thin-client wrapper for FlowNet Supply Chain MEIO & Cold-Chain OS (`/v1/supply-chain/*`)."""
+    """Thin-client wrapper for ChainFlow Supply Chain MEIO & FlowNet Cold-Chain (`/v1/supply-chain/*`)."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
@@ -1780,7 +1780,7 @@ class _SupplyChainResource:
 
 
 class _PackingResource:
-    """Thin-client wrapper for PackForge 3D Container & 2D Cutting-Stock OS (`/v1/packing/*`)."""
+    """Thin-client wrapper for PackCube 3D Container & 2D Cutting-Stock (`/v1/packing/*`)."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
@@ -1793,7 +1793,7 @@ class _PackingResource:
 
 
 class _ComputeResource:
-    """Thin-client wrapper for PackForge AI/Compute GPU Cluster Packing OS (`/v1/compute/*`)."""
+    """Thin-client wrapper for PodPack Cloud & GPU Cluster Packing (`/v1/compute/*`)."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
@@ -1803,7 +1803,7 @@ class _ComputeResource:
 
 
 class _ManufacturingResource:
-    """Thin-client wrapper for FabFlow Manufacturing Flexible Job-Shop OS (`/v1/manufacturing/*`)."""
+    """Thin-client wrapper for JobForge Manufacturing Flexible Job-Shop (`/v1/manufacturing/*`)."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
@@ -1813,7 +1813,7 @@ class _ManufacturingResource:
 
 
 class _PricingResource:
-    """Thin-client wrapper for PriceCurve Markdown & Media-Mix (MMM) OS (`/v1/pricing/*`)."""
+    """Thin-client wrapper for PriceCurve Markdown & MediaCone Media-Mix (`/v1/pricing/*`)."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
@@ -1826,7 +1826,7 @@ class _PricingResource:
 
 
 class _SchedulingResource:
-    """Thin-client wrapper for RosterCraft Workforce, Surgical OR & Transit OS (`/v1/scheduling/*`)."""
+    """Thin-client wrapper for ShiftPulse Workforce, SurgFlow OR & TransitSync (`/v1/scheduling/*`)."""
 
     def __init__(self, client: "ConicFolioClient"):
         self._client = client
