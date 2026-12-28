@@ -23,7 +23,7 @@
 [![Type Checking](https://img.shields.io/badge/typing-mypy-7C3AED.svg)](https://mypy-lang.org/)
 [![SLSA Provenance](https://img.shields.io/badge/SLSA-Level%203%20Signed-1D4ED8.svg)](https://github.com/Anagatam/conicfolio/releases)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
-[![Startup India DPIIT](https://img.shields.io/badge/Startup%20India%20DPIIT-DIPP158593-F26522.svg)](https://www.startupindia.gov.in/)
+[![Startup India DPIIT](https://img.shields.io/badge/Startup%20India%20DPIIT-DIPP158593-F26522.svg)](https://www.startupindia.gov.in/content/sih/en/block-chain-recognised-certificate.html?DIPP=DIPP158593)
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 
 **Predict what comes next with Krama. Lock the optimal move with Parama.**  
@@ -323,7 +323,7 @@ Connect **Claude Desktop, Cursor, Windsurf, Gemini, OpenAI, LangGraph, CrewAI, o
 ---
 
 <p align="center">
-  <a href="https://www.startupindia.gov.in/">
+  <a href="https://www.startupindia.gov.in/content/sih/en/block-chain-recognised-certificate.html?DIPP=DIPP158593">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/startup-india-dpiit-dark.png">
       <img alt="Startup India — DPIIT Recognized Startup" src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/startup-india-dpiit.png" height="26">
