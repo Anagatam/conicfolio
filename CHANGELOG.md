@@ -2,7 +2,14 @@
 
 All notable changes to the `conicfolio` public SDK & Cookbook will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Starting with **`2026.12.0`**, `conicfolio` uses **Calendar Versioning (`YYYY.MM.PATCH`)** across PyPI, the Cloud API, Rust `conicfolio_native`, and the Official MCP Registry (HTTP routes remain stable at `/v1/...`). Earlier `6.x` releases (`6.0.1`–`6.2.0`) marked the initial public launch of the unified compiled-Rust Parama + Krama architecture following the legacy Python-only `2.9.0` SDK.
+
+## [2026.12.0] - 2026-12-28
+
+### Changed
+- **Calendar Versioning (`YYYY.MM.PATCH`):** Adopted `2026.12.0` across PyPI, `conicfolio.__version__`, `CITATION.cff`, `server.json` (Official MCP Registry `io.github.Anagatam/conicfolio`), and the Cloud API (`/health`, OpenAPI, `/mcp`).
+- **18-Industry Discovery & Benchmarks:** Updated `README.md`, `llms.txt`, and `pyproject.toml` metadata with live verified benchmarks across all 18 canonical Parama verticals (OrbitSat Mars LCvx `1.22 s`, OISL 24-node routing `40.1 ms`, Ka-band RF SatCom `1.33 ms`, RefinOpt LP `0.00e+00` vs SciPy HiGHS, FolioQuant Factor QP `0.126 ms`, and Krama pooled deep forecasting) plus `76` deduplicated MCP tools.
+- **Dynamic SLSA Provenance Naming:** Updated `.github/workflows/release-provenance.yml` to derive the `.intoto.jsonl` bundle filename dynamically from `pyproject.toml`.
 
 ## [6.2.0] - 2026-12-25
 

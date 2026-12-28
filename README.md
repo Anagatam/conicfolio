@@ -117,7 +117,7 @@ Every vertical below ships as a dedicated REST endpoint (`313` paths, `308` stri
 
 ## Verified Live Production & Cross-Pillar Benchmarks
 
-Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicfolio.com** (`v6.1.0`, zero-unsafe Rust core) with independent SciPy HiGHS, NumPy physics, and unscaled KKT verification:
+Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicfolio.com** (`2026.12.0`, zero-unsafe Rust core) with independent SciPy HiGHS, NumPy physics, and unscaled KKT verification:
 
 | Pillar · Workload | Vertical | Problem Scale | `conicfolio` | Independent Verification / Reference |
 |---|---|---|---:|---|
@@ -136,18 +136,18 @@ Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicf
 
 ---
 
-## FolioQuant v7 · Low-Latency Binary Transport, Diagnostics & Institutional OS
+## FolioQuant · Low-Latency Binary Transport, Diagnostics & Institutional OS
 
-FolioQuant v7 introduces a **3-layer deterministic solver router**, **CFPB v2 binary transport** with tenant-isolated **retained structural workspaces** (`POST /v1/portfolio:solveFast`), **$O(nk+k^2)$ Euler risk attribution & explainability** (`POST /v1/portfolio:diagnostics`), and **5 Safe-Rust Institutional Buy-Side & Wealth OS engines** (Hedge Pod Risk, PE/Credit Exact LP Waterfall, VC Preference Stack, AMC Redemption Slicer, and Multi-Entity Wealth/HUF/Trust Tax-Location).
+FolioQuant provides a **3-layer deterministic solver router**, **CFPB v2 binary transport** with tenant-isolated **retained structural workspaces** (`POST /v1/portfolio:solveFast`), **$O(nk+k^2)$ Euler risk attribution & explainability** (`POST /v1/portfolio:diagnostics`), and **8 Safe-Rust Institutional Buy-Side & Wealth OS engines** (Asset Managers, Asset Servicers, Banks & Brokers, Corporate Treasury, Insurers, Pension LDI, Private Markets, and Multi-Entity Wealth/HUF/Trust Tax-Location).
 
 *Live measured on Apple M4 (`1,000 × 16` Factor QP, 25 paired trials, full auth + SQLite WAL + KKT certification): Legacy JSON `23.70 ms` (`404 KiB`) → CFPB v2 Full Binary **`3.80 ms`** (`6.24×` faster) → Retained Workspace Incremental **`3.40 ms`** (`6.97×` faster, `8.1 KiB`, **`-98.0%` payload**). Warm engine scales to `5,000` assets in **`2.31 ms`**.*
 
 <p align="center">
-  <img src="assets/benchmark_speed_comparison.png" alt="FolioQuant v7 verified end-to-end API latency, CFPB v2 payload compression, and 5,000-asset scaling curve" width="100%">
+  <img src="assets/benchmark_speed_comparison.png" alt="FolioQuant verified end-to-end API latency, CFPB v2 payload compression, and 5,000-asset scaling curve" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/folioquant_v7_intelligence_and_os.png" alt="FolioQuant v7 Euler risk attribution, PE/Credit exact LP liquidity frontier, and multi-entity wealth tax-location alpha" width="100%">
+  <img src="assets/folioquant_v7_intelligence_and_os.png" alt="FolioQuant Euler risk attribution, PE/Credit exact LP liquidity frontier, and multi-entity wealth tax-location alpha" width="100%">
 </p>
 
 ```python

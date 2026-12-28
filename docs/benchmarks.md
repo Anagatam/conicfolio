@@ -19,7 +19,7 @@ Measured live on a single-node **Apple Silicon ARM64 CPU**—reporting both sub-
 
 ---
 
-## FolioQuant v7 — Low-Latency API, CFPB v2 Binary Transport & Institutional OS
+## FolioQuant — Low-Latency API, CFPB v2 Binary Transport & Institutional OS
 
 Measured live on **Apple M4 (1 thread, `CONICFOLIO_FACTOR_NEWTON_MODE=auto`)** with full authentication, bounded timeout isolation, atomic SQLite WAL metering, and independent KKT verification enabled on every call:
 
@@ -31,9 +31,9 @@ Measured live on **Apple M4 (1 thread, `CONICFOLIO_FACTOR_NEWTON_MODE=auto`)** w
 | **1,000 × 16 Factor QP** (25 paired trials) | CFPB v2 Retained Workspace (incremental) | **3.40 ms** | **8.1 KB** | **6.97×** · **`-98.0%` bytes** |
 | **Warm Factor Engine Scaling** (`k=16`, auto router) | `N = 100 / 500 / 1,000 / 2,500 / 5,000` | **0.18 / 0.34 / 0.56 / 1.20 / 2.31 ms** | In-memory | KKT verified (`≤ 1e-8`) |
 
-![FolioQuant v7 verified performance benchmark](assets/folioquant_v7_benchmark.png)
+![FolioQuant verified performance benchmark](assets/folioquant_v7_benchmark.png)
 
-![FolioQuant v7 Euler risk attribution and Institutional OS live runs](assets/folioquant_v7_intelligence_and_os.png)
+![FolioQuant Euler risk attribution and Institutional OS live runs](assets/folioquant_v7_intelligence_and_os.png)
 
 ---
 
