@@ -1,6 +1,6 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.anagatam/conicfolio",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Anagatam/conicfolio",
   "title": "conicfolio — 18-Industry Mathematical Optimization & Forecasting MCP Server",
   "description": "76 deduplicated deterministic optimization & conformal forecasting tools across 18 canonical industries: FolioQuant (portfolio, 10-tab DCF Excel, Bates SVJ options & GEX), OrbitSat (Mars LCvx, OISL, SatCom), AeroLink (tanker refueling, fleet readiness, crew pairing), GridPulse, SwiftRoute, RefinOpt, FlowNet, PodPack, WaveSlice & Krama.",
   "version": "6.2.0",
