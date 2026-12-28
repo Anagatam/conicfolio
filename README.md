@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/conicfolio-wordmark-dark.png">
-    <img alt="conicfolio" src="assets/conicfolio-wordmark.png" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/conicfolio-wordmark-dark.png">
+    <img alt="conicfolio" src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/conicfolio-wordmark.png" width="360">
   </picture>
 </p>
 
@@ -36,10 +36,10 @@ Every high-performing biological brain survives through a continuous closed loop
 
 Modern teams shatter that loop across disconnected tools. One pipeline outputs a single-number forecast with no uncertainty band. Another feeds those fragile point averages into spreadsheets or brittle rules—and only discovers the mistake after a stockout, thermal grid excursion, missed delivery window, or overtime cascade.
 
-**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It is built around **two core products**—**Krama** (Forecasting & Sequence Intelligence) and **Parama** (Certified Mathematical Optimization)—powering **18+ industry solutions** (including **`FolioQuant`** for institutional buy-side finance, **`GridPulse`** for energy grids, **`FlowNet`/`SwiftRoute`** for supply chain & fleet, and **`SurgFlow`/`ShiftPulse`** for healthcare) so uncertainty and operational constraints move together without loss. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
+**`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It is built around **two core products**—**Krama** (Conformal Forecasting & Sequence Intelligence) and **Parama** (Certified Mathematical Optimization)—powering **18 canonical industry verticals** across **Space & Aerospace (`OrbitSat`)**, **Aviation & Defense (`AeroLink`)**, **Power Grids (`GridPulse`)**, **Supply Chain & Cold-Chain (`ChainFlow`, `FlowNet`)**, **Fleet & EV Routing (`SwiftRoute`, `VoltRoute`)**, **Manufacturing & Packing (`JobForge`, `PackCube`)**, **Healthcare & Workforce (`SurgFlow`, `ShiftPulse`)**, **Telecom 5G & Cloud GPU (`WaveSlice`, `PodPack`)**, **Refining & Process (`RefinOpt`)**, **Retail, Ad-Tech & Transit (`PriceCurve`, `MediaCone`, `TransitSync`)**, and **Quantitative Finance (`FolioQuant`)**. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
 
 <p align="center">
-  <img src="assets/fig1-closed-loop-architecture.png" alt="Legacy fragmented pipelines versus the conicfolio unified closed-loop decision architecture" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/fig1-closed-loop-architecture.png" alt="Legacy fragmented pipelines versus the conicfolio unified closed-loop decision architecture" width="100%">
 </p>
 
 ---
@@ -53,13 +53,13 @@ Point forecasts hide risk until it breaks operations. **Krama** replaces single-
 *Real-world run 1 — Seasonal time-series: 24-month out-of-sample forecast on real monthly **NOAA Mauna Loa Observatory CO₂** observations (trained 1990–1999, evaluated on held-out 2000–2001 actuals).*
 
 <p align="center">
-  <img src="assets/fig2-krama-real-forecast.png" alt="Krama 24-month calibrated 9-decile forecast on real NOAA Mauna Loa CO2 data" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/fig2-krama-real-forecast.png" alt="Krama 24-month calibrated 9-decile forecast on real NOAA Mauna Loa CO2 data" width="100%">
 </p>
 
 *Real-world run 2 — Financial market volatility (through Dec 16, 2026): 21-trading-day out-of-sample calibrated 9-decile density cone on real daily **Nasdaq-100 ETF (`QQQ`)** closes (trained through Nov 16, 2026, evaluated on held-out Nov 17–Dec 16, 2026 actuals — `95.2%` empirical coverage (`20/21` days) on the `80%` calibrated risk band, `3.24%` MAPE, and `0` crossings in `174 ms`). Computation-only historical benchmark — not investment, financial, or trading advice.*
 
 <p align="center">
-  <img src="assets/fig2b-krama-market-cone.png" alt="Krama 21-trading-day calibrated density cone on real Nasdaq-100 ETF daily closes through Dec 16, 2026 (computation-only, not investment advice)" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/fig2b-krama-market-cone.png" alt="Krama 21-trading-day calibrated density cone on real Nasdaq-100 ETF daily closes through Dec 16, 2026 (computation-only, not investment advice)" width="100%">
 </p>
 
 ---
@@ -71,19 +71,19 @@ Knowing what might happen is only half the job—real operations must obey hard 
 *Real-world run 1 — Energy & Power Grids (`GridPulse`): certified optimal AC power dispatch across 19 load regimes on the standard **IEEE 14-Bus Power System** (`19/19 OPTIMAL_VERIFIED`, `0.000%` max optimality gap, `0.80 ms` median solve), transitioning cleanly from baseload to mid-merit and peaking units while accounting for nonlinear AC line losses.*
 
 <p align="center">
-  <img src="assets/fig4-parama-real-optimization.png" alt="Parama certified optimal AC power dispatch across real IEEE 14-Bus load regimes" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/fig4-parama-real-optimization.png" alt="Parama certified optimal AC power dispatch across real IEEE 14-Bus load regimes" width="100%">
 </p>
 
 *Real-world run 2 — Last-Mile Fleet Routing (`SwiftRoute`): certified 5-vehicle capacitated dispatch across **25 real Manhattan NYC landmark GPS coordinates** from a Midtown hub (`49.1 km` total fleet distance — **`20.6%` shorter** than a greedy nearest-neighbor baseline in `55.2 ms`).*
 
 <p align="center">
-  <img src="assets/fig4b-parama-manhattan-routing.png" alt="Parama certified multi-vehicle fleet routing network across 25 real Manhattan landmarks" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/fig4b-parama-manhattan-routing.png" alt="Parama certified multi-vehicle fleet routing network across 25 real Manhattan landmarks" width="100%">
 </p>
 
 *Real-world run 3 — Industrial Material Yield (`PackCube`): exact optimal cutting-pattern blueprint fulfilling **1,713 industrial roll orders** across 5 widths from `1,000 mm` master rolls (`496` rolls matching the theoretical integer lower bound, **`0.00%` proven optimality gap**, **`98.41%` material utilization**, solved in `0.76 ms`).*
 
 <p align="center">
-  <img src="assets/fig4c-parama-cutting-stock-layout.png" alt="Parama certified optimal 1D roll cutting layout across 1,713 industrial orders" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/fig4c-parama-cutting-stock-layout.png" alt="Parama certified optimal 1D roll cutting layout across 1,713 industrial orders" width="100%">
 </p>
 
 ---
@@ -136,124 +136,99 @@ Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicf
 
 ---
 
-## FolioQuant · Low-Latency Binary Transport, Diagnostics & Institutional OS
+## Live Industry Showcases Across All 18 Verticals
 
-FolioQuant provides a **3-layer deterministic solver router**, **CFPB v2 binary transport** with tenant-isolated **retained structural workspaces** (`POST /v1/portfolio:solveFast`), **$O(nk+k^2)$ Euler risk attribution & explainability** (`POST /v1/portfolio:diagnostics`), and **8 Safe-Rust Institutional Buy-Side & Wealth OS engines** (Asset Managers, Asset Servicers, Banks & Brokers, Corporate Treasury, Insurers, Pension LDI, Private Markets, and Multi-Entity Wealth/HUF/Trust Tax-Location).
+Every domain below runs through a dedicated, typed Python SDK namespace (`client.orbitsat`, `client.aerolink`, `client.grid`, `client.process`, `client.routing`, `client.food`, `client.packing`, `client.scheduling`, `client.manufacturing`, `client.compute`, `client.networks`, `client.pricing`, `client.portfolio`/`valuation`/`options`) and a corresponding REST & `/mcp` tool.
 
-*Live measured on Apple M4 (`1,000 × 16` Factor QP, 25 paired trials, full auth + SQLite WAL + KKT certification): Legacy JSON `23.70 ms` (`404 KiB`) → CFPB v2 Full Binary **`3.80 ms`** (`6.24×` faster) → Retained Workspace Incremental **`3.40 ms`** (`6.97×` faster, `8.1 KiB`, **`-98.0%` payload**). Warm engine scales to `5,000` assets in **`2.31 ms`**.*
+### 1. Space, Orbital Mechanics & SatCom (`OrbitSat` — 10 Engines)
 
-<p align="center">
-  <img src="assets/benchmark_speed_comparison.png" alt="FolioQuant verified end-to-end API latency, CFPB v2 payload compression, and 5,000-asset scaling curve" width="100%">
-</p>
+Solve Mars/lunar pinpoint landing via **Acikmese–Ploen Lossless Convexification (LCvx)** (`1.22 s` live, `0.00e+00 m` touchdown error), **24-node Walker-Delta N-1 resilient OISL laser mesh routing** (`40.1 ms` live, `5.06e-10` flow residual), **16-beam Ka-band anti-jam HTS RF SatCom water-filling** (`1.33 ms`, `< 1e-8` Shannon parity), AEOS constellation tasking, Foster $P_c$ debris conjunction avoidance, CWH docking RPO, station-keeping MPC, launch rideshare, and orbital transfers:
 
 <p align="center">
-  <img src="assets/folioquant_v7_intelligence_and_os.png" alt="FolioQuant Euler risk attribution, PE/Credit exact LP liquidity frontier, and multi-entity wealth tax-location alpha" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/orbitsat_mars_lcvx.png" alt="OrbitSat Mars MSL Acikmese-Ploen LCvx powered-descent trajectory and thrust profile" width="100%">
 </p>
 
 ```python
-# Retain structural factor model once, then stream low-latency forecast updates
-initial = client.portfolio.solve_fast(
-    expected_returns=mu_open,
-    factor_loadings=B,
-    factor_covariance=F,
-    specific_variances=D,
-    current_weights=w0,
-    max_turnover=0.10,
-    retain_workspace=True,
+# Mars MSL Pinpoint Powered Descent (LCvx SOCP)
+landing = client.orbitsat.powered_descent(
+    initial_position_m=[2000.0, 0.0, 1500.0],
+    initial_velocity_mps=[-100.0, 0.0, -75.0],
+    wet_mass_kg=1905.0, dry_mass_kg=1505.0, gravity_mps2=3.7114,
+    min_thrust_n=4972.0, max_thrust_n=13260.0, isp_s=225.0,
+    glide_slope_deg=4.0, n_steps=40, include_charts_base64=True,
 )
-rebal = client.portfolio.solve_fast(
-    workspace_id=initial["workspace_id"],
-    expected_returns=mu_intraday,
-)
-client.portfolio.release_workspace(initial["workspace_id"])
 ```
 
-See the complete runnable script in [`examples/folioquant_v7_solve_fast_and_workspaces.py`](examples/folioquant_v7_solve_fast_and_workspaces.py).
+### 2. Aviation, Defense Fleet & eVTOL UTM (`AeroLink` — 9 Engines)
 
-### Corporate & Asset Valuation Suite (13 Certified Models via `client.valuation`)
-
-Compute bottom-up WACC (Hamada beta, synthetic rating, country risk premium, R&D & lease capitalization), multi-stage **FCFF / FCFE / DDM / Bank Excess Return / LBO APV / Conglomerate SOTP**, **Real Options** with exact Greeks, **Fundamental & Peer-Regression Multiples**, **Safe-Rust Correlated Monte Carlo DCF** (`100,000` paths in `9.17 ms`), **Reverse DCF Market-Implied Growth** (`< 1e-12` error in `9 µs`), **Corporate Lifecycle Consistency Auditor**, and **Forward-Looking Implied ERP** — all independently certified with accounting reconciliation proofs:
+Co-optimize **boom vs. drogue aerial tanker refueling** (`KC-46`, `IL-78`, `A330 MRTT`) with hard interface compatibility, **RAND METRIC multi-echelon LRU spares readiness**, strategic airlift MTOW & CG `% MAC` balance, airline IROPS tail/MRO recovery, ATFM ground delay programs, 4D contrail-avoiding eco-trajectories, FAR 117 / DGCA crew pairing, eVTOL UTM corridors, and `0.40 ms` hub slot allocation:
 
 <p align="center">
-  <img src="assets/folioquant_valuation_suite.png" alt="FolioQuant Corporate & Asset Valuation Suite: Correlated Monte Carlo DCF, WACC vs Terminal Growth Sensitivity Grid, and Distressed Equity Real Option" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/aerolink_tanker_refueling.png" alt="AeroLink boom vs drogue aerial tanker refueling MILP dashboard" width="100%">
 </p>
 
-See [`examples/corporate_valuation_cookbook.py`](examples/corporate_valuation_cookbook.py) for end-to-end usage across REST, Python SDK, and MCP.
+```python
+# Boom-vs-Drogue Aerial Tanker Refueling (HiGHS MILP)
+mission = client.aerolink.tanker_refueling(
+    tankers=[
+        {"id": "KC-46A", "refueling_system": "boom", "transferable_fuel_kg": 96000},
+        {"id": "IL-78",  "refueling_system": "drogue", "transferable_fuel_kg": 85000},
+    ],
+    receivers=[
+        {"id": "F-35A",  "refueling_system": "boom", "fuel_required_kg": 14000},
+        {"id": "RAFALE", "refueling_system": "drogue", "fuel_required_kg": 12000},
+    ],
+    tracks=[{"id": "AR-NORTH", "distance_from_tanker_base_km": 420.0, "max_tankers": 2}],
+)
+```
 
-### Institutional Options OS & Dealer Microstructure Suite (`client.options`)
+### 3. Power Grids, Process Refining, Telecom 5G & Cloud GPU (`GridPulse`, `RefinOpt`, `WaveSlice`, `PodPack`)
 
-19 certified derivatives pricing engines (`/v1/options:price`, `/v1/options:compare_models`, `/v1/options:implied_vol_surface`, `/v1/options:dashboard`) plus institutional multi-leg Strategy Builder with **Fat-Tailed Bates SVJ CVaR95 & SPAN stress** (`client.options.show_strategy_charts`), **Option Chain & Dealer Net GEX / Zero-Gamma Flip / Max Pain / Parity Arbitrage Scanner** (`client.options.show_chain_charts`), **Multi-Archetype Strategy Optimizer** (`client.options.optimize_strategy`), and **Convex QP Delta-Gamma-Vega Hedger** (`client.options.hedge_adjust`):
+- **`client.grid.acopf(...)` (`GridPulse`):** Exact SOCP AC-OPF dispatch (`0.80 ms` on IEEE 14-Bus, `0.000%` gap) with 24h BESS arbitrage, nodal LMP duals, carbon limits, and `allow_negative_costs` curtailment guard.
+- **`client.process.blending(...)` (`RefinOpt`):** Minimum-cost refinery/chemical LP & chance-constrained SOCP (`0.00e+00` exact parity vs. SciPy HiGHS) with sulfur/octane shadow duals.
+- **`client.networks.allocate(...)` (`WaveSlice`):** Conic SLA-fair 5G network slicing (`0.982` Jain fairness, `<= 95%` congestion ceiling).
+- **`client.compute.gpu_packing(...)` (`PodPack`):** Exact MILP GPU/VRAM/vCPU cluster bin-packing across spot & on-demand nodes with anti-affinity spread.
+
+```python
+# Refinery Crude Blending with exact sulfur & octane shadow duals
+blend = client.process.blending(
+    feeds=[
+        {"name": "Sweet_Crude", "unit_cost": 80.0, "sulfur_pct": 0.4, "octane": 92.0, "max_supply": 600.0},
+        {"name": "Sour_Crude",  "unit_cost": 60.0, "sulfur_pct": 2.0, "octane": 86.0, "max_supply": 600.0},
+    ],
+    target_demand=500.0, max_sulfur_pct=1.2, min_octane=89.0,
+)
+```
+
+### 4. Supply Chain, Cold-Chain, Fleet/EV Routing & 3D Packing (`FlowNet`, `ChainFlow`, `SwiftRoute`, `VoltRoute`, `PackCube`)
+
+- **`client.food.*` (`FlowNet` — 12 engines):** Arrhenius spoilage cold-chain CVaR (`8.35 ms`), FEFO age-cohort inventory (`25.1×` speedup), CIP allergen changeover scheduling (`49.9×`), and pan-India 2,500+ dark-store lateral EV rebalancing & 10-min rider batching.
+- **`client.routing.*` (`SwiftRoute` & `VoltRoute`):** Compiled Rust HGS/ALNS CVRPTW/PDPTW (`20.6%` shorter routes across 25 Manhattan landmarks in `55.2 ms`) and nonlinear CC-CV EV fleet charging & SoC-safe routing.
+- **`client.supply_chain.inventory(...)` (`ChainFlow`):** Multi-echelon two-stage stochastic base-stock inventory with direct Krama forecast handoff.
+- **`client.packing.*` (`PackCube`):** Collision-free 3D container packing (gravity/fragile/CG checks) and exact 2D roll cutting stock (`98.41%` material yield, `0.00%` gap in `0.76 ms`).
+
+### 5. Healthcare, Manufacturing, Workforce, Retail & Transit (`SurgFlow`, `JobForge`, `ShiftPulse`, `PriceCurve`, `MediaCone`, `TransitSync`)
+
+- **`client.scheduling.surgical_or(...)` (`SurgFlow`) & `.workforce(...)` (`ShiftPulse`):** Exact CP-SAT operating-room block packing with sterile turnover & emergency buffers, plus zero-clopening clinician & crew shift rostering.
+- **`client.manufacturing.job_shop(...)` (`JobForge`):** Flexible Job-Shop Scheduling (FJSP) across alternative machines with sequence setups and maintenance windows.
+- **`client.pricing.markdown(...)` (`PriceCurve`) & `.media_mix(...)` (`MediaCone`):** Elasticity markdown pricing and exponential-cone Marketing Mix Modeling (Hill saturation + adstock carryover).
+- **`client.scheduling.transit(...)` (`TransitSync`):** Conflict-free multi-line corridor timetabling and headway synchronization.
 
 <p align="center">
-  <img src="assets/folioquant_options_strategy.png" alt="conicfolio Options Strategy OS 6-panel dashboard" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/hlt_parama_01_surgflow_gantt.png" alt="SurgFlow certified hospital operating-room CP-SAT schedule" width="49%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/ind_parama_02_jobforge_gantt.png" alt="JobForge certified flexible job-shop manufacturing schedule" width="49%">
 </p>
+
+### 6. Quantitative Finance, Valuation Excel & Derivatives (`FolioQuant` — Computation-Only)
+
+For buy-side quant teams, corporate finance, and risk desks, `FolioQuant` exposes sub-millisecond portfolio optimization (`0.126 ms` Factor QP, `5.68 ms` Exact Cardinality MIQP, CVaR-DRO, ADRPC, Risk Parity, CFPB v2 binary workspaces via `client.portfolio.solve_fast`), 10-tab live-formula Excel corporate/BFSI/REIT valuation workbooks (`client.valuation.full_model`), 19-model derivatives & Dealer GEX analytics (`client.options`), a 3,480-item global factor library (`client.factors`), CPCV-guarded event-driven backtesting (`client.backtest`), 8 institutional finance OS engines (`client.institutions`), and the AI-Agent Hallucination Firewall (`client.agents.verify_and_repair`).
 
 <p align="center">
-  <img src="assets/folioquant_options_chain_gex.png" alt="conicfolio Option Chain and Dealer GEX Microstructure OS 6-panel dashboard" width="100%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/benchmark_speed_comparison.png" alt="FolioQuant verified end-to-end API latency, CFPB v2 payload compression, and 5,000-asset scaling curve" width="49%">
+  <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/folioquant_options_suite.png" alt="FolioQuant 6-panel Options and Derivatives analytics dashboard" width="49%">
 </p>
 
-### Complete 8-Vertical Institutional OS (`client.institutions`)
-
-Certified quantitative optimization & risk engines covering all 8 institutional verticals: **Asset Managers** (`asset_manager_os`), **Asset Servicers** (`asset_servicer_os`), **Banks & Brokers** (`bank_broker_os`), **Corporates** (`corporate_treasury_os`), **Insurers** (`insurer_alm_os`), **Pension Funds** (`pension_ldi_os`), **Private Markets** (`private_markets_os`), and **Wealth Managers** (`wealth_manager_os`) — each with strict Pydantic v2 schemas, SHA-256 receipts, MCP tools, and one-click PNG dashboards (`client.institutions.show_charts(...)`):
-
-<p align="center">
-  <img src="assets/folioquant_institutions_suite.png" alt="conicfolio 8-Vertical Institutional OS 6-panel dashboard" width="100%">
-</p>
-
-### Universal AI-Agent Verification Firewall & Valuation-to-Portfolio Pipeline (`client.agents`)
-
-Plug `conicfolio` into **OpenAI, Anthropic Claude, Google Gemini, LangGraph, CrewAI, AutoGen, or MCP** as the deterministic mathematical proof layer that no probabilistic LLM can replace:
-
-- **`client.agents.get_tool_schemas(provider="openai" | "anthropic" | "gemini" | "mcp")`**: Native function-calling tool schemas for all 8 institutional engines (`GET /v1/agents/tools`).
-- **`client.agents.verify_and_repair(...)`**: Safe-Rust AI-Agent Hallucination Firewall (`0.038 ms` audit at `1,000 × 16`) that catches budget, position-cap, sector, hard-turnover, and `NaN` breaches, quantifies utility loss in bps/yr, and returns the KKT-certified repaired portfolio (`POST /v1/portfolio:verify_and_repair`).
-- **`client.agents.valuation_to_portfolio(...)`**: Closed-loop certified FCFF DCF + Rust Monte Carlo DCF → uncertainty-shrunk annualized alpha → KKT-certified portfolio sealed with a chained **Merkle SHA-256 proof** (`POST /v1/portfolio:valuation_to_portfolio`).
-
-<p align="center">
-  <img src="assets/folioquant_agent_firewall.png" alt="FolioQuant Safe-Rust Monte Carlo DCF scaling, AI-Agent Hallucination Firewall catches and KKT repairs, and Merkle Valuation-to-Portfolio Pipeline" width="100%">
-</p>
-
-See [`examples/agent_firewall_and_valuation_pipeline.py`](examples/agent_firewall_and_valuation_pipeline.py) for the runnable agent integration cookbook.
-
-### Global Quant Factor Library & Alpha Factory (12 Groups · 3,480 Addressable Items via `client.factors`)
-
-Generate **3,480 addressable global equity factor items** across **12 institutional groups** (72 base factors × multi-horizon families × 8 cross-sectional representations: Global Z-score, Barra Cap-Weighted Exposure, Sector-Neutral, **Joint Country + Sector WLS Neutral**, Percentile Rank, Decile, Quintile, and Acklam Rank-Gauss) plus **unlimited custom AST DSL formulas** — computed on demand in safe Rust with zero multi-terabyte static disk bloat:
-
-- **`client.factors.scores(...)`**: All 8 global representations in **`36.0 ms`** at `N = 1,000 × 252d`, strict Point-in-Time `filing_delay_days`, and **Symmetric Löwdin Orthogonalization** (`0.52 ms`, `max_corr = 2.2e-15`).
-- **`client.factors.risk_model(...)`**: Barra-style $\sqrt{\text{mcap}}$ WLS + EWMA + Newey–West HAC + Menchero–Orr–Wang Eigenfactor Adjustment + Hybrid Residual PCA producing strictly PD $(B, F, D)$ in **`37.0 ms`**.
-- **`client.factors.screen(...)` & `.alpha(...)`**: Multi-horizon IC/Rank-IC decay, Newey–West HAC $t$-stats, **Benjamini–Hochberg FDR + Deflated Sharpe Ratio (DSR)** overfitting firewall, turnover cost drag, and Grinold–Kahn expected returns.
-- **`client.factors.monitor(...)`, `.index(...)` & `.pipeline(...)`**: Live Factor Crowding Index (`0–100`), KKT-certified Smart-Beta indices, and closed-loop **Merkle SHA-256 Factor-to-Portfolio** optimization.
-
-<p align="center">
-  <img src="assets/folioquant_factor_library.png" alt="FolioQuant Global Quant Factor Library: Safe-Rust scaling, multi-horizon IC decay with Newey-West t-stats and DSR, and factor crowding radar" width="100%">
-</p>
-
-See [`examples/global_factor_library_cookbook.py`](examples/global_factor_library_cookbook.py) for the complete runnable script.
-
-### Institutional Event-Driven Backtest OS, 5-Stage KKT Framework & CPCV Overfitting Proof (`client.backtest`)
-
-A compiled safe-Rust (`#![deny(unsafe_code)]`) event-driven backtest & research verification suite built for Hedge Funds, AMCs, Prop Desks, and Family Offices — combining modular 5-stage Algorithm Framework workflows with institutional math guarantees:
-
-- **`client.backtest.run(...)`**: Strict zero-look-ahead OHLCV simulator with corporate actions (splits, dividends with WHT, delistings), T+N cash settlement, cash vs. Reg-T/Portfolio margin auto-deleveraging, ADV/POV partial fills with residual carryover, gap-through stops, 5-component friction (half-spread, Almgren–Chriss 3/2 nonlinear impact, broker commission + min ticket, exchange/STT tax, daily short borrow & margin interest), FIFO STCG/LTCG tax lots, MFE/MAE round-trip trade builder, and 2,000-path Politis–Romano stationary block-bootstrap 95% CIs.
-- **`client.backtest.framework(...)`**: Modular 5-stage `Universe → Alpha/Factor Library → KKT Convex Portfolio Construction → Vol-Targeting & Drawdown Risk → Safe-Rust Execution` sealed with a chained Merkle SHA-256 proof.
-- **`client.backtest.cpcv(...)`, `.capacity(...)` & `.stress(...)`**: Purged & embargoed Combinatorial Cross-Validation (CPCV) computing Probability of Backtest Overfitting (PBO) and Deflated Sharpe Ratio (DSR), exact AUM capacity decay sweeps ($1M → $1B+), and 5-regime institutional stress survival scorecards.
-
-<p align="center">
-  <img src="assets/folioquant_backtest_engine.png" alt="FolioQuant Institutional Backtest OS: 5-Stage KKT Framework, CPCV Overfitting Proof, and Strategy Capacity Decay" width="100%">
-</p>
-
-See [`examples/institutional_backtest_cookbook.py`](examples/institutional_backtest_cookbook.py) for the complete runnable script.
-
-### Institutional Derivatives, Advanced Option Valuation & 6-Panel Chart Dashboard (`client.options`)
-
-Cleanly separated from corporate DCF, `client.options` provides 19 deterministic & stochastic-process option valuation engines plus a default one-line 6-panel chart dashboard:
-
-- **`client.options.price(...)`**: Black–Scholes–Merton (1st/2nd/3rd-order Greeks: Vanna, Volga, Charm, Speed, Zomma, Color), Bachelier Normal (negative rates/spreads), Black-76, Garman–Kohlhagen FX, CRR/Trinomial lattices, Crank–Nicolson + Rannacher PDE (PSOR American), Heston Stochastic Vol & Bates SVJ (cancellation-free COS Fourier), Merton Jump-Diffusion, Variance Gamma Lévy, SABR, Dupire Local Vol PDE, Longstaff–Schwartz LSM, Reiner–Rubinstein Barriers (In–Out Parity), Arithmetic Asian (Kemna–Vorst Control Variate), Lookbacks, Digitals, and Multi-Asset Basket/Rainbow/Autocallable Notes.
-- **`client.options.implied_vol_surface(...)` & `.compare_models(...)`**: Machine-precision `1e-13` IV inversion, SABR & Gatheral SVI calibration, Durrleman butterfly & calendar no-arbitrage audits, Dupire local volatility grids, and 8-model cross-valuation triangulation.
-- **`client.options.show_charts(...)` / `.dashboard(...)`**: Default one-call function returning all 6 institutional charts (Payoff/P&L, Higher-Order Greeks, 8-Model Spread, SABR/SVI/Dupire Smile, 7×7 Spot × Vol P&L Heatmap, and Breeden–Litzenberger Fat-Tail Terminal Density).
-
-<p align="center">
-  <img src="assets/folioquant_options_suite.png" alt="conicfolio Derivatives OS: 6-Panel Option Analytics Dashboard (Payoff/P&L, Higher-Order Greeks, 8-Model Cross-Valuation, SABR/SVI/Dupire Smile, Spot x Vol Heatmap, and Breeden-Litzenberger Terminal Density)" width="100%">
-</p>
+See runnable cookbooks across domains in [`examples/`](examples/) and the **[36-Chart Real-Data Gallery](docs/gallery/index.md)**.
 
 ---
 

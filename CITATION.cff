@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "ConicFolio: Institutional Conic Portfolio Optimization SDK & Cookbook"
-message: "If you use ConicFolio or its conic optimization recipes in your research or production systems, please cite it using this metadata."
+title: "conicfolio: Multi-Industry Deterministic Mathematical Optimization & Conformal Forecasting Platform"
+message: "If you use conicfolio (Parama or Krama) in your research or production systems, please cite it using this metadata."
 type: software
 authors:
   - name: "Anagatam Technologies Private Limited"
@@ -8,12 +8,15 @@ authors:
 repository-code: "https://github.com/Anagatam/conicfolio"
 url: "https://conicfolio.com"
 license: Apache-2.0
-version: "2026.12.0"
+version: "2026.12.1"
 date-released: "2026-12-28"
 keywords:
+  - mathematical-optimization
   - conic-optimization
-  - portfolio-optimization
-  - second-order-cone-programming
-  - semidefinite-programming
-  - risk-parity
-  - distributionally-robust-optimization
+  - conformal-forecasting
+  - operations-research
+  - aerospace-guidance
+  - power-grid-acopf
+  - vehicle-routing
+  - supply-chain-optimization
+  - quantitative-finance

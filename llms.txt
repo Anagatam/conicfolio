@@ -1,4 +1,4 @@
-# conicfolio (2026.12.0 · Parama 18-Industry Optimization · FolioQuant · Krama Sequence AI)
+# conicfolio (2026.12.0 · Parama 18-Industry Optimization · Krama Sequence AI)
 
 > Deterministic mathematical optimization and conformal time-series forecasting cloud API & Apache-2.0 Python SDK by Anagatam Technologies. Pure-safe-Rust PyO3 core (`#![deny(unsafe_code)]`) powering 18 canonical industry verticals (310 REST paths, 308 strict Pydantic v2 schemas, 76 zero-duplicate MCP tools) with independent KKT / SHA-256 receipts, Heal-IIS conflict diagnostics, and zero-retention BYOD execution.
 

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "conicfolio"
-version = "2026.12.0"
-description = "Official Python SDK, CLI & MCP client for conicfolio: deterministic pure-safe-Rust optimization across 18 industries (FolioQuant finance/DCF Excel/options GEX, OrbitSat Mars LCvx/OISL/SatCom, AeroLink aviation/tanker refueling, GridPulse AC-OPF, SwiftRoute, RefinOpt, FlowNet) and Krama conformal forecasting."
+version = "2026.12.1"
+description = "Official Python SDK, CLI & MCP client for conicfolio: pure-safe-Rust deterministic optimization across 18 industries (Space & SatCom, Aviation & Defense, Power Grids, Supply Chain, Cold Chain, Fleet & EV Routing, Manufacturing, Healthcare, Telecom 5G, Cloud GPU, Refining, Retail & Quant Finance) and Krama conformal forecasting."
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [
@@ -53,9 +53,14 @@ keywords = [
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "Intended Audience :: Financial and Insurance Industry",
     "Intended Audience :: Science/Research",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Telecommunications Industry",
+    "Intended Audience :: Financial and Insurance Industry",
     "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
     "Programming Language :: Python :: 3",
 ]
 dependencies = [

@@ -4,6 +4,12 @@ All notable changes to the `conicfolio` public SDK & Cookbook will be documented
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Starting with **`2026.12.0`**, `conicfolio` uses **Calendar Versioning (`YYYY.MM.PATCH`)** across PyPI, the Cloud API, Rust `conicfolio_native`, and the Official MCP Registry (HTTP routes remain stable at `/v1/...`). Earlier `6.x` releases (`6.0.1`–`6.2.0`) marked the initial public launch of the unified compiled-Rust Parama + Krama architecture following the legacy Python-only `2.9.0` SDK.
 
+## [2026.12.1] - 2026-12-28
+
+### Changed
+- **Balanced 18-Industry PyPI, README & ReadTheDocs Positioning:** Rebalanced `README.md`, `pyproject.toml` description & classifiers (adding Manufacturing, Healthcare, Telecommunications, AI, and Physics), `CITATION.cff`, `llms.txt`, and `docs/api_reference.md` to showcase all 18 Parama verticals (`OrbitSat`, `AeroLink`, `GridPulse`, `RefinOpt`, `WaveSlice`, `PodPack`, `FlowNet`, `ChainFlow`, `SwiftRoute`, `VoltRoute`, `PackCube`, `SurgFlow`, `JobForge`, `ShiftPulse`, `PriceCurve`, `MediaCone`, `TransitSync`, `FolioQuant`) alongside `Krama`.
+- **Live-Solved Cross-Industry Charts & PyPI Rendering:** Added live-generated OrbitSat Mars MSL LCvx and AeroLink Boom-vs-Drogue Tanker Refueling PNG dashboards plus SurgFlow & JobForge Gantt charts, and converted all README image URLs to absolute HTTPS URLs for crisp rendering on PyPI.
+
 ## [2026.12.0] - 2026-12-28
 
 ### Changed
