@@ -88,48 +88,51 @@ Knowing what might happen is only half the job—real operations must obey hard 
 
 ---
 
-## All 18 Production Industries Covered by Parama
+## All 18 Canonical Production Industries Covered by Parama
 
-Every vertical below ships as a dedicated cloud endpoint with domain-native constraints, direct `Krama` uncertainty handoff, **`Certify-Parama`** optimality proofs, and **`Heal-IIS`** conflict diagnostics:
+Every vertical below ships as a dedicated REST endpoint (`313` paths, `308` strict Pydantic v2 `extra="forbid"` schemas, `0` untyped vertical array items), `76` zero-duplicate MCP tools, **`Certify-Parama`** SHA-256 optimality proofs, **`Heal-IIS`** conflict diagnostics, and one-click 2-panel executive PNGs (`output_format="png"` or `include_charts_base64=true`):
 
-| # | Industry Vertical | Engine | Real-World Operational Scope |
-| :-: | :--- | :--- | :--- |
-| **01** | **Energy & Power Grids** | `GridPulse` | AC power-flow dispatch, thermal & ramping unit commitment, and multi-period battery storage scheduling |
-| **02** | **Supply Chain & MEIO** | `FlowNet` | Capacitated facility placement, multi-echelon network flow, and safety stock driven by calibrated demand bands |
-| **03** | **Last-Mile Fleet Routing** | `SwiftRoute` | Multi-depot vehicle routing with delivery time windows, capacities, pickup-and-delivery limits, and route verification |
-| **04** | **Electric Vehicle Fleets** | `SwiftRoute-EV` | EV fleet routing with state-of-charge limits, charger selection, and nonlinear partial-charging schedules |
-| **05** | **Food & Cold-Chain** | `FoodChain` | Perishable shelf-life decay inventory, temperature-controlled routing, recipe blending, and food production scheduling |
-| **06** | **Municipal Public Transit** | `TransitSync` | Periodic timetable synchronization, headway spacing, and passenger transfer-wait minimization |
-| **07** | **3D Packing & Cutting Stock** | `PackCube` | 3D container load planning and minimal-waste 1D/2D roll & sheet cutting with certified material yield bounds |
-| **08** | **Chemical, Refining & Mining** | `RefinOpt` | Nonlinear multi-tank quality blending and precedence-constrained open-pit mine closure with certified gaps |
-| **09** | **Workforce & Crew Rostering** | `ShiftPulse` | Fair shift, rest-window, skill-coverage, and labor-compliance rostering with automatic conflict diagnostics |
-| **10** | **Manufacturing & Projects** | `JobForge` | Flexible shop-floor sequencing with setup/maintenance blackouts and multi-resource project scheduling |
-| **11** | **Healthcare Surgical OR** | `SurgFlow` | Operating-room block and case scheduling with turnover hygiene constraints and duration-risk overtime buffers |
-| **12** | **Cloud Compute Placement** | `PodPack` | Multi-dimensional cluster placement across compute, memory, anti-affinity, and spot-capacity constraints |
-| **13** | **Retail & Assortment Pricing** | `PriceCurve` | Cross-SKU demand substitution, markdown planning, and discrete price-ladder revenue optimization |
-| **14** | **Marketing Mix Modeling** | `MediaCone` | Diminishing-return channel saturation modeling and optimal multi-period marketing budget allocation |
-| **15** | **Aviation Hub Capacity** | `AeroLink` | Hub slot congestion allocation, tail utilization, and single-failure-resilient network flow |
-| **16** | **Aerospace SatCom Beams** | `OrbitSat` | Spot-beam power and throughput allocation resilient to atmospheric rain-fade uncertainty |
-| **17** | **Telecom 5G Slicing** | `WaveSlice` | Latency-bounded slice allocation and N-1 link-failure resilient backbone traffic engineering |
-| **18** | **Quantitative Finance** | `FolioQuant` | Factor risk allocation, cardinality-constrained construction, risk parity, and tail-risk control *(computation-only)* |
+| # | Canonical Vertical | Industry Domain | Core Endpoints | Live Scope & Verified Capability |
+| :-: | :--- | :--- | :--- | :--- |
+| **01** | **[FolioQuant](https://conicfolio.com/folioquant)** | Quantitative Finance, Valuation & Derivatives | `/v1/portfolio:*`, `/v1/valuation:full_model`, `/v1/options:*`, `/v1/factors:*`, `/v1/backtest:*`, `/v1/institutions:*` | `0.126 ms` Factor QP (`315.5×` vs PyPortfolioOpt), CVaR-DRO, Exact MIQP (`1,711×`), 10-tab live-formula Excel valuation (`466–587` formulas, `100%` `<v>` cached), Bates SVJ/Heston/SABR/`2.66 ms` CN-PDE + Dealer GEX OS, 3,480-item Factor Library, CPCV backtesting & 8 institutional verticals *(computation-only)* |
+| **02** | **[OrbitSat](https://conicfolio.com/orbitsat)** | Aerospace, Space, Orbital Mechanics & SatCom | `/v1/orbitsat:powered_descent`, `:oisl_routing`, `:rf_satcom_beam`, `:constellation_tasking`, `:conjunction_avoidance`, `:rendezvous_rpo`, `:station_keeping`, `:launch_rideshare`, `:walker_constellation`, `:orbital_transfer`, `/v1/networks/space:allocate` | **10 dedicated space engines:** Mars MSL Acikmese–Ploen LCvx (`1.22 s` live / `195 ms` local, `0.00e+00 m` error), 24-node Walker-Delta N-1 OISL laser routing (`40.1 ms`, `5.06e-10` residual), 16-beam Ka-band anti-jam RF SatCom (`1.33 ms`, `< 1e-8` Shannon parity), AEOS tasking, Foster Pc CAM, CWH docking & orbital transfers |
+| **03** | **[AeroLink](https://conicfolio.com/aerolink)** | Aviation, Airlines, Defense Fleet & eVTOL UTM | `/v1/aerolink:tanker_refueling`, `:fleet_readiness`, `:airlift_mission`, `:tail_mro_recovery`, `:atfm_ground_delay`, `:contrail_trajectory`, `:crew_pairing`, `:utm_evtol_corridor`, `/v1/networks/aviation:allocate` | **9 dedicated aviation engines:** KARMA/AROE boom-vs-drogue tanker refueling MILP, RAND METRIC LRU spares readiness, strategic airlift MTOW & CG `% MAC` balance, IROPS tail/MRO recovery, ATFM GDP, 4D contrail eco-routing, FAR 117/DGCA crew pairing, eVTOL UTM corridors & `0.4 ms` hub allocation |
+| **04** | **[GridPulse](https://conicfolio.com/gridpulse)** | Power Grids, AC-OPF & BESS Storage | `/v1/grid/acopf:dispatch` | SOCP AC-OPF dispatch (`0.80 ms` IEEE 14-Bus, `0.000%` gap), 24h BESS arbitrage, nodal LMP duals, carbon caps & explicit `allow_negative_costs` curtailment guard |
+| **05** | **[ChainFlow](https://conicfolio.com/chainflow)** | Multi-Echelon Supply Chain Inventory | `/v1/supply-chain/inventory:optimize` | Two-stage stochastic MEIO base-stock optimization with CVaR tail risk, capacity coupling & direct Krama forecast handoff |
+| **06** | **[SwiftRoute](https://conicfolio.com/swiftroute)** | Last-Mile Delivery, CVRPTW & PDPTW | `/v1/routing/last-mile:dispatch`, `:fleet:optimize`, `:vrptw:optimize`, `:pdptw:optimize` | Compiled Rust HGS/ALNS routing (`55.2 ms` 25-landmark Manhattan, `20.6%` shorter), HOS breaks, LIFO precedence & `Certify-Route` SHA-256 verification |
+| **07** | **[ShiftPulse](https://conicfolio.com/shiftpulse)** | Workforce & Crew Shift Rostering | `/v1/scheduling/workforce:solve` | CP-SAT multi-day shift coverage with anti-clopening labor rest rules, skill matching, live shift pinning & fairness weights |
+| **08** | **[JobForge](https://conicfolio.com/jobforge)** | Manufacturing Flexible Job-Shop (FJSP) | `/v1/manufacturing/job-shop:schedule` | CP-SAT disjunctive Gantt scheduling across alternative machines with sequence setups, due dates & maintenance blackouts |
+| **09** | **[PackCube](https://conicfolio.com/packcube)** | Warehousing, 3D Bin Packing & Cutting Stock | `/v1/packing/container-3d:solve`, `:cutting-stock:solve` | Collision-free 3D `(x, y, z)` placement with gravity/fragile/CG checks; `1,713`-order 2D roll cutting (`98.41%` yield, `0.00%` gap in `0.76 ms`) |
+| **10** | **[PriceCurve](https://conicfolio.com/pricecurve)** | Retail & Dynamic Markdown Pricing | `/v1/pricing/markdown:optimize` | Elasticity-driven gross-margin maximization under sell-through floors, markdown caps & discrete price ladders |
+| **11** | **[WaveSlice](https://conicfolio.com/waveslice)** | Telecom & 5G Network Slicing | `/v1/networks/telecom:allocate` | Conic SLA-fair 5G bandwidth slicing (`0.982` Jain fairness, `<= 95%` congestion cap) with 2-panel PNG dashboards |
+| **12** | **[SurgFlow](https://conicfolio.com/surgflow)** | Healthcare & Clinical Surgical OR | `/v1/scheduling/surgical-or:solve` | CP-SAT operating suite block packing with sterile turnover windows, robust duration buffers & emergency reserve capacity |
+| **13** | **[PodPack](https://conicfolio.com/podpack)** | Cloud & AI GPU Cluster Bin Packing | `/v1/compute/gpu-packing:solve` | Exact MILP GPU/VRAM/vCPU consolidation across spot & on-demand cluster nodes with anti-affinity spread |
+| **14** | **[RefinOpt](https://conicfolio.com/refinopt)** | Oil, Gas, Refinery & Chemical Blending | `/v1/process/blending:solve` | Minimum-cost crude/fuel LP & chance-constrained SOCP (`0.00e+00` exact parity vs SciPy HiGHS `$82,800.00`) with sulfur/octane shadow duals |
+| **15** | **[VoltRoute](https://conicfolio.com/voltroute)** | Electric Vehicle Fleet & CC-CV Charging | `/v1/routing/ev-fleet:optimize`, `/v1/routing/ev:optimize` | Dominance-pruned EV RCSP with load-dependent kWh/km burn, nonlinear partial CC-CV charging & guaranteed SoC floors |
+| **16** | **[MediaCone](https://conicfolio.com/mediacone)** | Ad-Tech Media Mix Modeling (MMM) | `/v1/pricing/media-mix:optimize` | Global exponential-cone marketing budget allocation with Hill saturation, adstock carryover & marginal ROAS shadow prices |
+| **17** | **[FlowNet](https://conicfolio.com/flownet)** | Food, Cold-Chain & India Dark-Store Q-Commerce | `/v1/food/*`, `/v1/food/india:*` | 12 engines: 2,500+ Indian dark-store lateral EV rebalancing, 10-min rider batching, FEFO age cohorts (`25.1×`), Arrhenius spoilage (`8.35 ms` CVaR network) & CIP scheduling (`49.9×`) |
+| **18** | **[TransitSync](https://conicfolio.com/transitsync)** | Public Transit & Headway Timetabling | `/v1/scheduling/transit:solve` | Exact CP-SAT conflict-free corridor slot assignment & multi-line transfer headway synchronization |
 
 ---
 
-## Verified Cross-Pillar Benchmarks
+## Verified Live Production & Cross-Pillar Benchmarks
 
-Measured live on a single-node **Apple Silicon ARM64 CPU**—reporting both sub-millisecond wins and honest reference baselines:
+Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicfolio.com** (`v6.1.0`, zero-unsafe Rust core) with independent SciPy HiGHS, NumPy physics, and unscaled KKT verification:
 
-| Pillar · Workload | Industry | Problem Scale | `conicfolio` | Independent Verification / Reference |
+| Pillar · Workload | Vertical | Problem Scale | `conicfolio` | Independent Verification / Reference |
 |---|---|---|---:|---|
-| **Parama** · Open-Pit Mine Closure (`RefinOpt`) | Mining | 100 blocks, precedence graph | **0.08 ms** | `0.00%` proven optimality gap |
-| **Parama** · 1D Roll Cutting Stock (`PackCube`) | Packaging & Metals | 1,713 roll demands, 5 widths | **0.49 ms** | `0.00%` proven optimality gap |
-| **Parama** · IEEE 14-Bus AC Dispatch (`GridPulse`) | Energy Grids | 14-bus network, 19 load levels | **0.80 ms** | `0.000%` certified gap · `19/19 PASS` |
-| **Parama** · Factor Portfolio Allocation (`FolioQuant`) | Finance | `N=1,000`, box + sector | **0.99 ms** | **32.8×** vs. CVXPY baseline (`32.36 ms`) · KKT `4.66e-15` |
-| **Parama** · Exact Cardinality Allocation (`FolioQuant`) | Finance | `N=500, K=25` | **5.68 ms** | **1,711×** vs. open-source reference (`9,712 ms`) · `0.0000%` gap |
-| **Parama** · Supply Chain Network Design (`FlowNet`) | Supply Chain | `12×30` network | **17.91 ms** | `0.00%` proven optimality gap |
-| **Parama** · Last-Mile Fleet Routing (`SwiftRoute`) | Fleet Logistics | 25 stops, 5 vehicles | **32.48 ms** | **40.5% shorter** routes vs. greedy · `Certify-Route` |
-| **Krama** · 9-Decile Calibrated Forecast (`Auto`) | Forecasting | `T=120`, `H=24`, 9 deciles | **47.56 ms** | `0` quantile crossings · `Certify-Forecast: PASS` |
-| **Parama** · Tail-Risk Allocation (`α=0.95`) | Finance | `N=100, T=500` | **127.96 ms** | `2.51×` vs. CVXPY (`320.85 ms`); `0.24×` vs. SciPy LP (`30.33 ms`) |
+| **Parama** · Factor Portfolio QP (`FolioQuant`) | Quantitative Finance | `N=200`, box bounds | **0.126 ms** | **315.5×** vs. PyPortfolioOpt (`39.68 ms`) · KKT `1.37e-14` |
+| **Parama** · Aviation Hub Allocation (`AeroLink`) | Aviation | Multi-hub conic SLA | **0.40 ms** | Jain fairness `0.985` · SHA-256 verified |
+| **Parama** · 2D Roll Cutting Stock (`PackCube`) | Packaging & Metals | 1,713 orders, 5 widths | **0.76 ms** | `0.00%` proven gap · `98.41%` material yield |
+| **Parama** · IEEE 14-Bus AC-OPF (`GridPulse`) | Power Grids | 14-bus network, 19 regimes | **0.80 ms** | `0.000%` certified gap · `19/19 PASS` |
+| **Parama** · Ka-Band HTS RF SatCom (`OrbitSat`) | Space & SatCom | 16 beams, jammer + rain fade | **1.33 ms** | **`< 1e-8`** (`6.52e-9`) independent NumPy Shannon parity |
+| **Parama** · Refinery Crude Blending (`RefinOpt`) | Oil, Gas & Refining | Multi-feed sulfur/octane LP | **< 2.0 ms** | **`0.00e+00`** exact parity vs. SciPy HiGHS (`$82,800.00`) |
+| **Parama** · American Crank–Nicolson PDE (`FolioQuant`) | Options Derivatives | `250×250` PSOR grid | **2.66 ms** | `0.0029%` vs. CRR(1000) · Heston/Bates PCP `< 1.14e-13` |
+| **Parama** · Exact Cardinality MIQP (`FolioQuant`) | Quantitative Finance | `N=500, K=25` | **5.68 ms** | **1,711×** vs. highspy OA (`9,712 ms`) · `0.0000%` gap |
+| **Parama** · Cold-Chain CVaR Network (`FlowNet`) | Food & Cold Chain | 12-node Arrhenius network | **8.35 ms** | `25.1×` FEFO age-cohort speedup · `49.9×` CIP scheduling |
+| **Parama** · OISL Laser Mesh Routing (`OrbitSat`) | Space Constellations | 24-node Walker-Delta (N-1) | **40.1 ms** live | `5.06e-10` flow residual · `0` crashes / `50` adversarial probes |
+| **Parama** · Mars MSL Powered Descent (`OrbitSat`) | Space Guidance (LCvx) | 1,905 kg wet, 40 steps | **1.22 s** live (`195 ms` local) | `0.00e+00 m` touchdown error · `7.33e-6` LCvx gap |
+| **Krama** · Pooled Deep I(1) Panel Forecast (`Krama`) | Sequence AI | 4 real mutual funds, 30d OOS | **+3.3% to +29.2% MAE** | Beats naive random walk on 4/4 funds · ACI coverage |
 
 ---
 
@@ -308,12 +311,34 @@ curl -sS https://api.conicfolio.com/v1/krama/forecast \
 
 ---
 
+## AI Agents, Model Context Protocol (`/mcp` · 76 Tools) & Machine Discovery
+
+Connect **Claude Desktop, Cursor, Windsurf, Gemini, OpenAI, LangGraph, CrewAI, or Antigravity** directly to all 18 verticals over Streamable HTTP MCP:
+
+```json
+{
+  "mcpServers": {
+    "conicfolio": {
+      "url": "https://api.conicfolio.com/mcp",
+      "headers": { "X-API-Key": "YOUR_CONICFOLIO_API_KEY" }
+    }
+  }
+}
+```
+
+- **MCP Tools Endpoint (`76` deduplicated tools):** [`https://api.conicfolio.com/mcp/tools`](https://api.conicfolio.com/mcp/tools)
+- **Cached Pre-Gzipped OpenAPI 3.1 (`313` paths, `308` strict schemas):** [`https://api.conicfolio.com/openapi.json`](https://api.conicfolio.com/openapi.json)
+- **LLM Context Manifests:** [`conicfolio.com/llms.txt`](https://conicfolio.com/llms.txt) · [`conicfolio.com/llms-full.txt`](https://conicfolio.com/llms-full.txt)
+- **Google A2A Agent Card & MCP Manifest:** [`/.well-known/agent.json`](https://conicfolio.com/.well-known/agent.json) · [`/.well-known/mcp.json`](https://conicfolio.com/.well-known/mcp.json)
+
+---
+
 ## Resources
 
 - **Platform & Interactive Sandbox:** [conicfolio.com](https://conicfolio.com)
-- **Documentation & Cookbooks:** [conicfolio.com/docs](https://conicfolio.com/docs)
+- **Documentation (Mintlify & ReadTheDocs):** [docs.conicfolio.com](https://docs.conicfolio.com) · [conicfolio.readthedocs.io](https://conicfolio.readthedocs.io)
 - **Live Benchmarks:** [conicfolio.com/benchmarks](https://conicfolio.com/benchmarks)
-- **Pricing & Free Academic Tier:** [conicfolio.com/#pricing](https://conicfolio.com/#pricing)
+- **Pricing & Free Academic (.edu) Tier:** [conicfolio.com/pricing](https://conicfolio.com/pricing)
 - **General & Enterprise Inquiries:** [contact@conicfolio.com](mailto:contact@conicfolio.com)
 - **Security & Support:** [support@conicfolio.com](mailto:support@conicfolio.com)
 

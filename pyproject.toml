@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "conicfolio"
 version = "6.2.0"
-description = "Official Python SDK, CLI, and cloud API client for conicfolio: certified decision intelligence across Krama (forecasting & sequence AI) and Parama (18-industry optimization)."
+description = "Official Python SDK, CLI & MCP client for conicfolio: deterministic pure-safe-Rust optimization across 18 industries (FolioQuant finance/DCF Excel/options GEX, OrbitSat Mars LCvx/OISL/SatCom, AeroLink aviation/tanker refueling, GridPulse AC-OPF, SwiftRoute, RefinOpt, FlowNet) and Krama conformal forecasting."
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [
@@ -25,12 +25,30 @@ keywords = [
     "qp",
     "cvxpy",
     "operations-research",
+    "aerospace",
+    "powered-descent",
+    "lcvx",
+    "satcom",
+    "oisl",
+    "aviation",
+    "tanker-refueling",
     "vehicle-routing",
     "supply-chain",
+    "cold-chain",
     "energy-grid",
+    "ac-opf",
+    "refinery-blending",
+    "gpu-packing",
+    "5g-slicing",
     "quantitative-finance",
+    "portfolio-optimization",
+    "dcf-valuation",
+    "options-pricing",
+    "heston",
+    "bates-svj",
     "kkt",
     "mcp",
+    "a2a",
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -78,7 +96,11 @@ dev = [
 
 [project.urls]
 Homepage = "https://conicfolio.com"
-Documentation = "https://conicfolio.com/docs"
+Documentation = "https://docs.conicfolio.com"
+ReadTheDocs = "https://conicfolio.readthedocs.io"
+OpenAPI = "https://api.conicfolio.com/openapi.json"
+MCP = "https://api.conicfolio.com/mcp"
+LLMs = "https://conicfolio.com/llms.txt"
 Benchmarks = "https://conicfolio.com/benchmarks"
 Repository = "https://github.com/Anagatam/conicfolio"
 Changelog = "https://github.com/Anagatam/conicfolio/blob/main/CHANGELOG.md"
