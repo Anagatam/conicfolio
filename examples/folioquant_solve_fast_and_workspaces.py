@@ -1,7 +1,7 @@
-"""FolioQuant v7 SDK Cookbook: Low-Latency solve_fast, Retained Workspaces & DataFrame Parity.
+"""FolioQuant SDK Cookbook: Low-Latency solve_fast, Retained Workspaces & DataFrame Parity.
 
 Run with:
-    CONICFOLIO_API_KEY="cf_live_..." python3 examples/folioquant_v7_solve_fast_and_workspaces.py
+    CONICFOLIO_API_KEY="cf_live_..." python3 examples/folioquant_solve_fast_and_workspaces.py
 """
 
 from __future__ import annotations

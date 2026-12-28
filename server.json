@@ -2,9 +2,16 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Anagatam/conicfolio",
   "title": "conicfolio — 18-Industry Mathematical Optimization & Forecasting MCP Server",
-  "description": "76 deterministic optimization & forecasting tools across 18 industries (Finance, Space, Grids, OR)",
-  "version": "2026.12.0",
+  "description": "76 deterministic optimization & forecasting tools across 18 industries (Space, Grids, Supply, OR)",
+  "version": "2026.12.1",
   "websiteUrl": "https://conicfolio.com/mcp",
+  "icons": [
+    {
+      "src": "https://conicfolio.com/conicfolio-github-avatar.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Anagatam/conicfolio",
     "source": "github"
