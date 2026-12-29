@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <a href="https://conicfolio.com/pricing"><img alt="Get Free API Key" src="https://img.shields.io/badge/Get_Free_API_Key-conicfolio.com-F5007C?style=for-the-badge"></a>&nbsp;
-  <a href="https://conicfolio.com/sandbox"><img alt="Try Live Sandbox" src="https://img.shields.io/badge/Try_Live_Sandbox-Interactive-111111?style=for-the-badge"></a>&nbsp;
-  <a href="#connect-any-ai-agent-in-10-seconds-mcp--76-tools"><img alt="Connect MCP" src="https://img.shields.io/badge/Connect_MCP-76_Tools-1E293B?style=for-the-badge&logo=modelcontextprotocol&logoColor=white"></a>&nbsp;
-  <a href="https://conicfolio.readthedocs.io"><img alt="Read Docs" src="https://img.shields.io/badge/Read_Docs-Quickstart-0284C7?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
+  <a href="https://conicfolio.com/pricing"><img alt="Free API Key" src="https://img.shields.io/badge/Free_API_Key-F5007C?style=for-the-badge"></a>
+  <a href="https://conicfolio.com/sandbox"><img alt="Live Sandbox" src="https://img.shields.io/badge/Live_Sandbox-111111?style=for-the-badge"></a>
+  <a href="#connect-any-ai-agent-in-10-seconds-mcp--76-tools"><img alt="Connect MCP" src="https://img.shields.io/badge/Connect_MCP-1E293B?style=for-the-badge&logo=modelcontextprotocol&logoColor=white"></a>
+  <a href="https://conicfolio.readthedocs.io"><img alt="Read Docs" src="https://img.shields.io/badge/Read_Docs-0284C7?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
 </p>
 
 <div align="center">
@@ -25,22 +25,23 @@
 [![PyPI Downloads](https://img.shields.io/pypi/dm/conicfolio.svg?logo=pypi&logoColor=white&color=4F46E5&label=downloads)](https://pypi.org/project/conicfolio/)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-76%20tools-1E293B.svg?logo=modelcontextprotocol&logoColor=white)](https://registry.modelcontextprotocol.io/v0.1/servers?search=conicfolio)
 [![mcptry](https://mcptry.com/badge/io.github.Anagatam/conicfolio)](https://mcptry.com/servers/io.github.Anagatam/conicfolio)
-[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI%203.1-315%20paths-0F766E.svg?logo=openapiinitiative&logoColor=white)](https://api.conicfolio.com/openapi.json)
 [![Docs](https://app.readthedocs.org/projects/conicfolio/badge/?version=latest)](https://conicfolio.readthedocs.io)
+<br/>
 [![API Status](https://img.shields.io/badge/API-Live-16A34A.svg)](https://api.conicfolio.com/health)
+[![OpenAPI 3.1](https://img.shields.io/badge/OpenAPI%203.1-315%20paths-0F766E.svg?logo=openapiinitiative&logoColor=white)](https://api.conicfolio.com/openapi.json)
+[![Python Versions](https://img.shields.io/pypi/pyversions/conicfolio.svg?logo=python&logoColor=white&color=2563EB&label=python)](https://pypi.org/project/conicfolio/)
+[![Rust Core](https://img.shields.io/badge/core-pure--safe--Rust-B7410E.svg?logo=rust&logoColor=white)](SECURITY.md)
+[![License](https://img.shields.io/badge/license-Apache--2.0-DC2626.svg?logo=apache&logoColor=white)](LICENSE)
 <br/>
 [![CI](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=16A34A)](https://github.com/Anagatam/conicfolio/actions)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/codeql.yml?branch=main&label=CodeQL&logo=github&logoColor=white&color=0EA5E9)](https://github.com/Anagatam/conicfolio/security/code-scanning)
 [![Codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg)](https://codecov.io/gh/Anagatam/conicfolio)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 [![SLSA Provenance](https://img.shields.io/badge/SLSA-Level%203%20Signed-1D4ED8.svg)](https://github.com/Anagatam/conicfolio/releases)
-[![Zero Retention](https://img.shields.io/badge/data%20retention-0%20B%20(RAM%20only)-334155.svg)](SECURITY.md)
-[![License](https://img.shields.io/badge/license-Apache--2.0-DC2626.svg?logo=apache&logoColor=white)](LICENSE)
 <br/>
 [![GitHub Stars](https://img.shields.io/github/stars/Anagatam/conicfolio?style=flat&logo=github&color=111111)](https://github.com/Anagatam/conicfolio/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/Anagatam/conicfolio?logo=git&color=475569)](https://github.com/Anagatam/conicfolio/commits/main)
-[![Python Versions](https://img.shields.io/pypi/pyversions/conicfolio.svg?logo=python&logoColor=white&color=2563EB&label=python)](https://pypi.org/project/conicfolio/)
-[![Rust Core](https://img.shields.io/badge/core-pure--safe--Rust-B7410E.svg?logo=rust&logoColor=white)](SECURITY.md)
+[![Zero Retention](https://img.shields.io/badge/retention-0%20B%20(RAM%20only)-334155.svg)](SECURITY.md)
 [![DPIIT](https://img.shields.io/badge/Startup%20India%20DPIIT-DIPP158593-F26522.svg)](https://www.startupindia.gov.in/content/sih/en/block-chain-recognised-certificate.html?DIPP=DIPP158593)
 
 </div>
