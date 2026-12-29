@@ -1,6 +1,6 @@
 # Python SDK & CLI
 
-The official `conicfolio` Python package is a lightweight, strictly typed (`py.typed`), Apache-2.0 client and CLI calling `https://api.conicfolio.com`.
+The official `conicfolio` Python package (`2026.12.1`) is a lightweight, strictly typed (`py.typed`), Apache-2.0 thin client and CLI calling `https://api.conicfolio.com`.
 
 ---
 
@@ -10,11 +10,12 @@ The official `conicfolio` Python package is a lightweight, strictly typed (`py.t
 pip install conicfolio
 ```
 
-Install optional modeling adapters:
+Install optional extras:
 
 ```bash
-pip install "conicfolio[cvxpy]"   # 1-line CVXPY cloud solver
-pip install "conicfolio[pulp]"    # PuLP cloud solver integration
+pip install "conicfolio[cookbook]"   # 29 local CVXPY / Clarabel / SciPy reference recipes
+pip install "conicfolio[data]"       # yfinance + pyarrow BYOD data connectors
+pip install "conicfolio[dev]"        # pytest, ruff, mypy, coverage & solver tooling
 ```
 
 ---
@@ -23,72 +24,80 @@ pip install "conicfolio[pulp]"    # PuLP cloud solver integration
 
 | Environment Variable | Default | Purpose |
 |---|---|---|
-| `CONICFOLIO_API_KEY` | *(required)* | Workspace key (`cf_live_...`, `cf_test_...`) |
-| `CONICFOLIO_BASE_URL` | `https://api.conicfolio.com` | Override for Private VPC / local enclave |
+| `CONICFOLIO_API_KEY` | *(required)* | Workspace API key (`cf_live_...`, `cf_test_...`) |
+| `CONICFOLIO_BASE_URL` | `https://api.conicfolio.com` | Optional gateway URL override |
 
 ---
 
-## Synchronous Client
+## Synchronous Client (`ConicfolioClient`)
+
+`ConicfolioClient` (alias `ConicFolioClient`) exposes typed resource namespaces for all 18 canonical Parama verticals plus universal routing (`client.industries.solve`):
 
 ```python
-from conicfolio import ConicfolioClient, ConicfolioInfeasibleError
+import os
+from conicfolio import ConicfolioClient, ConicfolioAPIError
 
-with ConicfolioClient() as client:
-    res = client.solve_portfolio(
-        universe=["EQ_A", "EQ_B", "EQ_C"],
-        expected_returns=[0.10, 0.14, 0.08],
-        covariance_matrix=[
-            [0.04, 0.01, 0.003],
-            [0.01, 0.07, 0.009],
-            [0.003, 0.009, 0.02],
+with ConicfolioClient(api_key=os.environ["CONICFOLIO_API_KEY"]) as client:
+    # Example 1: Cross-industry Parama solve (last-mile routing)
+    route = client.industries.solve(
+        problem_type="routing",
+        depot=[0.0, 0.0],
+        stops=[
+            {"id": "S1", "x": 1.2, "y": 2.1, "demand": 2},
+            {"id": "S2", "x": -0.8, "y": 3.4, "demand": 3},
         ],
-        risk_aversion=2.0,
+        num_vehicles=1,
     )
-    print(res.status, res.compute_ms, res.allocations)
-    if res.kkt_certificate:
-        print("SHA-256 receipt:", res.kkt_certificate.sha256)
+    print("Route:", route)
+
+    # Example 2: Dedicated vertical resource wrapper (takes a payload dict)
+    blend = client.process.blending({
+        "feeds": [
+            {"name": "Sweet_Crude", "unit_cost": 80.0, "sulfur_pct": 0.4, "octane": 92.0, "max_supply": 600.0},
+            {"name": "Sour_Crude",  "unit_cost": 60.0, "sulfur_pct": 2.0, "octane": 86.0, "max_supply": 600.0},
+        ],
+        "target_demand": 500.0,
+        "max_sulfur_pct": 1.2,
+        "min_octane": 89.0,
+    })
+    print("Blend status:", blend.get("status"), "cost:", blend.get("total_cost"))
 ```
 
----
-
-## Asynchronous Client
+### Handling API & Validation Errors
 
 ```python
-import asyncio
-from conicfolio import AsyncConicfolioClient
-
-async def main() -> None:
-    async with AsyncConicfolioClient() as client:
-        health = await client.health()
-        print("Gateway:", health)
-
-        res = await client.solve_grid(
-            demand_mw=[120.0, 145.0, 190.0],
-            gen_caps=[160.0, 100.0],
-            bess_capacity_mwh=80.0,
-        )
-        print(res.status, res.raw)
-
-asyncio.run(main())
-```
-
----
-
-## Handling Infeasibility (`Heal-IIS`)
-
-```python
-from conicfolio import ConicfolioClient, ConicfolioInfeasibleError
+from conicfolio import (
+    ConicfolioClient,
+    ConicfolioAPIError,
+    ValidationError,
+    RateLimitError,
+    TierLimitError,
+)
 
 client = ConicfolioClient()
 try:
-    client.solve_portfolio(
-        universe=["EQ_A", "EQ_B"],
-        expected_returns=[0.10, 0.12],
-        covariance_matrix=[[0.04, 0.01], [0.01, 0.05]],
-        max_weight=0.30,  # impossible for 2 fully invested assets
-    )
-except ConicfolioInfeasibleError as exc:
-    print("Conflicting constraints:", exc.heal_iis)
+    res = client.grid.acopf({"generators": [], "bus_loads": [], "lines": []})
+except ValidationError as exc:
+    print("Invalid payload:", exc)
+except RateLimitError as exc:
+    print("Rate limit exceeded:", exc)
+except TierLimitError as exc:
+    print("Upgrade required:", exc)
+except ConicfolioAPIError as exc:
+    print("API error:", exc)
+```
+
+---
+
+## Async Job Client (`AsyncConicClient`)
+
+For estimator-style or asynchronous optimization jobs:
+
+```python
+from conicfolio import AsyncConicClient
+
+client = AsyncConicClient(model_name="risk_parity")
+print("Gateway health:", client.health())
 ```
 
 ---
@@ -96,12 +105,20 @@ except ConicfolioInfeasibleError as exc:
 ## Command-Line Interface (`conicfolio`)
 
 ```bash
-# Check installed version
-conicfolio --version
+# Show installed version, Python runtime, and repository links
+conicfolio info
 
-# Ping API gateway health
-conicfolio ping
+# Inspect optional dependencies and installed open-source conic solvers
+conicfolio doctor
 
-# Execute a JSON payload against any conicfolio endpoint
-conicfolio solve request.json --endpoint /v1/portfolio:optimize
+# List the 29 local optimization recipes in conicfolio.cookbook
+conicfolio cookbook
 ```
+
+---
+
+## Further Reading
+
+- [Complete Namespace & Endpoint Reference](../api_reference.md)
+- [AI Agents & MCP Integration (`76` Tools)](../ai/mcp.md)
+- [Runnable Examples (`examples/`)](https://github.com/Anagatam/conicfolio/tree/main/examples)

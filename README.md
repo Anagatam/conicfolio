@@ -29,6 +29,17 @@
 **Predict what comes next with Krama. Lock the optimal move with Parama.**  
 *Built by **Anagatam Technologies** — stateless cloud APIs where every answer carries an independent mathematical proof.*
 
+<sub>
+<a href="#the-two-core-products--demonstrated-on-real-world-data">Core Products</a> ·
+<a href="#all-18-canonical-production-industries-covered-by-parama">18 Verticals</a> ·
+<a href="#verified-live-production--cross-pillar-benchmarks">Benchmarks</a> ·
+<a href="#quickstart">Quickstart</a> ·
+<a href="#python-sdk-namespaces--repository-layout">SDK &amp; Repo</a> ·
+<a href="#ai-agents-model-context-protocol-mcp--76-tools--machine-discovery">MCP (76 Tools)</a> ·
+<a href="#security-zero-retention--supply-chain-integrity">Security</a> ·
+<a href="#citation">Cite</a>
+</sub>
+
 </div>
 
 ---
@@ -40,6 +51,14 @@ Every high-performing biological brain survives through a continuous closed loop
 Modern teams shatter that loop across disconnected tools. One pipeline outputs a single-number forecast with no uncertainty band. Another feeds those fragile point averages into spreadsheets or brittle rules—and only discovers the mistake after a stockout, thermal grid excursion, missed delivery window, or overtime cascade.
 
 **`conicfolio` restores the complete decision loop inside one stateless HTTPS Cloud API.** It is built around **two core products**—**Krama** (Conformal Forecasting & Sequence Intelligence) and **Parama** (Certified Mathematical Optimization)—powering **18 canonical industry verticals** across **Space & Aerospace (`OrbitSat`)**, **Aviation & Defense (`AeroLink`)**, **Power Grids (`GridPulse`)**, **Supply Chain & Cold-Chain (`ChainFlow`, `FlowNet`)**, **Fleet & EV Routing (`SwiftRoute`, `VoltRoute`)**, **Manufacturing & Packing (`JobForge`, `PackCube`)**, **Healthcare & Workforce (`SurgFlow`, `ShiftPulse`)**, **Telecom 5G & Cloud GPU (`WaveSlice`, `PodPack`)**, **Refining & Process (`RefinOpt`)**, **Retail, Ad-Tech & Transit (`PriceCurve`, `MediaCone`, `TransitSync`)**, and **Quantitative Finance (`FolioQuant`)**. Every output passes an independent proof gate and returns sealed with a deterministic `SHA-256` audit digest.
+
+| Metric | Live Production Value (`2026.12.1`) |
+| :--- | :--- |
+| **Canonical Industry Verticals** | **18** (`Parama`) + **10** calibrated forecasting engines (`Krama`) |
+| **OpenAPI 3.1 Surface** | **315** live REST paths · **308** strict Pydantic v2 (`extra="forbid"`) schemas |
+| **Model Context Protocol (`/mcp`)** | **76** deduplicated tools · Official MCP Registry (`io.github.Anagatam/conicfolio`) |
+| **Execution Core** | Pure-safe-Rust (`#![deny(unsafe_code)]`) · stateless volatile RAM (**0 B** retained) |
+| **Release Cadence** | Calendar Versioning (`YYYY.MM.PATCH`) · Apache-2.0 thin-client SDK |
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/fig1-closed-loop-architecture.png" alt="Legacy fragmented pipelines versus the conicfolio unified closed-loop decision architecture" width="100%">
@@ -93,13 +112,13 @@ Knowing what might happen is only half the job—real operations must obey hard 
 
 ## All 18 Canonical Production Industries Covered by Parama
 
-Every vertical below ships as a dedicated REST endpoint (`313` paths, `308` strict Pydantic v2 `extra="forbid"` schemas, `0` untyped vertical array items), `76` zero-duplicate MCP tools, **`Certify-Parama`** SHA-256 optimality proofs, **`Heal-IIS`** conflict diagnostics, and one-click 2-panel executive PNGs (`output_format="png"` or `include_charts_base64=true`):
+Every vertical below ships as a dedicated REST endpoint (`315` paths, `308` strict Pydantic v2 `extra="forbid"` schemas, `0` untyped vertical array items), `76` zero-duplicate MCP tools, **`Certify-Parama`** SHA-256 optimality proofs, **`Heal-IIS`** conflict diagnostics, and one-click 2-panel executive PNGs (`output_format="png"` or `include_charts_base64=true`):
 
 | # | Canonical Vertical | Industry Domain | Core Endpoints | Live Scope & Verified Capability |
 | :-: | :--- | :--- | :--- | :--- |
 | **01** | **[FolioQuant](https://conicfolio.com/folioquant)** | Quantitative Finance, Valuation & Derivatives | `/v1/portfolio:*`, `/v1/valuation:full_model`, `/v1/options:*`, `/v1/factors:*`, `/v1/backtest:*`, `/v1/institutions:*` | `0.126 ms` Factor QP (`315.5×` vs PyPortfolioOpt), CVaR-DRO, Exact MIQP (`1,711×`), 10-tab live-formula Excel valuation (`466–587` formulas, `100%` `<v>` cached), Bates SVJ/Heston/SABR/`2.66 ms` CN-PDE + Dealer GEX OS, 3,480-item Factor Library, CPCV backtesting & 8 institutional verticals *(computation-only)* |
 | **02** | **[OrbitSat](https://conicfolio.com/orbitsat)** | Aerospace, Space, Orbital Mechanics & SatCom | `/v1/orbitsat:powered_descent`, `:oisl_routing`, `:rf_satcom_beam`, `:constellation_tasking`, `:conjunction_avoidance`, `:rendezvous_rpo`, `:station_keeping`, `:launch_rideshare`, `:walker_constellation`, `:orbital_transfer`, `/v1/networks/space:allocate` | **10 dedicated space engines:** Mars MSL Acikmese–Ploen LCvx (`1.22 s` live / `195 ms` local, `0.00e+00 m` error), 24-node Walker-Delta N-1 OISL laser routing (`40.1 ms`, `5.06e-10` residual), 16-beam Ka-band anti-jam RF SatCom (`1.33 ms`, `< 1e-8` Shannon parity), AEOS tasking, Foster Pc CAM, CWH docking & orbital transfers |
-| **03** | **[AeroLink](https://conicfolio.com/aerolink)** | Aviation, Airlines, Defense Fleet & eVTOL UTM | `/v1/aerolink:tanker_refueling`, `:fleet_readiness`, `:airlift_mission`, `:tail_mro_recovery`, `:atfm_ground_delay`, `:contrail_trajectory`, `:crew_pairing`, `:utm_evtol_corridor`, `/v1/networks/aviation:allocate` | **9 dedicated aviation engines:** KARMA/AROE boom-vs-drogue tanker refueling MILP, RAND METRIC LRU spares readiness, strategic airlift MTOW & CG `% MAC` balance, IROPS tail/MRO recovery, ATFM GDP, 4D contrail eco-routing, FAR 117/DGCA crew pairing, eVTOL UTM corridors & `0.4 ms` hub allocation |
+| **03** | **[AeroLink](https://conicfolio.com/aerolink)** | Aviation, Airlines, Defense Fleet & eVTOL UTM | `/v1/aerolink:tanker_refueling`, `:fleet_readiness`, `:airlift_mission`, `:tail_mro_recovery`, `:atfm_ground_delay`, `:contrail_trajectory`, `:crew_pairing`, `:utm_evtol_corridor`, `/v1/networks/aviation:allocate` | **9 dedicated aviation engines:** KARMA/AROE boom-vs-drogue tanker refueling MILP, RAND METRIC LRU spares readiness, strategic airlift MTOW & CG `% MAC` balance, IROPS tail/MRO recovery, ATFM GDP, 4D contrail eco-routing, FAR 117/DGCA crew pairing, eVTOL UTM corridors & `0.40 ms` hub allocation |
 | **04** | **[GridPulse](https://conicfolio.com/gridpulse)** | Power Grids, AC-OPF & BESS Storage | `/v1/grid/acopf:dispatch` | SOCP AC-OPF dispatch (`0.80 ms` IEEE 14-Bus, `0.000%` gap), 24h BESS arbitrage, nodal LMP duals, carbon caps & explicit `allow_negative_costs` curtailment guard |
 | **05** | **[ChainFlow](https://conicfolio.com/chainflow)** | Multi-Echelon Supply Chain Inventory | `/v1/supply-chain/inventory:optimize` | Two-stage stochastic MEIO base-stock optimization with CVaR tail risk, capacity coupling & direct Krama forecast handoff |
 | **06** | **[SwiftRoute](https://conicfolio.com/swiftroute)** | Last-Mile Delivery, CVRPTW & PDPTW | `/v1/routing/last-mile:dispatch`, `:fleet:optimize`, `:vrptw:optimize`, `:pdptw:optimize` | Compiled Rust HGS/ALNS routing (`55.2 ms` 25-landmark Manhattan, `20.6%` shorter), HOS breaks, LIFO precedence & `Certify-Route` SHA-256 verification |
@@ -120,7 +139,7 @@ Every vertical below ships as a dedicated REST endpoint (`313` paths, `308` stri
 
 ## Verified Live Production & Cross-Pillar Benchmarks
 
-Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicfolio.com** (`2026.12.0`, zero-unsafe Rust core) with independent SciPy HiGHS, NumPy physics, and unscaled KKT verification:
+Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicfolio.com** (`2026.12.1`, pure-safe-Rust core) with independent SciPy HiGHS, NumPy physics, and unscaled KKT verification:
 
 | Pillar · Workload | Vertical | Problem Scale | `conicfolio` | Independent Verification / Reference |
 |---|---|---|---:|---|
@@ -141,7 +160,7 @@ Measured live on **Apple Silicon ARM64 CPU** and production **https://api.conicf
 
 ## Live Industry Showcases Across All 18 Verticals
 
-Every domain below runs through a dedicated, typed Python SDK namespace (`client.orbitsat`, `client.aerolink`, `client.grid`, `client.process`, `client.routing`, `client.food`, `client.packing`, `client.scheduling`, `client.manufacturing`, `client.compute`, `client.networks`, `client.pricing`, `client.portfolio`/`valuation`/`options`) and a corresponding REST & `/mcp` tool.
+Every vertical resource wrapper in `conicfolio` accepts a typed JSON `payload` dict (and optional `idempotency_key`), returning an independently verified solution sealed with a deterministic `SHA-256` receipt.
 
 ### 1. Space, Orbital Mechanics & SatCom (`OrbitSat` — 10 Engines)
 
@@ -153,13 +172,19 @@ Solve Mars/lunar pinpoint landing via **Acikmese–Ploen Lossless Convexificatio
 
 ```python
 # Mars MSL Pinpoint Powered Descent (LCvx SOCP)
-landing = client.orbitsat.powered_descent(
-    initial_position_m=[2000.0, 0.0, 1500.0],
-    initial_velocity_mps=[-100.0, 0.0, -75.0],
-    wet_mass_kg=1905.0, dry_mass_kg=1505.0, gravity_mps2=3.7114,
-    min_thrust_n=4972.0, max_thrust_n=13260.0, isp_s=225.0,
-    glide_slope_deg=4.0, n_steps=40, include_charts_base64=True,
-)
+landing = client.orbitsat.powered_descent({
+    "initial_position_m": [2000.0, 0.0, 1500.0],
+    "initial_velocity_mps": [-100.0, 0.0, -75.0],
+    "wet_mass_kg": 1905.0,
+    "dry_mass_kg": 1505.0,
+    "gravity_mps2": 3.7114,
+    "min_thrust_n": 4972.0,
+    "max_thrust_n": 13260.0,
+    "isp_s": 225.0,
+    "glide_slope_deg": 4.0,
+    "n_steps": 40,
+    "include_charts_base64": True,
+})
 ```
 
 ### 2. Aviation, Defense Fleet & eVTOL UTM (`AeroLink` — 9 Engines)
@@ -172,50 +197,52 @@ Co-optimize **boom vs. drogue aerial tanker refueling** (`KC-46`, `IL-78`, `A330
 
 ```python
 # Boom-vs-Drogue Aerial Tanker Refueling (HiGHS MILP)
-mission = client.aerolink.tanker_refueling(
-    tankers=[
+mission = client.aerolink.tanker_refueling({
+    "tankers": [
         {"id": "KC-46A", "refueling_system": "boom", "transferable_fuel_kg": 96000},
         {"id": "IL-78",  "refueling_system": "drogue", "transferable_fuel_kg": 85000},
     ],
-    receivers=[
+    "receivers": [
         {"id": "F-35A",  "refueling_system": "boom", "fuel_required_kg": 14000},
         {"id": "RAFALE", "refueling_system": "drogue", "fuel_required_kg": 12000},
     ],
-    tracks=[{"id": "AR-NORTH", "distance_from_tanker_base_km": 420.0, "max_tankers": 2}],
-)
+    "tracks": [{"id": "AR-NORTH", "distance_from_tanker_base_km": 420.0, "max_tankers": 2}],
+})
 ```
 
 ### 3. Power Grids, Process Refining, Telecom 5G & Cloud GPU (`GridPulse`, `RefinOpt`, `WaveSlice`, `PodPack`)
 
-- **`client.grid.acopf(...)` (`GridPulse`):** Exact SOCP AC-OPF dispatch (`0.80 ms` on IEEE 14-Bus, `0.000%` gap) with 24h BESS arbitrage, nodal LMP duals, carbon limits, and `allow_negative_costs` curtailment guard.
-- **`client.process.blending(...)` (`RefinOpt`):** Minimum-cost refinery/chemical LP & chance-constrained SOCP (`0.00e+00` exact parity vs. SciPy HiGHS) with sulfur/octane shadow duals.
-- **`client.networks.allocate(...)` (`WaveSlice`):** Conic SLA-fair 5G network slicing (`0.982` Jain fairness, `<= 95%` congestion ceiling).
-- **`client.compute.gpu_packing(...)` (`PodPack`):** Exact MILP GPU/VRAM/vCPU cluster bin-packing across spot & on-demand nodes with anti-affinity spread.
+- **`client.grid.acopf(payload)` (`GridPulse`):** Exact SOCP AC-OPF dispatch (`0.80 ms` on IEEE 14-Bus, `0.000%` gap) with 24h BESS arbitrage, nodal LMP duals, carbon limits, and `allow_negative_costs` curtailment guard.
+- **`client.process.blending(payload)` (`RefinOpt`):** Minimum-cost refinery/chemical LP & chance-constrained SOCP (`0.00e+00` exact parity vs. SciPy HiGHS) with sulfur/octane shadow duals.
+- **`client.networks.allocate(mode, payload)` (`WaveSlice`):** Conic SLA-fair 5G network slicing (`0.982` Jain fairness, `<= 95%` congestion ceiling).
+- **`client.compute.gpu_packing(payload)` (`PodPack`):** Exact MILP GPU/VRAM/vCPU cluster bin-packing across spot & on-demand nodes with anti-affinity spread.
 
 ```python
 # Refinery Crude Blending with exact sulfur & octane shadow duals
-blend = client.process.blending(
-    feeds=[
+blend = client.process.blending({
+    "feeds": [
         {"name": "Sweet_Crude", "unit_cost": 80.0, "sulfur_pct": 0.4, "octane": 92.0, "max_supply": 600.0},
         {"name": "Sour_Crude",  "unit_cost": 60.0, "sulfur_pct": 2.0, "octane": 86.0, "max_supply": 600.0},
     ],
-    target_demand=500.0, max_sulfur_pct=1.2, min_octane=89.0,
-)
+    "target_demand": 500.0,
+    "max_sulfur_pct": 1.2,
+    "min_octane": 89.0,
+})
 ```
 
 ### 4. Supply Chain, Cold-Chain, Fleet/EV Routing & 3D Packing (`FlowNet`, `ChainFlow`, `SwiftRoute`, `VoltRoute`, `PackCube`)
 
 - **`client.food.*` (`FlowNet` — 12 engines):** Arrhenius spoilage cold-chain CVaR (`8.35 ms`), FEFO age-cohort inventory (`25.1×` speedup), CIP allergen changeover scheduling (`49.9×`), and pan-India 2,500+ dark-store lateral EV rebalancing & 10-min rider batching.
 - **`client.routing.*` (`SwiftRoute` & `VoltRoute`):** Compiled Rust HGS/ALNS CVRPTW/PDPTW (`20.6%` shorter routes across 25 Manhattan landmarks in `55.2 ms`) and nonlinear CC-CV EV fleet charging & SoC-safe routing.
-- **`client.supply_chain.inventory(...)` (`ChainFlow`):** Multi-echelon two-stage stochastic base-stock inventory with direct Krama forecast handoff.
+- **`client.supply_chain.inventory(payload)` (`ChainFlow`):** Multi-echelon two-stage stochastic base-stock inventory with direct Krama forecast handoff.
 - **`client.packing.*` (`PackCube`):** Collision-free 3D container packing (gravity/fragile/CG checks) and exact 2D roll cutting stock (`98.41%` material yield, `0.00%` gap in `0.76 ms`).
 
 ### 5. Healthcare, Manufacturing, Workforce, Retail & Transit (`SurgFlow`, `JobForge`, `ShiftPulse`, `PriceCurve`, `MediaCone`, `TransitSync`)
 
-- **`client.scheduling.surgical_or(...)` (`SurgFlow`) & `.workforce(...)` (`ShiftPulse`):** Exact CP-SAT operating-room block packing with sterile turnover & emergency buffers, plus zero-clopening clinician & crew shift rostering.
-- **`client.manufacturing.job_shop(...)` (`JobForge`):** Flexible Job-Shop Scheduling (FJSP) across alternative machines with sequence setups and maintenance windows.
-- **`client.pricing.markdown(...)` (`PriceCurve`) & `.media_mix(...)` (`MediaCone`):** Elasticity markdown pricing and exponential-cone Marketing Mix Modeling (Hill saturation + adstock carryover).
-- **`client.scheduling.transit(...)` (`TransitSync`):** Conflict-free multi-line corridor timetabling and headway synchronization.
+- **`client.scheduling.surgical_or(payload)` (`SurgFlow`) & `.workforce(payload)` (`ShiftPulse`):** Exact CP-SAT operating-room block packing with sterile turnover & emergency buffers, plus zero-clopening clinician & crew shift rostering.
+- **`client.manufacturing.job_shop(payload)` (`JobForge`):** Flexible Job-Shop Scheduling (FJSP) across alternative machines with sequence setups and maintenance windows.
+- **`client.pricing.markdown(payload)` (`PriceCurve`) & `.media_mix(payload)` (`MediaCone`):** Elasticity markdown pricing and exponential-cone Marketing Mix Modeling (Hill saturation + adstock carryover).
+- **`client.scheduling.transit(payload)` (`TransitSync`):** Conflict-free multi-line corridor timetabling and headway synchronization.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/hlt_parama_01_surgflow_gantt.png" alt="SurgFlow certified hospital operating-room CP-SAT schedule" width="49%">
@@ -231,7 +258,7 @@ For buy-side quant teams, corporate finance, and risk desks, `FolioQuant` expose
   <img src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/folioquant_options_suite.png" alt="FolioQuant 6-panel Options and Derivatives analytics dashboard" width="49%">
 </p>
 
-See runnable cookbooks across domains in [`examples/`](examples/) and the **[36-Chart Real-Data Gallery](docs/gallery/index.md)**.
+See runnable cookbooks across domains in [`examples/`](examples/) and the **[24-Chart Real-Data Gallery](docs/gallery/index.md)**.
 
 ---
 
@@ -243,18 +270,20 @@ Install the lightweight thin-client Python SDK (`numpy`, `requests`, `pandas`):
 pip install conicfolio
 ```
 
-Optional cookbook extras:
+Optional extras:
 
 ```bash
-pip install "conicfolio[cookbook]"
+pip install "conicfolio[cookbook]"   # 29 local CVXPY / Clarabel / SciPy reference recipes
+pip install "conicfolio[data]"       # yfinance + pyarrow BYOD data connectors
 ```
 
 Generate a free API key at [conicfolio.com](https://conicfolio.com) and call any pillar or industry:
 
 ```python
+import os
 from conicfolio import ConicfolioClient
 
-client = ConicfolioClient(api_key="cf_live_your_api_key")
+client = ConicfolioClient(api_key=os.environ["CONICFOLIO_API_KEY"])
 
 # Parama — Last-mile fleet routing (one of 18 industry verticals)
 route = client.industries.solve(
@@ -269,7 +298,7 @@ route = client.industries.solve(
 print("Certified route:", route)
 ```
 
-Or call **Krama** and **Parama** directly over HTTPS (`https://api.conicfolio.com`)—or connect AI agents via the native **Model Context Protocol** endpoint at `https://api.conicfolio.com/mcp`:
+Or call **Krama** directly over HTTPS (`https://api.conicfolio.com`):
 
 ```bash
 # Krama — 9-decile calibrated forecast
@@ -279,19 +308,60 @@ curl -sS https://api.conicfolio.com/v1/krama/forecast \
   -d '{"series":[412,438,465,492,510,498,471,445,421,408,430,459],"horizon":6,"mode":"deep"}'
 ```
 
+Verify your local environment and installed solvers with the bundled CLI:
+
+```bash
+conicfolio info       # Package version, Python runtime, and platform details
+conicfolio doctor     # Optional dependencies and available open-source conic solvers
+conicfolio cookbook   # List the 29 local formulation recipes in conicfolio.cookbook
+```
+
+---
+
+## Python SDK Namespaces & Repository Layout
+
+### Verified `ConicfolioClient` Namespaces
+
+| Namespace | Vertical / Capability | Primary Methods |
+| :--- | :--- | :--- |
+| `client.orbitsat` | Space, Orbital Mechanics & SatCom | `powered_descent`, `oisl_routing`, `rf_satcom_beam`, `constellation_tasking`, `conjunction_avoidance`, `rendezvous_rpo`, `station_keeping`, `launch_rideshare`, `walker_constellation`, `orbital_transfer` |
+| `client.aerolink` | Aviation, Defense & eVTOL UTM | `tanker_refueling`, `fleet_readiness`, `airlift_mission`, `tail_mro_recovery`, `atfm_ground_delay`, `contrail_trajectory`, `crew_pairing`, `utm_evtol_corridor`, `allocate_network` |
+| `client.grid` · `client.process` | Power Grids & Process Refining | `grid.acopf`, `process.blending` |
+| `client.food` · `client.supply_chain` | Cold-Chain, Q-Commerce & MEIO | `food.coldchain`, `food.recipe_blend`, `food.route`, `food.schedule`, `food.network`, `supply_chain.inventory` |
+| `client.routing` · `client.packing` | Fleet / EV Routing & 3D Yield | `routing.last_mile`, `routing.vrptw`, `routing.pdptw`, `routing.ev`, `packing.container_3d`, `packing.cutting_stock` |
+| `client.scheduling` · `client.manufacturing` | Healthcare, Crew, Transit & FJSP | `scheduling.surgical_or`, `scheduling.workforce`, `scheduling.transit`, `manufacturing.job_shop` |
+| `client.pricing` · `client.compute` · `client.networks` | Retail, MMM, GPU & 5G Slicing | `pricing.markdown`, `pricing.media_mix`, `compute.gpu_packing`, `networks.allocate` |
+| `client.portfolio` · `client.valuation` · `client.options` · `client.factors` · `client.backtest` · `client.institutions` · `client.credit` | Quantitative Finance (`FolioQuant`) | `solve_fast`, `full_model`, `price`, `strategy`, `chain_analytics`, `optimize_book` |
+| `client.agents` · `client.industries` · `client.verticals` | AI Agents, MCP & Router | `agents.get_tool_schemas`, `agents.verify_and_repair`, `industries.solve`, `verticals.catalog` |
+
+### Repository Layout
+
+```text
+conicfolio/
+├── conicfolio/     # Public Apache-2.0 Python SDK, CLI, BYOD data connectors & optional cookbook
+├── examples/       # 15 runnable Python scripts across OrbitSat, AeroLink, GridPulse, RefinOpt, FlowNet, SurgFlow & FolioQuant
+├── notebooks/      # Interactive Jupyter quickstart notebooks
+├── docs/           # ReadTheDocs Material source (API reference, MCP guide, 24-chart real-data gallery, benchmarks)
+├── tests/          # Unit & contract test suite (pytest) covering client, vertical namespaces, CLI & cookbook
+├── fuzz/           # Atheris payload validation fuzzing harness
+├── server.json     # Official MCP Registry manifest (io.github.Anagatam/conicfolio)
+├── llms.txt        # Compact machine-readable specification for AI crawlers & coding agents
+└── CITATION.cff    # Structured software citation metadata
+```
+
 ---
 
 ## Security, Zero Retention & Supply-Chain Integrity
 
 - **Stateless Cloud API (Zero Data Retention):** `conicfolio` operates exclusively as a stateless HTTPS Cloud API. Request payloads execute in isolated volatile memory and clear immediately upon response—never written to disk, never logged, and never used to train models.
 - **Bring Your Own Data (BYOD):** Hosted endpoints never scrape or redistribute licensed third-party data; clients pass numerical arrays directly per request.
-- **Zero Backend Code in Public SDK:** This Apache-2.0 repository contains strictly the lightweight thin-client Python SDK, CLI, and documentation—verified with CodeQL SAST, Atheris fuzzing, SHA-256 hash-pinned CI, SLSA Level 3 cryptographic release provenance, and OpenSSF Scorecard (`8.0/10`). See [SECURITY.md](SECURITY.md) for responsible disclosure.
+- **Zero Backend Code in Public SDK:** This Apache-2.0 repository contains strictly the lightweight thin-client Python SDK, CLI, cookbook, and documentation—verified with CodeQL SAST, Atheris fuzzing, SHA-256 hash-pinned CI, SLSA Level 3 cryptographic release provenance, and OpenSSF Scorecard. See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md) for full architecture and responsible disclosure.
 
 ---
 
 ## AI Agents, Model Context Protocol (`/mcp` · 76 Tools) & Machine Discovery
 
-Connect **Claude Desktop, Cursor, Windsurf, Gemini, OpenAI, LangGraph, CrewAI, or Antigravity** directly to all 18 verticals over Streamable HTTP MCP:
+Connect **Claude Desktop, Cursor, Windsurf, VS Code, Gemini, OpenAI, LangGraph, CrewAI, or Antigravity** directly to all 18 verticals over Streamable HTTP MCP:
 
 ```json
 {
@@ -304,19 +374,45 @@ Connect **Claude Desktop, Cursor, Windsurf, Gemini, OpenAI, LangGraph, CrewAI, o
 }
 ```
 
+- **MCP Integration Guide:** [docs/ai/mcp.md](docs/ai/mcp.md)
 - **MCP Tools Endpoint (`76` deduplicated tools):** [`https://api.conicfolio.com/mcp/tools`](https://api.conicfolio.com/mcp/tools)
-- **Cached Pre-Gzipped OpenAPI 3.1 (`313` paths, `308` strict schemas):** [`https://api.conicfolio.com/openapi.json`](https://api.conicfolio.com/openapi.json)
+- **Cached Pre-Gzipped OpenAPI 3.1 (`315` paths, `308` strict schemas):** [`https://api.conicfolio.com/openapi.json`](https://api.conicfolio.com/openapi.json)
 - **LLM Context Manifests:** [`conicfolio.com/llms.txt`](https://conicfolio.com/llms.txt) · [`conicfolio.com/llms-full.txt`](https://conicfolio.com/llms-full.txt)
 - **Google A2A Agent Card & MCP Manifest:** [`/.well-known/agent.json`](https://conicfolio.com/.well-known/agent.json) · [`/.well-known/mcp.json`](https://conicfolio.com/.well-known/mcp.json)
 
 ---
 
-## Resources
+## Citation
+
+If you use `conicfolio` (Parama or Krama) in research, benchmarking, or production systems, please cite using [`CITATION.cff`](CITATION.cff) or the BibTeX entry below:
+
+<details>
+<summary>Show BibTeX entry</summary>
+
+```bibtex
+@software{conicfolio2026,
+  author  = {{Anagatam Technologies Private Limited}},
+  title   = {conicfolio: Multi-Industry Deterministic Mathematical Optimization and Conformal Forecasting Platform},
+  version = {2026.12.1},
+  year    = {2026},
+  url     = {https://github.com/Anagatam/conicfolio},
+  license = {Apache-2.0}
+}
+```
+
+</details>
+
+---
+
+## Contributing, License & Resources
+
+Contributions to the Python SDK, examples, documentation, and test suite are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Released under the [Apache-2.0 License](LICENSE).
 
 - **Platform & Interactive Sandbox:** [conicfolio.com](https://conicfolio.com)
 - **Documentation (Mintlify & ReadTheDocs):** [docs.conicfolio.com](https://docs.conicfolio.com) · [conicfolio.readthedocs.io](https://conicfolio.readthedocs.io)
 - **Live Benchmarks:** [conicfolio.com/benchmarks](https://conicfolio.com/benchmarks)
 - **Pricing & Free Academic (.edu) Tier:** [conicfolio.com/pricing](https://conicfolio.com/pricing)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - **General & Enterprise Inquiries:** [contact@conicfolio.com](mailto:contact@conicfolio.com)
 - **Security & Support:** [support@conicfolio.com](mailto:support@conicfolio.com)
 

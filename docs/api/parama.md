@@ -28,17 +28,17 @@ Knowing what might happen is only half the decision—real operations must satis
 | 02 | **Supply Chain & MEIO** | `/v1/supply-chain/inventory:optimize` | Capacitated facility design, multi-echelon flow, and safety stock |
 | 03 | **Last-Mile Fleet Routing** | `/v1/routing/last-mile:dispatch` | Multi-depot capacitated vehicle routing with time windows |
 | 04 | **Electric Vehicle Fleets** | `/v1/routing/ev-fleet:optimize` | EV fleet routing with state-of-charge limits and partial charging |
-| 05 | **Food & Cold-Chain** | `/v1/food/coldchain:optimize` | Perishable shelf-life replenishment, recipe blending, and washdown scheduling |
+| 05 | **Food & Cold-Chain** | `/v1/food/coldchain:optimize` | Perishable shelf-life replenishment, Arrhenius spoilage CVaR, recipe blending, and washdown scheduling |
 | 06 | **Municipal Public Transit** | `/v1/scheduling/transit:solve` | Periodic timetable synchronization and transfer-wait minimization |
 | 07 | **3D Packing & Cutting Stock** | `/v1/packing/container-3d:solve` | 3D container load planning and minimal-waste 1D/2D roll & sheet cutting |
 | 08 | **Chemical, Refining & Mining** | `/v1/process/blending:solve` | Multi-tank quality blending and open-pit precedence scheduling |
 | 09 | **Workforce & Crew Rostering** | `/v1/scheduling/workforce:solve` | Fair shift, rest-window, zero-clopening, and skill-coverage rostering |
 | 10 | **Manufacturing & Projects** | `/v1/manufacturing/job-shop:schedule` | Flexible shop-floor sequencing with setup and maintenance blackouts |
 | 11 | **Healthcare Surgical OR** | `/v1/scheduling/surgical-or:solve` | Operating-room block scheduling with sterile turnover enforcement |
-| 12 | **Cloud Compute Placement** | `/v1/compute/cluster-packing:solve` | Multi-dimensional cluster placement with anti-affinity constraints |
+| 12 | **Cloud Compute Placement** | `/v1/compute/gpu-packing:solve` | Exact MILP GPU/VRAM/vCPU cluster placement with anti-affinity constraints |
 | 13 | **Retail & Assortment Pricing** | `/v1/pricing/markdown:optimize` | Elasticity-aware markdown ladders and cross-SKU assortment optimization |
 | 14 | **Marketing Mix Modeling** | `/v1/pricing/media-mix:optimize` | Diminishing-return channel saturation and optimal ad budget allocation |
-| 15 | **Aviation Hub Capacity** | `/v1/networks/aviation:allocate` | Hub slot congestion allocation and resilient network flow |
-| 16 | **Aerospace SatCom Beams** | `/v1/networks/space:allocate` | Rain-fade resilient spot-beam power and throughput allocation |
+| 15 | **Aviation & Defense Fleet** | `/v1/aerolink:tanker_refueling` *(+ 8 engines)* | Boom-vs-drogue tanker refueling, RAND METRIC spares, crew pairing, eVTOL UTM & hub allocation |
+| 16 | **Aerospace, Space & SatCom** | `/v1/orbitsat:powered_descent` *(+ 9 engines)* | Mars/lunar LCvx landing, Walker-Delta OISL laser routing, Ka-band RF SatCom & debris CAM |
 | 17 | **Telecom 5G Slicing** | `/v1/networks/telecom:allocate` | Latency-bounded slice allocation and N-1 link-failure resilient routing |
 | 18 | **Quantitative Finance** | `/v1/portfolio:optimize` | Factor risk allocation, cardinality construction, risk parity, and tail-risk control |

@@ -14,17 +14,19 @@ from conicfolio import ConicfolioClient
 def main() -> None:
     client = ConicfolioClient(api_key=os.environ["CONICFOLIO_API_KEY"])
     res = client.orbitsat.powered_descent(
-        initial_position_m=[2000.0, 0.0, 1500.0],
-        initial_velocity_mps=[-100.0, 0.0, -75.0],
-        wet_mass_kg=1905.0,
-        dry_mass_kg=1505.0,
-        gravity_mps2=3.7114,
-        min_thrust_n=4972.0,
-        max_thrust_n=13260.0,
-        isp_s=225.0,
-        glide_slope_deg=4.0,
-        n_steps=40,
-        include_charts_base64=True,
+        {
+            "initial_position_m": [2000.0, 0.0, 1500.0],
+            "initial_velocity_mps": [-100.0, 0.0, -75.0],
+            "wet_mass_kg": 1905.0,
+            "dry_mass_kg": 1505.0,
+            "gravity_mps2": 3.7114,
+            "min_thrust_n": 4972.0,
+            "max_thrust_n": 13260.0,
+            "isp_s": 225.0,
+            "glide_slope_deg": 4.0,
+            "n_steps": 40,
+            "include_charts_base64": True,
+        }
     )
     print(
         f"Status={res['status']} | Fuel={res['fuel_consumed_kg']:.2f} kg | "
