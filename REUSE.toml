@@ -1,0 +1,34 @@
+version = 1
+SPDX-PackageName = "conicfolio"
+SPDX-PackageSupplier = "Anagatam Technologies Private Limited <support@conicfolio.com>"
+SPDX-PackageDownloadLocation = "https://github.com/Anagatam/conicfolio"
+
+[[annotations]]
+path = [
+  "*.md",
+  "*.cff",
+  "*.json",
+  "*.toml",
+  "*.txt",
+  "*.yml",
+  "*.yaml",
+  ".gitattributes",
+  ".gitignore",
+  ".pre-commit-config.yaml",
+  ".readthedocs.yaml",
+  ".github/**",
+  "assets/**",
+  "docs/**",
+  "notebooks/**",
+  "conicfolio/py.typed",
+  "conicfolio/cookbook/*.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Anagatam Technologies Private Limited"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["LICENSE", "LICENSES/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Apache Software Foundation"
+SPDX-License-Identifier = "Apache-2.0"

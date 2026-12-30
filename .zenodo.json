@@ -1,0 +1,38 @@
+{
+  "title": "conicfolio: Multi-Industry Deterministic Mathematical Optimization & Conformal Forecasting Platform",
+  "description": "Official Apache-2.0 Python SDK, CLI, cookbook, and documentation for conicfolio — calibrated probabilistic forecasting (Krama) and mathematically certified conic, QP, MIQP, CVaR, and DRO optimization (Parama) across 18 industry verticals.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "2026.12.1",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Anagatam Technologies Private Limited",
+      "affiliation": "Anagatam Technologies Private Limited, Gujarat, India"
+    }
+  ],
+  "keywords": [
+    "mathematical-optimization",
+    "conic-optimization",
+    "conformal-forecasting",
+    "operations-research",
+    "aerospace-guidance",
+    "power-grid-acopf",
+    "vehicle-routing",
+    "supply-chain-optimization",
+    "quantitative-finance"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Anagatam/conicfolio",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://conicfolio.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
