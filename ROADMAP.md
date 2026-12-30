@@ -7,7 +7,7 @@ This roadmap tracks planned improvements for the **Apache-2.0 `conicfolio` Pytho
 - Typed resource namespaces across all 18 industry verticals (`FolioQuant`, `FlowNet`, `OrbitSat`, `AeroLink`, `GridPulse`, `SwiftRoute`, `ChainFlow`, `VoltRoute`, `RefinOpt`, `WaveSlice`, `PodPack`, `PackCube`, `JobForge`, `SurgFlow`, `ShiftPulse`, `PriceCurve`, `MediaCone`, `TransitSync`)
 - Strict Ruff (`E, F, W, B, I, UP, SIM, C4, PIE, PT, RUF`) and `mypy` CI enforcement
 - Tokenless PyPI Trusted Publishing (OIDC) with PEP 740 provenance & SLSA Level 3 build attestations
-- OpenSSF Scorecard (`8/10`) and OpenSSF Best Practices (`passing`, `#19058`)
+- OpenSSF Scorecard (`8/10`) and OpenSSF Best Practices (`silver`, `235%`, `#19058`)
 - 76 MCP tools published in the Official MCP Registry (`io.github.Anagatam/conicfolio`)
 
 ## Planned (2027)
