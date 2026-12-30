@@ -29,6 +29,19 @@ The `conicfolio` repository contains the **thin-client Python SDK, CLI, optional
 | `requests` | HTTPS/TLS REST client | Apache-2.0 |
 | `pandas` | Optional tabular helpers / DataFrame inputs | BSD-3-Clause |
 
+## Reproducible Wheel Build Verification
+
+Wheels are bit-for-bit reproducible with a fixed `SOURCE_DATE_EPOCH`:
+
+```bash
+SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist1
+SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
+shasum -a 256 dist1/*.whl dist2/*.whl
+```
+
+Verified on `conicfolio 2026.12.1`:
+`3b2f124044161a00557a256597bb879e7c1c3dc41cfb89969a23d2c9af3d858e`
+
 ## Assurance Case Summary
 
 - **Claim:** The `conicfolio` Python SDK safely mediates HTTPS communication between caller code and the stateless `conicfolio` Cloud API without retaining user data, bundling credentials, or executing unsafe native code.
