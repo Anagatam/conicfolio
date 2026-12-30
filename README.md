@@ -210,6 +210,18 @@ pip install conicfolio
 
 Optional extras: `pip install "conicfolio[cookbook]"` (29 local CVXPY / Clarabel / SciPy recipes) · `pip install "conicfolio[data]"` (`yfinance` + `pyarrow` BYOD loaders).
 
+### Reproducible wheel verification
+
+To verify that two wheel builds are identical, use the same `SOURCE_DATE_EPOCH`
+for both builds and compare their SHA-256 checksums. The complete command and
+the reference checksum are in [Reproducible Wheel Build Verification](docs/architecture.md#reproducible-wheel-build-verification).
+
+```bash
+SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist1
+SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
+shasum -a 256 dist1/*.whl dist2/*.whl
+```
+
 ### 1. Python SDK — Optimize Any Industry
 
 ```python
