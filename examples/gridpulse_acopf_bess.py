@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """GridPulse SDK Example: SOCP AC-OPF Dispatch & 24-Hour BESS Storage Arbitrage.
 
 Run with:

@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Quantitative portfolio workflow using synthetic multi-factor benchmark data."""
 
 import numpy as np

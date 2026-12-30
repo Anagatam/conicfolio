@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Quickstart demonstrating ConicFolio Cookbook conic formulations."""
 
 import numpy as np

@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Atheris coverage-guided fuzz harness for `conicfolio` public SDK payload & endpoint validation."""
 
 from __future__ import annotations

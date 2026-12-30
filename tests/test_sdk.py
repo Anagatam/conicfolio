@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """
 Comprehensive Unit & Optional Live FastAPI Integration Tests for `public-sdk`
 =============================================================================

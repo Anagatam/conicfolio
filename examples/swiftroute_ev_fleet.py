@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """SwiftRoute & VoltRoute SDK Example: Last-Mile CVRPTW & Nonlinear CC-CV EV Fleet Routing.
 
 Run with:

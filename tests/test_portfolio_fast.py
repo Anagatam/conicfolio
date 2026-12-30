@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Regression tests for B01, B02, B05, and B17 in the public SDK."""
 
 from __future__ import annotations

@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """RefinOpt SDK Example: Minimum-Cost Refinery Crude Blending with Sulfur & Octane Shadow Duals.
 
 Run with:

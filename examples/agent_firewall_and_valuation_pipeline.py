@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Public SDK Cookbook: AI-Agent Hallucination Firewall, Reverse DCF,
 Closed-Loop Valuation-to-Portfolio Pipeline, and Multi-Provider Agent Tool Export.
 

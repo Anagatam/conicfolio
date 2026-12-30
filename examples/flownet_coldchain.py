@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """FlowNet SDK Example: Perishable Cold-Chain FEFO Inventory & Spoilage CVaR Optimization.
 
 Run with:

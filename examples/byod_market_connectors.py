@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Bring-Your-Own-Data (BYOD) example using SQLite and DataFrames without redistributing third-party feeds."""
 
 import sqlite3

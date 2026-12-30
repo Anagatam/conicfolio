@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """FolioQuant SDK Cookbook: Low-Latency solve_fast, Retained Workspaces & DataFrame Parity.
 
 Run with:

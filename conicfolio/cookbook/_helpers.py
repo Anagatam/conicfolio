@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Shared internal helpers for the ConicFolio Cookbook package."""
 
 from __future__ import annotations

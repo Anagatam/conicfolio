@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Conicfolio Public SDK Cookbook: Global Quant Factor Library & Alpha Factory (`client.factors`).
 
 Demonstrates end-to-end usage of the 12-group, 3,480-item global equity factor library:

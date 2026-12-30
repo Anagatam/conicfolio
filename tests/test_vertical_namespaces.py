@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Unit tests for all 12 ConicFolio industry vertical SDK resource namespaces."""
 
 from __future__ import annotations

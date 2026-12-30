@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Unit tests for client.valuation resource in the public SDK."""
 
 from __future__ import annotations

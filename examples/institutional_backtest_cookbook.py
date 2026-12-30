@@ -1,3 +1,6 @@
+# Copyright 2026 Anagatam Technologies Private Limited
+# SPDX-License-Identifier: Apache-2.0
+
 """Conicfolio Public SDK Cookbook: Institutional Event-Driven Backtest & CPCV Engine (`client.backtest`).
 
 Demonstrates the LEAN-upgraded 5-Stage Algorithm Framework, Safe-Rust Event-Driven Simulator,
