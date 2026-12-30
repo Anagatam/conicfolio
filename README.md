@@ -48,6 +48,7 @@
 [![Zero Retention](https://img.shields.io/badge/retention-0%20B%20(RAM%20only)-334155.svg)](SECURITY.md)
 [![DPIIT](https://img.shields.io/badge/Startup%20India%20DPIIT-DIPP158593-F26522.svg)](https://www.startupindia.gov.in/content/sih/en/block-chain-recognised-certificate.html?DIPP=DIPP158593)
 ![MSME Udyam](https://img.shields.io/badge/MSME%20Udyam-UDYAM--GJ--11--0012056-1E3A8A.svg)
+![D-U-N-S](https://img.shields.io/badge/D--U--N--S-738652470-003B71.svg)
 
 </div>
 
@@ -336,6 +337,12 @@ See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md) for full
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/msme-udyam-card-dark.png">
     <img alt="MSME Udyam Registered Enterprise · Registration No. UDYAM-GJ-11-0012056" src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/msme-udyam-card.png" width="760">
+  </picture>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/duns-card-dark.png">
+    <img alt="Dun & Bradstreet D-U-N-S Number · 738652470" src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/duns-card.png" width="760">
   </picture>
 </p>
 
