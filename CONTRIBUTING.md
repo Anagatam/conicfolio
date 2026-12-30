@@ -52,10 +52,15 @@ mypy conicfolio
 ## Pull Request Checklist
 
 - [ ] `pytest tests -v --tb=short` passes locally.
-- [ ] `ruff check conicfolio tests` reports zero errors.
+- [ ] `ruff check conicfolio tests examples` reports zero errors.
 - [ ] `mypy conicfolio` reports zero errors.
 - [ ] Documentation / `examples/` match actual `conicfolio/client.py` method signatures (e.g., `payload` dicts on vertical resource methods).
 - [ ] No credentials, licensed datasets, or backend solver internals are included.
+- [ ] Contributions follow the [Developer Certificate of Origin (DCO)](https://developercertificate.org/) (`git commit -s` recommended) and project governance in [`GOVERNANCE.md`](GOVERNANCE.md).
+
+## Starter Tasks
+
+New contributors can look for issues labeled `good first issue` on [GitHub Issues](https://github.com/Anagatam/conicfolio/issues).
 
 ---
 

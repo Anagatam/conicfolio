@@ -62,4 +62,4 @@ If you identify a potential security vulnerability or have questions regarding d
 - **Security & Technical Support:** [support@conicfolio.com](mailto:support@conicfolio.com)
 - **General & Enterprise Inquiries:** [contact@conicfolio.com](mailto:contact@conicfolio.com)
 - **Response SLA:** Initial triage within 24 business hours; transparent remediation updates based on severity.
-- Please report security vulnerabilities privately via email rather than opening public GitHub issues.
+- **Coordinated Disclosure & Credit:** Please report security vulnerabilities privately via email rather than opening public GitHub issues. Once a fix is released, we credit reporters in our release notes / `CHANGELOG.md` (with their permission).
