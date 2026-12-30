@@ -42,6 +42,7 @@
 [![Supply-Chain Scanners](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/security-scanners.yml?branch=main&label=Zizmor%20%2B%20OSV&color=16A34A)](https://github.com/Anagatam/conicfolio/actions/workflows/security-scanners.yml)
 [![deps.dev](https://img.shields.io/badge/deps.dev-indexed-4285F4.svg?logo=google&logoColor=white)](https://deps.dev/pypi/conicfolio)
 [![SLSA Provenance](https://img.shields.io/badge/SLSA-Level%203%20Signed-1D4ED8.svg)](https://github.com/Anagatam/conicfolio/releases)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25798567.svg)](https://doi.org/10.5281/zenodo.25798567)
 <br/>
 [![GitHub Stars](https://img.shields.io/github/stars/Anagatam/conicfolio?style=flat&logo=github&color=111111)](https://github.com/Anagatam/conicfolio/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/Anagatam/conicfolio?logo=git&color=475569)](https://github.com/Anagatam/conicfolio/commits/main)
@@ -359,6 +360,7 @@ See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md) for full
   title   = {conicfolio: Multi-Industry Deterministic Mathematical Optimization and Conformal Forecasting Platform},
   version = {2026.12.2},
   year    = {2026},
+  doi     = {10.5281/zenodo.25798567},
   url     = {https://github.com/Anagatam/conicfolio},
   license = {Apache-2.0}
 }
