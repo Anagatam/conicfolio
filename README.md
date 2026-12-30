@@ -37,6 +37,7 @@
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/codeql.yml?branch=main&label=CodeQL&logo=github&logoColor=white&color=0EA5E9)](https://github.com/Anagatam/conicfolio/security/code-scanning)
 [![Codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg)](https://codecov.io/gh/Anagatam/conicfolio)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19058/badge)](https://www.bestpractices.dev/projects/19058)
 [![SLSA Provenance](https://img.shields.io/badge/SLSA-Level%203%20Signed-1D4ED8.svg)](https://github.com/Anagatam/conicfolio/releases)
 <br/>
 [![GitHub Stars](https://img.shields.io/github/stars/Anagatam/conicfolio?style=flat&logo=github&color=111111)](https://github.com/Anagatam/conicfolio/stargazers)
