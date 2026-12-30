@@ -1,6 +1,7 @@
 """Quantitative portfolio workflow using synthetic multi-factor benchmark data."""
 
 import numpy as np
+
 from conicfolio import load_market_data
 from conicfolio.cookbook import (
     DistributionallyRobustPortfolio,

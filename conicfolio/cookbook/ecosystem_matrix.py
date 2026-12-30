@@ -10,7 +10,6 @@ CVXPY, Pyomo, Convex.jl) paired with ConicFolio's unified cookbook registry.
 
 from typing import Any, Dict, List
 
-
 LIBRARY_CAPABILITY_MATRIX: List[Dict[str, Any]] = [
     {
         "library": "ConicFolio Enterprise",

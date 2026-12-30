@@ -14,10 +14,12 @@ Institutional portfolio optimization formulations spanning:
 """
 
 from __future__ import annotations
+
 import math
 from typing import Any, Dict, List, Optional
-import numpy as np
+
 import cvxpy as cp
+import numpy as np
 
 from ._helpers import build_problem, normalize_status, to_float
 
@@ -264,7 +266,7 @@ class TaxAwareTurnoverMILP:
             cp.sum(delta_plus) <= turnover_cap,
         ]
         if lot_size is not None and lot_size > 0:
-            max_lots = int(math.floor(1.0 / lot_size)) + 1
+            max_lots = math.floor(1.0 / lot_size) + 1
             lots = cp.Variable(n, integer=True)
             cons.extend([lots >= 0, lots <= max_lots, w == lot_size * lots])
 

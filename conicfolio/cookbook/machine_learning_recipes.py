@@ -14,9 +14,11 @@ Formulations for statistical estimation, machine learning, and geometry:
 """
 
 from __future__ import annotations
+
 from typing import Any, Dict, List
-import numpy as np
+
 import cvxpy as cp
+import numpy as np
 
 from ._helpers import build_problem, normalize_status, to_float
 

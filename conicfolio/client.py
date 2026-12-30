@@ -20,6 +20,7 @@ from __future__ import annotations
 import os
 import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
+
 import numpy as np
 import requests
 
@@ -437,9 +438,12 @@ def _validate_api_response(
                     "Backend returned OPTIMAL status without literal boolean verified=True in certify_kkt."
                 )
             for key, val in cert.items():
-                if isinstance(val, (int, float)) and not isinstance(val, bool):
-                    if not np.isfinite(float(val)):
-                        raise ConicFolioAPIError(f"Non-finite certificate metric '{key}': {val!r}.")
+                if (
+                    isinstance(val, (int, float))
+                    and not isinstance(val, bool)
+                    and not np.isfinite(float(val))
+                ):
+                    raise ConicFolioAPIError(f"Non-finite certificate metric '{key}': {val!r}.")
 
     if "weights" in raw and raw["weights"] is not None:
         try:
@@ -829,7 +833,7 @@ class OptimizationStudyClient(BaseAPIClient):
 class _PortfolioResource:
     """Stripe-style namespace for ``client.portfolio`` endpoints."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def solve(
@@ -942,9 +946,7 @@ class _PortfolioResource:
                 np_arr = np.asarray(arr, dtype=np.float64)
                 if not np.isfinite(np_arr).all():
                     raise ValidationError(f"Non-finite values in '{key}'.")
-                if key in ("expected_returns", "specific_variances", "w_min", "w_max", "current_weights") and np_arr.ndim == 1:
-                    expected_assets = expected_assets or int(np_arr.shape[0])
-                elif key in ("factor_loadings", "covariance_matrix") and np_arr.ndim == 2:
+                if (key in ("expected_returns", "specific_variances", "w_min", "w_max", "current_weights") and np_arr.ndim == 1) or (key in ("factor_loadings", "covariance_matrix") and np_arr.ndim == 2):
                     expected_assets = expected_assets or int(np_arr.shape[0])
                 payload[key] = np_arr.tolist()
 
@@ -1031,7 +1033,7 @@ class _PortfolioResource:
 class _IndustriesResource:
     """Stripe-style namespace for ``client.industries`` cross-industry solvers & jobs."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def solve(self, problem_type: str, idempotency_key: Optional[str] = None, **params: Any) -> Dict[str, Any]:
@@ -1061,7 +1063,7 @@ class _IndustriesResource:
 class _StudiesResource:
     """Stripe-style namespace for ``client.studies`` black-box Ask/Tell optimization."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def create(
@@ -1091,7 +1093,7 @@ class _StudiesResource:
 class _CatalogResource:
     """Stripe-style namespace for ``client.catalog`` discovery & recommendation."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def models(self) -> Dict[str, Any]:
@@ -1113,7 +1115,7 @@ class _CatalogResource:
 class _TelemetryResource:
     """Stripe-style namespace for ``client.telemetry`` SLO health, quota & metrics."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def health(self) -> Dict[str, Any]:
@@ -1141,7 +1143,7 @@ def _to_json_param(val: Any) -> Any:
 class _CookbookResource:
     """Stripe-style namespace for ``client.cookbook`` remote recipe discovery & execution."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def recipes(self, category: Optional[str] = None) -> Dict[str, Any]:
@@ -1161,7 +1163,7 @@ class _CookbookResource:
 class _KeysResource:
     """Self-service namespace for ``client.keys`` public Free-tier API key provisioning."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def issue(self, email: str, name: str = "", organization: str = "", bind: bool = True) -> Dict[str, Any]:
@@ -1178,7 +1180,7 @@ class _KeysResource:
 class _AdminResource:
     """Enterprise-only control namespace for ``client.admin`` live operations."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def reload(self, purge_windows: bool = False, clear_idempotency: bool = False) -> Dict[str, Any]:
@@ -1199,7 +1201,7 @@ class _AdminResource:
 class _ValuationResource:
     """Stripe-style namespace for ``client.valuation`` certified corporate & asset valuation models."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def _call(self, path: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1312,7 +1314,7 @@ class _ValuationResource:
 class _AgentsResource:
     """Stripe-style namespace for ``client.agents`` universal AI-agent integration & proposal firewall."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def get_tool_schemas(
@@ -1359,7 +1361,7 @@ class _AgentsResource:
 class _FactorsResource:
     """Stripe-style namespace for ``client.factors`` global quantitative factor library, custom risk models, alpha & index construction."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def _post(self, path: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1422,7 +1424,7 @@ class _FactorsResource:
 class _BacktestResource:
     """Stripe-style namespace for ``client.backtest`` safe-Rust event-driven backtesting, 5-stage Algorithm Framework, CPCV, capacity & stress replay."""
 
-    def __init__(self, parent: "ConicFolioClient") -> None:
+    def __init__(self, parent: ConicFolioClient) -> None:
         self._client = parent
 
     def _post(self, path: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1480,7 +1482,7 @@ class _BacktestResource:
 class _OptionsResource:
     """Thin-client wrapper for conicfolio Institutional Options OS (`/v1/options:*`: 19 models, Strategy Builder, Dealer GEX Chain, Optimizer & Hedger)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     @staticmethod
@@ -1500,7 +1502,7 @@ class _OptionsResource:
                 import matplotlib.pyplot as _plt
 
                 img = _mpimg.imread(_io.BytesIO(png_bytes), format="png")
-                fig, ax = _plt.subplots(figsize=(16, 10))
+                _fig, ax = _plt.subplots(figsize=(16, 10))
                 ax.imshow(img)
                 ax.axis("off")
                 _plt.tight_layout(pad=0.1)
@@ -1600,7 +1602,7 @@ class _OptionsResource:
 class _InstitutionsResource:
     """Thin-client wrapper for conicfolio 8-Vertical Institutional OS (`/v1/institutions:*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def catalog(self) -> Dict[str, Any]:
@@ -1663,7 +1665,7 @@ class _InstitutionsResource:
 class _VerticalsResource:
     """Thin-client discovery & charting helper across all 18 canonical conicfolio Parama industry verticals."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def catalog(self) -> Dict[str, Any]:
@@ -1694,7 +1696,7 @@ class _VerticalsResource:
 class _FoodResource:
     """Thin-client wrapper for Food, Beverage, Cold-Chain & India Q-Commerce Dark-Store OS (`/v1/food/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def coldchain(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1734,7 +1736,7 @@ class _FoodResource:
 class _RoutingResource:
     """Thin-client wrapper for SwiftRoute Logistics, CVRPTW, PDPTW & EV Fleet OS (`/v1/routing/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def vrptw(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1759,7 +1761,7 @@ class _RoutingResource:
 class _GridResource:
     """Thin-client wrapper for GridPulse Energy AC-OPF & BESS OS (`/v1/grid/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def acopf(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1769,7 +1771,7 @@ class _GridResource:
 class _SupplyChainResource:
     """Thin-client wrapper for ChainFlow Supply Chain MEIO & FlowNet Cold-Chain (`/v1/supply-chain/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def inventory(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1782,7 +1784,7 @@ class _SupplyChainResource:
 class _PackingResource:
     """Thin-client wrapper for PackCube 3D Container & 2D Cutting-Stock (`/v1/packing/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def container_3d(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1795,7 +1797,7 @@ class _PackingResource:
 class _ComputeResource:
     """Thin-client wrapper for PodPack Cloud & GPU Cluster Packing (`/v1/compute/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def gpu_packing(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1805,7 +1807,7 @@ class _ComputeResource:
 class _ManufacturingResource:
     """Thin-client wrapper for JobForge Manufacturing Flexible Job-Shop (`/v1/manufacturing/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def job_shop(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1815,7 +1817,7 @@ class _ManufacturingResource:
 class _PricingResource:
     """Thin-client wrapper for PriceCurve Markdown & MediaCone Media-Mix (`/v1/pricing/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def markdown(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1828,7 +1830,7 @@ class _PricingResource:
 class _SchedulingResource:
     """Thin-client wrapper for ShiftPulse Workforce, SurgFlow OR & TransitSync (`/v1/scheduling/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def workforce(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1844,7 +1846,7 @@ class _SchedulingResource:
 class _ProcessResource:
     """Thin-client wrapper for RefinOpt Chemical & Refinery Blending OS (`/v1/process/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def blending(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1854,7 +1856,7 @@ class _ProcessResource:
 class _NetworksResource:
     """Thin-client wrapper for AeroLink Telecom, Cloud & Satellite Networks OS (`/v1/networks/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def allocate(self, mode: str, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1864,7 +1866,7 @@ class _NetworksResource:
 class _CreditResource:
     """Thin-client wrapper for Parama Credit & Lending RAROC Book OS (`/v1/credit:*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def optimize_book(self, payload: Dict[str, Any], idempotency_key: Optional[str] = None) -> Dict[str, Any]:
@@ -1877,7 +1879,7 @@ class _CreditResource:
 class _OrbitSatResource:
     """Thin-client wrapper for OrbitSat Space, Constellations, Powered-Descent & SatCom (`/v1/orbitsat:*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def catalog(self) -> Dict[str, Any]:
@@ -1941,7 +1943,7 @@ class _OrbitSatResource:
 class _AeroLinkResource:
     """Thin-client wrapper for AeroLink Aviation, Fleet Readiness, Airlift & Resilient Networks (`/v1/aerolink:*`, `/v1/networks/*`)."""
 
-    def __init__(self, client: "ConicFolioClient"):
+    def __init__(self, client: ConicFolioClient):
         self._client = client
 
     def catalog(self) -> Dict[str, Any]:

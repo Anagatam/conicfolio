@@ -1,6 +1,7 @@
 """Quickstart demonstrating ConicFolio Cookbook conic formulations."""
 
 import numpy as np
+
 from conicfolio.cookbook import (
     BinaryQuadraticSDP,
     DownsideRiskSuite,

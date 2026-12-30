@@ -30,7 +30,8 @@ def _get_sdk():
         os.path.join(pkg_dir, "__init__.py"),
         submodule_search_locations=[pkg_dir],
     )
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     sys.modules["conicfolio_cov_alias"] = mod
     spec.loader.exec_module(mod)

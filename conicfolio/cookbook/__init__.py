@@ -18,90 +18,86 @@ A unified mathematical optimization cookbook of canonical recipes spanning:
 """
 
 from .canonical_cones import (
-    SecondOrderCone,
-    PowerConeRecipes,
     ExponentialConeRecipes,
-    SemidefiniteConeRecipes,
     GeometricAndHarmonicMeanRecipes,
+    PowerConeRecipes,
+    SecondOrderCone,
+    SemidefiniteConeRecipes,
 )
-
+from .ecosystem_matrix import (
+    COOKBOOK_CATALOG,
+    LIBRARY_CAPABILITY_MATRIX,
+    get_cookbook_catalog,
+    get_ecosystem_comparison,
+)
+from .industrial_engineering_recipes import (
+    GeometricFacilityLocation,
+    GeometricProgrammingToolbox,
+    InfeasibilityDiagnosticsIIS,
+    LownerJohnEnclosingEllipsoid,
+    PowerSystemsUnitCommitment,
+    SpringMassMechanicalEquilibrium,
+    StructuralTrussTopology,
+    SurfaceHomologyShortestCycle,
+    WirelessSINROptimization,
+)
+from .machine_learning_recipes import (
+    BinaryQuadraticSDP,
+    ConicClustering,
+    MultiNormRegression,
+    NonparametricConvexDensity,
+    OptimalTransportWasserstein,
+    PiecewiseLinearConvexFitting,
+    SparseRankOneRegression,
+)
 from .portfolio_recipes import (
-    MeanVarianceSOCP,
-    PowerConeMarketImpact,
+    DistributionallyRobustPortfolio,
     DownsideRiskSuite,
     EqualRiskContributionERC,
-    DistributionallyRobustPortfolio,
-    TaxAwareTurnoverMILP,
     FactorModelPortfolioSOCP,
+    MeanVarianceSOCP,
     MultiPeriodDynamicPortfolio,
-)
-
-from .industrial_engineering_recipes import (
-    PowerSystemsUnitCommitment,
-    GeometricProgrammingToolbox,
-    WirelessSINROptimization,
-    StructuralTrussTopology,
-    SpringMassMechanicalEquilibrium,
-    GeometricFacilityLocation,
-    LownerJohnEnclosingEllipsoid,
-    InfeasibilityDiagnosticsIIS,
-    SurfaceHomologyShortestCycle,
-)
-
-from .machine_learning_recipes import (
-    MultiNormRegression,
-    SparseRankOneRegression,
-    NonparametricConvexDensity,
-    PiecewiseLinearConvexFitting,
-    ConicClustering,
-    BinaryQuadraticSDP,
-    OptimalTransportWasserstein,
-)
-
-from .ecosystem_matrix import (
-    LIBRARY_CAPABILITY_MATRIX,
-    COOKBOOK_CATALOG,
-    get_ecosystem_comparison,
-    get_cookbook_catalog,
+    PowerConeMarketImpact,
+    TaxAwareTurnoverMILP,
 )
 
 __all__ = [
-    # Canonical Cones
-    "SecondOrderCone",
-    "PowerConeRecipes",
-    "ExponentialConeRecipes",
-    "SemidefiniteConeRecipes",
-    "GeometricAndHarmonicMeanRecipes",
-    # Quantitative Portfolio Recipes
-    "MeanVarianceSOCP",
-    "PowerConeMarketImpact",
-    "DownsideRiskSuite",
-    "EqualRiskContributionERC",
-    "DistributionallyRobustPortfolio",
-    "TaxAwareTurnoverMILP",
-    "FactorModelPortfolioSOCP",
-    "MultiPeriodDynamicPortfolio",
-    # Industrial & Systems Engineering Recipes
-    "PowerSystemsUnitCommitment",
-    "GeometricProgrammingToolbox",
-    "WirelessSINROptimization",
-    "StructuralTrussTopology",
-    "SpringMassMechanicalEquilibrium",
-    "GeometricFacilityLocation",
-    "LownerJohnEnclosingEllipsoid",
-    "InfeasibilityDiagnosticsIIS",
-    "SurfaceHomologyShortestCycle",
-    # Machine Learning & Statistical Recipes
-    "MultiNormRegression",
-    "SparseRankOneRegression",
-    "NonparametricConvexDensity",
-    "PiecewiseLinearConvexFitting",
-    "ConicClustering",
-    "BinaryQuadraticSDP",
-    "OptimalTransportWasserstein",
+    "COOKBOOK_CATALOG",
     # Ecosystem Matrix & Catalog
     "LIBRARY_CAPABILITY_MATRIX",
-    "COOKBOOK_CATALOG",
-    "get_ecosystem_comparison",
+    "BinaryQuadraticSDP",
+    "ConicClustering",
+    "DistributionallyRobustPortfolio",
+    "DownsideRiskSuite",
+    "EqualRiskContributionERC",
+    "ExponentialConeRecipes",
+    "FactorModelPortfolioSOCP",
+    "GeometricAndHarmonicMeanRecipes",
+    "GeometricFacilityLocation",
+    "GeometricProgrammingToolbox",
+    "InfeasibilityDiagnosticsIIS",
+    "LownerJohnEnclosingEllipsoid",
+    # Quantitative Portfolio Recipes
+    "MeanVarianceSOCP",
+    # Machine Learning & Statistical Recipes
+    "MultiNormRegression",
+    "MultiPeriodDynamicPortfolio",
+    "NonparametricConvexDensity",
+    "OptimalTransportWasserstein",
+    "PiecewiseLinearConvexFitting",
+    "PowerConeMarketImpact",
+    "PowerConeRecipes",
+    # Industrial & Systems Engineering Recipes
+    "PowerSystemsUnitCommitment",
+    # Canonical Cones
+    "SecondOrderCone",
+    "SemidefiniteConeRecipes",
+    "SparseRankOneRegression",
+    "SpringMassMechanicalEquilibrium",
+    "StructuralTrussTopology",
+    "SurfaceHomologyShortestCycle",
+    "TaxAwareTurnoverMILP",
+    "WirelessSINROptimization",
     "get_cookbook_catalog",
+    "get_ecosystem_comparison",
 ]

@@ -13,9 +13,11 @@ interior-point solvers for standard and specialized convex cones:
 """
 
 from __future__ import annotations
+
 from typing import Any, Dict, List, Optional
-import numpy as np
+
 import cvxpy as cp
+import numpy as np
 
 from ._helpers import build_problem, normalize_status, to_float
 

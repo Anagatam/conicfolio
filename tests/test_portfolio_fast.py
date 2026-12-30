@@ -104,7 +104,8 @@ def test_dataframe_preserves_asset_order_and_scenario_horizons(
     assert _uses_covariance(sq, "mean_variance") is True
     cvar_est = BaseConicClient("cvar", api_key="cf_test_key")
     payload = cvar_est._build_payload(sq)
-    assert "returns_matrix" in payload and "covariance_matrix" not in payload
+    assert "returns_matrix" in payload
+    assert "covariance_matrix" not in payload
 
 
 def test_solve_fast_and_release_workspace(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -139,7 +140,8 @@ def test_solve_fast_and_release_workspace(monkeypatch: pytest.MonkeyPatch) -> No
     )
     assert res["status"] == "OPTIMAL_VERIFIED"
     assert res["workspace_id"] == "ws_abc123"
-    assert calls[0][2] is not None and calls[0][2]["max_turnover"] == 0.0
+    assert calls[0][2] is not None
+    assert calls[0][2]["max_turnover"] == 0.0
 
     # B17: Omitted parameters on incremental update must NOT inject defaults
     client.portfolio.solve_fast(

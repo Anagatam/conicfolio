@@ -115,8 +115,14 @@ line-length = 120
 target-version = "py39"
 
 [tool.ruff.lint]
-select = ["E", "F", "W"]
-ignore = ["E501"]
+select = ["E", "F", "W", "B", "I", "UP", "SIM", "C4", "PIE", "PT", "RUF"]
+ignore = [
+    "E501",   # Line length handled pragmatically
+    "UP006",  # Python 3.9 compatibility (typing.Dict / typing.List)
+    "UP007",  # Python 3.9 compatibility (typing.Union / typing.Optional)
+    "UP035",  # Python 3.9 compatibility (typing imports)
+    "UP045",  # Python 3.9 compatibility (Optional[X])
+]
 
 [tool.mypy]
 python_version = "3.10"

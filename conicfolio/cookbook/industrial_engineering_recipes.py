@@ -16,10 +16,12 @@ Production-grade formulations for physical, network, and industrial systems:
 """
 
 from __future__ import annotations
+
 import math
 from typing import Any, Dict, List, Optional, Tuple
-import numpy as np
+
 import cvxpy as cp
+import numpy as np
 
 from ._helpers import build_problem, normalize_status, to_float
 

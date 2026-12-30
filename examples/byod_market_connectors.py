@@ -1,6 +1,7 @@
 """Bring-Your-Own-Data (BYOD) example using SQLite and DataFrames without redistributing third-party feeds."""
 
 import sqlite3
+
 from conicfolio import load_from_sql, load_market_data
 
 

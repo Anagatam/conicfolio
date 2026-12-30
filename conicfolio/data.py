@@ -14,6 +14,7 @@ into ConicFolio Public & Enterprise APIs cleanly with zero shape/NaN errors.
 from __future__ import annotations
 
 from typing import Any, Dict, Literal, Optional, Sequence
+
 import numpy as np
 import pandas as pd
 

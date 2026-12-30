@@ -12,7 +12,9 @@ Demonstrates end-to-end usage of the 12-group, 3,480-item global equity factor l
 from __future__ import annotations
 
 import os
+
 import numpy as np
+
 from conicfolio import ConicfolioClient
 
 

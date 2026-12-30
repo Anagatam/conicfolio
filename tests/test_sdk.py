@@ -36,7 +36,8 @@ def _load_public_sdk():
         os.path.join(pkg_dir, "__init__.py"),
         submodule_search_locations=[pkg_dir],
     )
-    assert spec is not None and spec.loader is not None
+    assert spec is not None
+    assert spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     sys.modules["public_conicfolio"] = mod
     spec.loader.exec_module(mod)
@@ -70,19 +71,19 @@ def test_public_sdk_data_loader_parquet_connector(mock_read_parquet):
 
 def test_base_estimator_get_and_set_params():
     est = sdk.BaseEstimator()
-    setattr(est, "model_name", "test_model")
-    setattr(est, "parameters", {"param1": 10})
+    est.model_name = "test_model"
+    est.parameters = {"param1": 10}
 
     params = est.get_params()
     assert params["model_name"] == "test_model"
     assert params["param1"] == 10
 
     est.set_params(param1=20, param2="new")
-    assert getattr(est, "parameters")["param1"] == 20
-    assert getattr(est, "parameters")["param2"] == "new"
+    assert est.parameters["param1"] == 20
+    assert est.parameters["param2"] == "new"
 
     est.set_params(model_name="updated_model")
-    assert getattr(est, "model_name") == "updated_model"
+    assert est.model_name == "updated_model"
 
     est2 = sdk.BaseEstimator()
     est2.set_params(extra_param=123)
@@ -141,7 +142,8 @@ def test_public_sdk_risk_parity_serialization_and_wrappers(mock_req):
     _, kwargs = mock_req.call_args
     assert kwargs["headers"]["X-API-Key"] == "cf_live_mock_test_key"
     assert kwargs["json"]["model"] == "risk_parity"
-    assert model.weights_ is not None and len(model.weights_) == 2
+    assert model.weights_ is not None
+    assert len(model.weights_) == 2
     assert model.predict() is not None
 
     for cls_obj, expected_key in [
@@ -248,10 +250,12 @@ def test_public_sdk_live_e2e_against_fastapi_gateway():
         R = rng.normal(0.0005, 0.012, size=(40, 4))
 
         w_erc = sdk.RiskParity(covariance_estimator="marcenko_pastur").fit_predict(R)
-        assert len(w_erc) == 4 and np.isclose(np.sum(w_erc), 1.0, atol=1e-4)
+        assert len(w_erc) == 4
+        assert np.isclose(np.sum(w_erc), 1.0, atol=1e-4)
 
         w_evar = sdk.EntropicValueAtRiskPortfolio(alpha=0.05).fit_predict(R)
-        assert len(w_evar) == 4 and np.isclose(np.sum(w_evar), 1.0, atol=1e-4)
+        assert len(w_evar) == 4
+        assert np.isclose(np.sum(w_evar), 1.0, atol=1e-4)
 
         study = sdk.OptimizationStudyClient(
             bounds=[(-2.0, 2.0), (-2.0, 2.0)],
