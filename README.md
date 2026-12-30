@@ -38,6 +38,9 @@
 [![Codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg)](https://codecov.io/gh/Anagatam/conicfolio)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19058/badge)](https://www.bestpractices.dev/projects/19058)
+[![REUSE status](https://api.reuse.software/badge/github.com/Anagatam/conicfolio)](https://api.reuse.software/info/github.com/Anagatam/conicfolio)
+[![Supply-Chain Scanners](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/security-scanners.yml?branch=main&label=Zizmor%20%2B%20OSV&color=16A34A)](https://github.com/Anagatam/conicfolio/actions/workflows/security-scanners.yml)
+[![deps.dev](https://img.shields.io/badge/deps.dev-indexed-4285F4.svg?logo=google&logoColor=white)](https://deps.dev/pypi/conicfolio)
 [![SLSA Provenance](https://img.shields.io/badge/SLSA-Level%203%20Signed-1D4ED8.svg)](https://github.com/Anagatam/conicfolio/releases)
 <br/>
 [![GitHub Stars](https://img.shields.io/github/stars/Anagatam/conicfolio?style=flat&logo=github&color=111111)](https://github.com/Anagatam/conicfolio/stargazers)
