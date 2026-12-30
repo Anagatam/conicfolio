@@ -43,6 +43,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/Anagatam/conicfolio?logo=git&color=475569)](https://github.com/Anagatam/conicfolio/commits/main)
 [![Zero Retention](https://img.shields.io/badge/retention-0%20B%20(RAM%20only)-334155.svg)](SECURITY.md)
 [![DPIIT](https://img.shields.io/badge/Startup%20India%20DPIIT-DIPP158593-F26522.svg)](https://www.startupindia.gov.in/content/sih/en/block-chain-recognised-certificate.html?DIPP=DIPP158593)
+![MSME Udyam](https://img.shields.io/badge/MSME%20Udyam-UDYAM--GJ--11--0012056-1E3A8A.svg)
 
 </div>
 
@@ -326,6 +327,12 @@ See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md) for full
       <img alt="Startup India — DPIIT Recognized Startup · Certificate No. DIPP158593 · Anagatam Technologies Private Limited" src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/startup-india-dpiit-card.png" width="760">
     </picture>
   </a>
+</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/msme-udyam-card-dark.png">
+    <img alt="MSME Udyam Registered Enterprise · Registration No. UDYAM-GJ-11-0012056" src="https://raw.githubusercontent.com/Anagatam/conicfolio/main/assets/msme-udyam-card.png" width="760">
+  </picture>
 </p>
 
 ---
