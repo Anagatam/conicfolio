@@ -4,6 +4,13 @@ All notable changes to the `conicfolio` public SDK & Cookbook will be documented
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Starting with **`2026.12.0`**, `conicfolio` uses **Calendar Versioning (`YYYY.MM.PATCH`)** across PyPI, the Cloud API, Rust `conicfolio_native`, and the Official MCP Registry (HTTP routes remain stable at `/v1/...`). Earlier `6.x` releases (`6.0.1`–`6.2.0`) marked the initial public launch of the unified compiled-Rust Parama + Krama architecture following the legacy Python-only `2.9.0` SDK.
 
+## [2026.12.2] - 2026-12-30
+
+### Added
+- **Supply-Chain & Governance Hardening:** Earned **OpenSSF Best Practices Silver (`235%`, `#19058`)**; added `GOVERNANCE.md`, `ROADMAP.md`, `docs/architecture.md` (with verified bit-for-bit reproducible wheel build SHA-256), `REUSE.toml`, `LICENSES/Apache-2.0.txt`, `.zenodo.json` (for CERN Zenodo DOI minting), and JOSS submission manuscript (`paper/paper.md`, `paper/paper.bib`).
+- **Automated Security Scanners:** Added SHA-pinned **FSFE REUSE**, **Zizmor**, and **Google OSV-Scanner** workflow (`.github/workflows/security-scanners.yml`), 7-day Dependabot cooldowns, and `SCORECARD_TOKEN` fallback in `scorecard.yml`.
+- **License Headers & Coverage:** Added `# Copyright 2026 Anagatam Technologies Private Limited` and `# SPDX-License-Identifier: Apache-2.0` across all 34 Python files, enabled strict Ruff rules (`E, F, W, B, I, UP, SIM, C4, PIE, PT, RUF`), and reached **100.0% statement coverage (`1,793/1,793`) / 95.0% branch coverage** (`79 passed, 1 skipped`).
+
 ## [2026.12.1] - 2026-12-28
 
 ### Changed

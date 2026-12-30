@@ -20,6 +20,7 @@ path = [
   "assets/**",
   "docs/**",
   "notebooks/**",
+  "paper/**",
   "conicfolio/py.typed",
   "conicfolio/cookbook/*.md",
 ]
