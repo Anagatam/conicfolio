@@ -1,6 +1,6 @@
 # conicfolio Documentation
 
-**Certified decision intelligence across 18 canonical industry verticals (`315` live REST paths · `76` MCP tools · CalVer `2026.12.1`).**
+**Certified decision intelligence across 18 canonical industry verticals (`315` live REST paths · `76` MCP tools · CalVer `2026.12.2`).**
 
 `conicfolio` is built around **two core products** — **Krama** (Conformal Forecasting & Sequence Intelligence) and **Parama** (Certified Mathematical Optimization) — powering **18 canonical industry verticals** (`OrbitSat`, `AeroLink`, `GridPulse`, `ChainFlow`, `FlowNet`, `SwiftRoute`, `VoltRoute`, `PackCube`, `RefinOpt`, `ShiftPulse`, `JobForge`, `SurgFlow`, `PodPack`, `PriceCurve`, `MediaCone`, `WaveSlice`, `TransitSync`, and `FolioQuant`) behind one stateless HTTPS API and native `/mcp` server.
 

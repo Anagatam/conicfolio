@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "conicfolio"
-version = "2026.12.1"
+version = "2026.12.2"
 description = "Official Python SDK, CLI & MCP client for conicfolio: pure-safe-Rust deterministic optimization across 18 industries (Space & SatCom, Aviation & Defense, Power Grids, Supply Chain, Cold Chain, Fleet & EV Routing, Manufacturing, Healthcare, Telecom 5G, Cloud GPU, Refining, Retail & Quant Finance) and Krama conformal forecasting."
 readme = "README.md"
 requires-python = ">=3.9"

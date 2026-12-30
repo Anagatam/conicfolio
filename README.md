@@ -74,7 +74,7 @@ Most organizations split forecasting and optimization across brittle scripts, sl
 
 ---
 
-## Platform Snapshot (`2026.12.1`)
+## Platform Snapshot (`2026.12.2`)
 
 | | Metric | What It Means For Your Team |
 | :--- | :--- | :--- |
@@ -169,7 +169,7 @@ Every vertical ships with strict typed schemas, dedicated Python SDK namespace, 
 
 ## Verified Cross-Industry Benchmarks
 
-Measured live on **Apple Silicon ARM64 CPU** and production `https://api.conicfolio.com` (`2026.12.1`) with independent SciPy HiGHS, NumPy physics, and unscaled KKT verification:
+Measured live on **Apple Silicon ARM64 CPU** and production `https://api.conicfolio.com` (`2026.12.2`) with independent SciPy HiGHS, NumPy physics, and unscaled KKT verification:
 
 | Workload | Vertical | Scale | `conicfolio` | Independent Verification |
 | :--- | :--- | :--- |---:| :--- |
@@ -350,7 +350,7 @@ See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md) for full
 @software{conicfolio2026,
   author  = {{Anagatam Technologies Private Limited}},
   title   = {conicfolio: Multi-Industry Deterministic Mathematical Optimization and Conformal Forecasting Platform},
-  version = {2026.12.1},
+  version = {2026.12.2},
   year    = {2026},
   url     = {https://github.com/Anagatam/conicfolio},
   license = {Apache-2.0}

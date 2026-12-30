@@ -1,6 +1,6 @@
 # Python SDK & CLI
 
-The official `conicfolio` Python package (`2026.12.1`) is a lightweight, strictly typed (`py.typed`), Apache-2.0 thin client and CLI calling `https://api.conicfolio.com`.
+The official `conicfolio` Python package (`2026.12.2`) is a lightweight, strictly typed (`py.typed`), Apache-2.0 thin client and CLI calling `https://api.conicfolio.com`.
 
 ---
 
