@@ -39,8 +39,10 @@ SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
 shasum -a 256 dist1/*.whl dist2/*.whl
 ```
 
-Verified on `conicfolio 2026.12.1`:
-`3b2f124044161a00557a256597bb879e7c1c3dc41cfb89969a23d2c9af3d858e`
+Verified for this revision of `conicfolio 2026.12.1` with Python 3.12.12,
+`setuptools 84.2.1` and `wheel 0.48.0`. The README is part of the wheel
+metadata, so edits to it change the checksum. Both builds produced
+`2695d256671a50f60a22d2f8ab3a780adf16778e5134195210a27fd3fbdc7c0e`.
 
 ## Assurance Case Summary
 
