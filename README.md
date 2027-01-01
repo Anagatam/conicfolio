@@ -51,6 +51,14 @@
 ![MSME Udyam](https://img.shields.io/badge/MSME%20Udyam-UDYAM--GJ--11--0012056-1E3A8A.svg)
 ![D-U-N-S](https://img.shields.io/badge/D--U--N--S-738652470-003B71.svg)
 
+<br/><br/>
+<a href="https://trancheq.com/origo/dashboard?repo=Anagatam%2Fconicfolio">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg">
+    <img alt="Guarded by Trancheq Origo" src="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg?theme=light" height="34">
+  </picture>
+</a>
+
 </div>
 
 ---

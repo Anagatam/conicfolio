@@ -1,0 +1,36 @@
+name: Trancheq Origo PR Guard
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  origo-guard:
+    name: Trancheq Origo Provenance Check
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Send PR provenance event to Trancheq Origo
+        env:
+          ORIGO_TOKEN: ${{ secrets.ORIGO_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ORIGO_TOKEN:-}" ]; then
+            echo "ORIGO_TOKEN secret is not configured; skipping Trancheq Origo ingest."
+            exit 0
+          fi
+          if [ -z "${PR_NUMBER:-}" ]; then
+            echo "No pull_request number present (manual dispatch); skipping PR ingest."
+            exit 0
+          fi
+          curl -sSfL --max-time 20 -X POST "https://api.trancheq.com/v1/origo/ci/ingest" \
+            -H "X-Origo-Token: ${ORIGO_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "{\"pr_number\":${PR_NUMBER}}"
