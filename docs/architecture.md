@@ -31,18 +31,25 @@ The `conicfolio` repository contains the **thin-client Python SDK, CLI, optional
 
 ## Reproducible Wheel Build Verification
 
-Wheels are bit-for-bit reproducible with a fixed `SOURCE_DATE_EPOCH`:
+Wheel archives include file permissions. Set `umask 022` **before cloning**
+and keep it set while building. Use a clean checkout of this revision so
+old build artifacts and file modes cannot affect the result.
+
+Run these commands from the repository root in a fresh Python 3.12.12
+virtual environment. The `dev` extra does not install the `build` frontend.
 
 ```bash
+umask 022
+python3 -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist1
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
 shasum -a 256 dist1/*.whl dist2/*.whl
 ```
 
-Verified for this revision of `conicfolio 2026.12.1` with Python 3.12.12,
-`setuptools 84.2.1` and `wheel 0.48.0`. The README is part of the wheel
-metadata, so edits to it change the checksum. Both builds produced
-`2695d256671a50f60a22d2f8ab3a780adf16778e5134195210a27fd3fbdc7c0e`.
+Both hashes should match. For this revision of `conicfolio 2026.12.1`,
+the SHA-256 on macOS arm64 was
+`f65259a1c172bed45772dc5fc7a37cf9c6c07e56e7115e84af6eb8f7b29b586c`.
+The README is part of the wheel metadata, so editing it changes the hash.
 
 ## Assurance Case Summary
 

@@ -212,11 +212,13 @@ Optional extras: `pip install "conicfolio[cookbook]"` (29 local CVXPY / Clarabel
 
 ### Reproducible wheel verification
 
-To verify that two wheel builds are identical, use the same `SOURCE_DATE_EPOCH`
-for both builds and compare their SHA-256 checksums. The complete command and
-the reference checksum are in [Reproducible Wheel Build Verification](docs/architecture.md#reproducible-wheel-build-verification).
+Run `umask 022` before cloning and building. From a clean checkout in a fresh
+Python 3.12 virtual environment, build twice and compare the two SHA-256 hashes.
+See [Reproducible Wheel Build Verification](docs/architecture.md#reproducible-wheel-build-verification)
+for the reference environment and checksum.
 
 ```bash
+python3 -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist1
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
 shasum -a 256 dist1/*.whl dist2/*.whl
