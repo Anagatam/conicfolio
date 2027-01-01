@@ -215,6 +215,20 @@ pip install conicfolio
 
 Optional extras: `pip install "conicfolio[cookbook]"` (29 local CVXPY / Clarabel / SciPy recipes) · `pip install "conicfolio[data]"` (`yfinance` + `pyarrow` BYOD loaders).
 
+### Reproducible wheel verification
+
+Run `umask 022` before cloning and building. From a clean checkout in a fresh
+Python 3.12 virtual environment, build twice and compare the two SHA-256 hashes.
+See [Reproducible Wheel Build Verification](docs/architecture.md#reproducible-wheel-build-verification)
+for the reference environment and checksum.
+
+```bash
+python3 -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0
+SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist1
+SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
+python3 -m pip hash --algorithm sha256 dist1/*.whl dist2/*.whl
+```
+
 ### 1. Python SDK — Optimize Any Industry
 
 ```python
