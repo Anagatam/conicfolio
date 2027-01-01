@@ -37,6 +37,7 @@
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/codeql.yml?branch=main&label=CodeQL&logo=github&logoColor=white&color=0EA5E9)](https://github.com/Anagatam/conicfolio/security/code-scanning)
 [![Codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg)](https://codecov.io/gh/Anagatam/conicfolio)
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
+<a href="https://trancheq.com/origo/dashboard?repo=Anagatam%2Fconicfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg?v=2"><img alt="Guarded by Trancheq Origo" src="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg?theme=light&amp;v=2" height="20"></picture></a>
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19058/badge)](https://www.bestpractices.dev/projects/19058)
 [![REUSE status](https://api.reuse.software/badge/github.com/Anagatam/conicfolio)](https://api.reuse.software/info/github.com/Anagatam/conicfolio)
@@ -51,14 +52,6 @@
 [![DPIIT](https://img.shields.io/badge/Startup%20India%20DPIIT-DIPP158593-F26522.svg)](https://www.startupindia.gov.in/content/sih/en/block-chain-recognised-certificate.html?DIPP=DIPP158593)
 ![MSME Udyam](https://img.shields.io/badge/MSME%20Udyam-UDYAM--GJ--11--0012056-1E3A8A.svg)
 ![D-U-N-S](https://img.shields.io/badge/D--U--N--S-738652470-003B71.svg)
-
-<br/><br/>
-<a href="https://trancheq.com/origo/dashboard?repo=Anagatam%2Fconicfolio">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg">
-    <img alt="Guarded by Trancheq Origo" src="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg?theme=light" height="34">
-  </picture>
-</a>
 
 </div>
 
