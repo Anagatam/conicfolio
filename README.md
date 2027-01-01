@@ -221,7 +221,7 @@ for the reference environment and checksum.
 python3 -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist1
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
-shasum -a 256 dist1/*.whl dist2/*.whl
+python3 -m pip hash --algorithm sha256 dist1/*.whl dist2/*.whl
 ```
 
 ### 1. Python SDK — Optimize Any Industry

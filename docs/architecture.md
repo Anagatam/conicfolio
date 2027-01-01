@@ -43,12 +43,12 @@ umask 022
 python3 -m pip install build==1.6.1 setuptools==84.2.1 wheel==0.48.0
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist1
 SOURCE_DATE_EPOCH=1767091200 python3 -m build --no-isolation --wheel -o dist2
-shasum -a 256 dist1/*.whl dist2/*.whl
+python3 -m pip hash --algorithm sha256 dist1/*.whl dist2/*.whl
 ```
 
 Both hashes should match. For this revision of `conicfolio 2026.12.1`,
 the SHA-256 on macOS arm64 was
-`f65259a1c172bed45772dc5fc7a37cf9c6c07e56e7115e84af6eb8f7b29b586c`.
+`70bca82424c015627c76696086df43f0295d8eb351deb5f0523be35c05dddb20`.
 The README is part of the wheel metadata, so editing it changes the hash.
 
 ## Assurance Case Summary
