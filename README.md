@@ -38,17 +38,19 @@
 [![Codecov](https://codecov.io/gh/Anagatam/conicfolio/graph/badge.svg)](https://codecov.io/gh/Anagatam/conicfolio)
 [![Covered by Argos Visual Testing](https://argos-ci.com/badge.svg)](https://app.argos-ci.com/anagatam/conicfolio-platform/reference)
 <a href="https://trancheq.com/origo/dashboard?repo=Anagatam%2Fconicfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg?v=2"><img alt="Guarded by Trancheq Origo" src="https://api.trancheq.com/v1/origo/badge/Anagatam/conicfolio.svg?theme=light&amp;v=2" height="20"></picture></a>
+<br/>
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Anagatam/conicfolio/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Anagatam/conicfolio)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19058/badge)](https://www.bestpractices.dev/projects/19058)
 [![REUSE status](https://api.reuse.software/badge/github.com/Anagatam/conicfolio)](https://api.reuse.software/info/github.com/Anagatam/conicfolio)
 [![Supply-Chain Scanners](https://img.shields.io/github/actions/workflow/status/Anagatam/conicfolio/security-scanners.yml?branch=main&label=Zizmor%20%2B%20OSV&color=16A34A)](https://github.com/Anagatam/conicfolio/actions/workflows/security-scanners.yml)
 [![deps.dev](https://img.shields.io/badge/deps.dev-indexed-4285F4.svg?logo=google&logoColor=white)](https://deps.dev/pypi/conicfolio)
+<br/>
 [![SLSA Provenance](https://img.shields.io/badge/SLSA-Level%203%20Signed-1D4ED8.svg)](https://github.com/Anagatam/conicfolio/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25798567.svg)](https://doi.org/10.5281/zenodo.25798567)
-<br/>
 [![GitHub Stars](https://img.shields.io/github/stars/Anagatam/conicfolio?style=flat&logo=github&color=111111)](https://github.com/Anagatam/conicfolio/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/Anagatam/conicfolio?logo=git&color=475569)](https://github.com/Anagatam/conicfolio/commits/main)
-[![Zero Retention](https://img.shields.io/badge/retention-0%20B%20(RAM%20only)-334155.svg)](SECURITY.md)
+<br/>
+[![Zero Retention](https://img.shields.io/badge/retention-0%20B%20%28RAM%20only%29-334155.svg)](SECURITY.md)
 [![DPIIT](https://img.shields.io/badge/Startup%20India%20DPIIT-DIPP158593-F26522.svg)](https://www.startupindia.gov.in/content/sih/en/block-chain-recognised-certificate.html?DIPP=DIPP158593)
 ![MSME Udyam](https://img.shields.io/badge/MSME%20Udyam-UDYAM--GJ--11--0012056-1E3A8A.svg)
 ![D-U-N-S](https://img.shields.io/badge/D--U--N--S-738652470-003B71.svg)
