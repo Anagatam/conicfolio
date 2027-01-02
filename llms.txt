@@ -180,7 +180,7 @@
 - Computation-only software: conicfolio does not provide investment, medical, or regulatory advice.
 
 ## Published Research & Authors
-- Research Hub & BibTeX: https://conicfolio.com/research.html
+- Research Hub & BibTeX: https://conicfolio.com/research
 - **Rakesh Bag** (Founder & Quantitative Researcher, conicfolio / Anagatam Technologies) — ORCID: https://orcid.org/0009-0005-9365-2458 · Google Scholar: https://scholar.google.com/citations?user=Gf0UYioAAAAJ · Email: Rakesh@conicfolio.com
 - **Gaurav Kumar** (Independent Quantitative Researcher, Co-Author) — ORCID: https://orcid.org/0009-0000-7970-1704
 - **Paper 1 (v2.0, 2027):** *Regime-Conditioned Tail-Risk and Drawdown Control in Multi-Asset Portfolios* (Rakesh Bag & Gaurav Kumar) — Concept DOI: https://doi.org/10.5281/zenodo.24961132 · v2 PDF: https://zenodo.org/records/24964170 · SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7797560 · HAL: https://hal.science/view/index/docid/5899071

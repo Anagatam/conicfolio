@@ -355,7 +355,7 @@ See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md) for full
 
 ## Published Quantitative Research & Authors
 
-Open-access research papers and empirical audits evaluated with `conicfolio` (*Parama* & *Krama*) — full citations and BibTeX at **[conicfolio.com/research.html](https://conicfolio.com/research.html)** and **[docs/research.md](docs/research.md)**:
+Open-access research papers and empirical audits evaluated with `conicfolio` (*Parama* & *Krama*) — full citations and BibTeX at **[conicfolio.com/research](https://conicfolio.com/research)** and **[docs/research.md](docs/research.md)**:
 
 | Paper (v2.0, 2027) | Authors | Persistent DOIs & Preprints |
 | :--- | :--- | :--- |

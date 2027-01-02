@@ -49,7 +49,7 @@
       "scheme": "url"
     },
     {
-      "identifier": "https://conicfolio.com/research.html",
+      "identifier": "https://conicfolio.com/research",
       "relation": "isDocumentedBy",
       "scheme": "url"
     },
