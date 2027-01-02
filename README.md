@@ -353,6 +353,17 @@ See [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md) for full
 
 ---
 
+## Published Quantitative Research & Authors
+
+Open-access research papers and empirical audits evaluated with `conicfolio` (*Parama* & *Krama*) — full citations and BibTeX at **[conicfolio.com/research.html](https://conicfolio.com/research.html)** and **[docs/research.md](docs/research.md)**:
+
+| Paper (v2.0, 2027) | Authors | Persistent DOIs & Preprints |
+| :--- | :--- | :--- |
+| **Regime-Conditioned Tail-Risk and Drawdown Control in Multi-Asset Portfolios** | [Rakesh Bag](https://orcid.org/0009-0005-9365-2458) & [Gaurav Kumar](https://orcid.org/0009-0000-7970-1704) | [Zenodo `10.5281/zenodo.24961132`](https://doi.org/10.5281/zenodo.24961132) · [SSRN `7797560`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7797560) · [HAL](https://hal.science/view/index/docid/5899071) |
+| **Behavioral Risk Management: Why Investors Abandon Sound Drawdown Rules at the Worst Possible Time** | [Rakesh Bag](https://orcid.org/0009-0005-9365-2458) | [Zenodo `10.5281/zenodo.25087475`](https://doi.org/10.5281/zenodo.25087475) · [SSRN `7811805`](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7811805) |
+
+---
+
 ## Citation, Contributing & Links
 
 <details>

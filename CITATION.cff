@@ -3,6 +3,11 @@ title: "conicfolio: Multi-Industry Deterministic Mathematical Optimization & Con
 message: "If you use conicfolio (Parama or Krama) in your research or production systems, please cite it using this metadata."
 type: software
 authors:
+  - family-names: "Bag"
+    given-names: "Rakesh"
+    orcid: "https://orcid.org/0009-0005-9365-2458"
+    affiliation: "Anagatam Technologies (conicfolio)"
+    email: "Rakesh@conicfolio.com"
   - name: "Anagatam Technologies Private Limited"
     email: "support@conicfolio.com"
 repository-code: "https://github.com/Anagatam/conicfolio"
@@ -21,3 +26,28 @@ keywords:
   - vehicle-routing
   - supply-chain-optimization
   - quantitative-finance
+  - behavioral-risk-management
+references:
+  - type: article
+    title: "Regime-Conditioned Tail-Risk and Drawdown Control in Multi-Asset Portfolios"
+    authors:
+      - family-names: "Bag"
+        given-names: "Rakesh"
+        orcid: "https://orcid.org/0009-0005-9365-2458"
+        affiliation: "conicfolio"
+      - family-names: "Kumar"
+        given-names: "Gaurav"
+        orcid: "https://orcid.org/0009-0000-7970-1704"
+    year: 2027
+    doi: "10.5281/zenodo.24961132"
+    url: "https://doi.org/10.5281/zenodo.24961132"
+  - type: article
+    title: "Behavioral Risk Management: Why Investors Abandon Sound Drawdown Rules at the Worst Possible Time"
+    authors:
+      - family-names: "Bag"
+        given-names: "Rakesh"
+        orcid: "https://orcid.org/0009-0005-9365-2458"
+        affiliation: "conicfolio"
+    year: 2027
+    doi: "10.5281/zenodo.25087475"
+    url: "https://doi.org/10.5281/zenodo.25087475"

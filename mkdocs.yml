@@ -81,5 +81,6 @@ nav:
       - Heal-IIS Diagnostics: concepts/heal-iis.md
       - Security & Zero Retention: security.md
   - AI Agents (MCP): ai/mcp.md
+  - Research & Papers: research.md
   - Benchmarks: benchmarks.md
   - Pricing: pricing.md

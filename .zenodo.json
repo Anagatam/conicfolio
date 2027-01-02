@@ -8,8 +8,21 @@
   "publication_date": "2026-12-30",
   "creators": [
     {
+      "name": "Bag, Rakesh",
+      "affiliation": "Anagatam Technologies Private Limited (conicfolio)",
+      "orcid": "0009-0005-9365-2458"
+    },
+    {
       "name": "Anagatam Technologies Private Limited",
       "affiliation": "Anagatam Technologies Private Limited, Gujarat, India"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Kumar, Gaurav",
+      "affiliation": "Independent Quantitative Researcher",
+      "orcid": "0009-0000-7970-1704",
+      "type": "Researcher"
     }
   ],
   "keywords": [
@@ -21,7 +34,8 @@
     "power-grid-acopf",
     "vehicle-routing",
     "supply-chain-optimization",
-    "quantitative-finance"
+    "quantitative-finance",
+    "behavioral-risk-management"
   ],
   "related_identifiers": [
     {
@@ -33,6 +47,21 @@
       "identifier": "https://conicfolio.com",
       "relation": "isDocumentedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://conicfolio.com/research.html",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24961132",
+      "relation": "isReferencedBy",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25087475",
+      "relation": "isReferencedBy",
+      "scheme": "doi"
     }
   ]
 }

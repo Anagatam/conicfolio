@@ -178,3 +178,11 @@
 - Independent KKT / primal-dual residual verification and SHA-256 receipts on every certified solve.
 - Strict Pydantic v2 `extra="forbid"` validation (0 untyped nested array schemas across all 18 verticals), rejecting parameter typos with structured HTTP 422.
 - Computation-only software: conicfolio does not provide investment, medical, or regulatory advice.
+
+## Published Research & Authors
+- Research Hub & BibTeX: https://conicfolio.com/research.html
+- **Rakesh Bag** (Founder & Quantitative Researcher, conicfolio / Anagatam Technologies) — ORCID: https://orcid.org/0009-0005-9365-2458 · Email: Rakesh@conicfolio.com
+- **Gaurav Kumar** (Independent Quantitative Researcher, Co-Author) — ORCID: https://orcid.org/0009-0000-7970-1704
+- **Paper 1 (v2.0, 2027):** *Regime-Conditioned Tail-Risk and Drawdown Control in Multi-Asset Portfolios* (Rakesh Bag & Gaurav Kumar) — Concept DOI: https://doi.org/10.5281/zenodo.24961132 · v2 PDF: https://zenodo.org/records/24964170 · SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7797560 · HAL: https://hal.science/view/index/docid/5899071
+- **Paper 2 (v2.0, 2027):** *Behavioral Risk Management: Why Investors Abandon Sound Drawdown Rules at the Worst Possible Time* (Rakesh Bag) — Concept DOI: https://doi.org/10.5281/zenodo.25087475 · v2 PDF: https://zenodo.org/records/25904417 · SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7811805
+- **Software Citation (Apache-2.0):** `conicfolio` v2026.12.2 — DOI: https://doi.org/10.5281/zenodo.25798567 · GitHub: https://github.com/Anagatam/conicfolio
