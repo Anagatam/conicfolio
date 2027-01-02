@@ -6,7 +6,7 @@ Open-access research papers, empirical audits, and verifiable computational benc
 
 | Researcher | Role & Focus | Persistent Identifiers |
 | :--- | :--- | :--- |
-| **Rakesh Bag** | Founder & Quantitative Researcher, `conicfolio` (Anagatam Technologies) — convex/conic risk optimization, distributionally robust CVaR/CDaR, conformal forecasting & behavioral risk governance | [ORCID `0009-0005-9365-2458`](https://orcid.org/0009-0005-9365-2458) · [GitHub](https://github.com/Anagatam) · [Academia.edu](https://independent.academia.edu/RakeshBag10) · `Rakesh@conicfolio.com` |
+| **Rakesh Bag** | Founder & Quantitative Researcher, `conicfolio` (Anagatam Technologies) — convex/conic risk optimization, distributionally robust CVaR/CDaR, conformal forecasting & behavioral risk governance | [ORCID `0009-0005-9365-2458`](https://orcid.org/0009-0005-9365-2458) · [Google Scholar](https://scholar.google.com/citations?user=Gf0UYioAAAAJ) · [GitHub](https://github.com/Anagatam) · [Academia.edu](https://independent.academia.edu/RakeshBag10) · `Rakesh@conicfolio.com` |
 | **Gaurav Kumar** | Independent Quantitative Researcher — mathematical formulation, minimax duality, Hidden Markov regime-switching models & statistical validation | [ORCID `0009-0000-7970-1704`](https://orcid.org/0009-0000-7970-1704) · [Zenodo](https://zenodo.org/records/24964170) · `gauravkumarquant@gmail.com` |
 
 ---
